@@ -89,7 +89,8 @@ class DeapEstimator(EstimatorInterface, BaseEstimator):
 
         def assign_fit(ind, validation=False):
             if not ind.is_fitted:
-                ind.fit(self.data_.get_training_data(), self.parameters_.class_weights)
+                ind.fit(self.data_.get_training_data(), self.parameters_.class_weights,
+                        self.parameters_.optimizer_max_iterations)
             self.eval_.assign_fit(ind, self.data_, self.parameters_, validation)
             return ind
         

@@ -19,12 +19,15 @@ using namespace Util;
 struct Parameters
 {
 public:
+    static constexpr int DEFAULT_OPTIMIZER_MAX_ITERATIONS = 7;
     // by default, the rng generator will use any random seed if random_state is zero
     int random_state = 0;
     int verbosity = 0; 
 
     // Evolutionary algorithm settings
     string mode="regression"; 
+    string multiclf_root = "softmax";
+    int optimizer_max_iterations = DEFAULT_OPTIMIZER_MAX_ITERATIONS;
 
     unsigned int current_gen = 1;
 
@@ -109,6 +112,20 @@ public:
     
     void set_bandit(string new_bandit){ bandit = new_bandit; };
     string get_bandit(){ return bandit; };
+
+    void set_multiclf_root(const string& root) {
+        if (root != "softmax" && root != "ordimax")
+            HANDLE_ERROR_THROW("multiclf_root must be 'softmax' or 'ordimax'");
+        multiclf_root = root;
+    }
+    string get_multiclf_root() const { return multiclf_root; }
+
+    void set_optimizer_max_iterations(int iterations) {
+        if (iterations < 0)
+            HANDLE_ERROR_THROW("optimizer_max_iterations must be non-negative");
+        optimizer_max_iterations = iterations;
+    }
+    int get_optimizer_max_iterations() const { return optimizer_max_iterations; }
 
     void set_max_stall(int new_max_stall){ max_stall = new_max_stall; };
     int get_max_stall(){ return max_stall; };
@@ -269,61 +286,60 @@ public:
     std::unordered_map<std::string, float> get_functions(){ return functions; };
 };
 
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Parameters,
-    random_state,
-    verbosity,
-
-    mode,
-
-    current_gen,
-
-    pop_size,
-    max_gens,
-    max_stall,
-    max_time,
-
-    max_depth,
-    max_size,
-
-    objectives,
-    bandit,
-    sel,
-    surv,
-    functions,
-    num_islands,
-    
-    constants_simplification,
-    inexact_simplification,
-
-    mutation_probs,
-    cx_prob,
-    mig_prob,
-
-    scorer,
-
-    classes, // TODO: get rid of this parameter? for some reason, when i remove it (or set it to any value) the load population starts to fail with regression
-    class_weights,
-    sample_weights,
-
-    classification,
-    n_classes,
-
-    start_from_decision_trees,
-
-    shuffle_split,
-    validation_size,
-    feature_names,
-    feature_types,
-    batch_size,
-    weights_init,
-
-    load_population,
-    save_population,
-
-    logfile,
-    
+#define BRUSH_PARAMETER_FIELDS \
+    random_state, \
+    verbosity, \
+    mode, \
+    current_gen, \
+    pop_size, \
+    max_gens, \
+    max_stall, \
+    max_time, \
+    max_depth, \
+    max_size, \
+    objectives, \
+    bandit, \
+    sel, \
+    surv, \
+    functions, \
+    num_islands, \
+    constants_simplification, \
+    inexact_simplification, \
+    mutation_probs, \
+    cx_prob, \
+    mig_prob, \
+    scorer, \
+    classes, \
+    class_weights, \
+    sample_weights, \
+    classification, \
+    n_classes, \
+    start_from_decision_trees, \
+    shuffle_split, \
+    validation_size, \
+    feature_names, \
+    feature_types, \
+    batch_size, \
+    weights_init, \
+    load_population, \
+    save_population, \
+    logfile, \
     n_jobs
-);
+
+inline void to_json(nlohmann::json& nlohmann_json_j, const Parameters& nlohmann_json_t)
+{
+    NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_TO, BRUSH_PARAMETER_FIELDS))
+    nlohmann_json_j["multiclf_root"] = nlohmann_json_t.multiclf_root;
+    nlohmann_json_j["optimizer_max_iterations"] = nlohmann_json_t.optimizer_max_iterations;
+}
+inline void from_json(const nlohmann::json& nlohmann_json_j, Parameters& nlohmann_json_t)
+{
+    NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_FROM, BRUSH_PARAMETER_FIELDS))
+    nlohmann_json_t.set_multiclf_root(nlohmann_json_j.value("multiclf_root", std::string("softmax")));
+    nlohmann_json_t.set_optimizer_max_iterations(nlohmann_json_j.value(
+        "optimizer_max_iterations", Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS));
+}
+#undef BRUSH_PARAMETER_FIELDS
 
 } // Brush
 

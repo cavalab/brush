@@ -70,14 +70,23 @@ public:
         return fit(data, {});
     };
     Individual<T> &fit(const Dataset& data, const vector<float>& class_weights) {
-        program.fit(data, class_weights);
+        return fit(data, class_weights, Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS);
+    };
+    Individual<T> &fit(const Dataset& data, const vector<float>& class_weights,
+                       int optimizer_max_iterations) {
+        program.fit(data, class_weights, optimizer_max_iterations);
         this->is_fitted_ = true;
         return *this;
     };
     Individual<T> &fit(const Ref<const ArrayXXf>& X, const Ref<const ArrayXf>& y)
     {
+        return fit(X, y, Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS);
+    };
+    Individual<T> &fit(const Ref<const ArrayXXf>& X, const Ref<const ArrayXf>& y,
+                       int optimizer_max_iterations)
+    {
         Dataset d(X,y);
-        return fit(d);
+        return fit(d, {}, optimizer_max_iterations);
     };
 
     /**

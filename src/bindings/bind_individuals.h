@@ -42,15 +42,15 @@ void bind_individual(py::module& m, string name)
             py::arg("pretty") = false)
        .def("get_dot_model", &Class::get_dot_model,
             py::arg("extras") = "")
-       .def("fit",
-            static_cast<Class &(Class::*)(const Dataset &d)>(&Class::fit),
-            "fit from Dataset object")
         .def("fit",
-            static_cast<Class &(Class::*)(const Dataset &, const vector<float>&)>(&Class::fit),
-            py::arg("data"), py::arg("class_weights"),
-            "fit from Dataset object with per-class weights")
+            static_cast<Class &(Class::*)(const Dataset &, const vector<float>&, int)>(&Class::fit),
+            py::arg("data"), py::arg("class_weights") = vector<float>{},
+            py::arg("optimizer_max_iterations") = br::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS,
+            "fit from a Dataset with optional class weights and optimizer iteration limit")
         .def("fit",
-            static_cast<Class &(Class::*)(const Ref<const ArrayXXf> &X, const Ref<const ArrayXf> &y)>(&Class::fit),
+            static_cast<Class &(Class::*)(const Ref<const ArrayXXf> &, const Ref<const ArrayXf> &, int)>(&Class::fit),
+            py::arg("X"), py::arg("y"),
+            py::arg("optimizer_max_iterations") = br::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS,
             "fit from X,y data")
         .def("replace_program",
             static_cast<Class &(Class::*)(const br::Program<PT>&)>(&Class::replace_program),

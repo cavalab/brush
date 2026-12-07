@@ -52,6 +52,8 @@ void bind_params(py::module& m)
         .def_property("cx_prob", &Brush::Parameters::get_cx_prob, &Brush::Parameters::set_cx_prob)
         .def_property("mig_prob", &Brush::Parameters::get_mig_prob, &Brush::Parameters::set_mig_prob)
         .def_property("bandit", &Brush::Parameters::get_bandit, &Brush::Parameters::set_bandit)
+        .def_property("multiclf_root", &Brush::Parameters::get_multiclf_root, &Brush::Parameters::set_multiclf_root)
+        .def_property("optimizer_max_iterations", &Brush::Parameters::get_optimizer_max_iterations, &Brush::Parameters::set_optimizer_max_iterations)
         .def_property("functions", &Brush::Parameters::get_functions, &Brush::Parameters::set_functions)
         .def_property("mutation_probs", &Brush::Parameters::get_mutation_probs, &Brush::Parameters::set_mutation_probs)
         .def(py::pickle(

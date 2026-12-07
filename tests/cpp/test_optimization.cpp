@@ -51,7 +51,8 @@ TEST_P(OptimizerTest, OptimizeWeightsWorksCorrectly) {
 
     // fit model
     fmt::print( "fit\n");
-    PRG.fit(data);
+    // The convergence fixtures need more than the configurable default budget.
+    PRG.fit(data, {}, 10);
 
     // predict values
     fmt::print( "predict\n");
