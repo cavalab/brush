@@ -169,6 +169,46 @@ def test_deap_multiclass_probabilities_and_labels():
     assert np.array_equal(est.classes_, np.array(["blue", "green", "red"]))
 
 
+def test_deap_five_class_probabilities():
+    X = np.linspace(-1, 1, 120, dtype=np.float32).reshape(-1, 2)
+    y = np.tile(np.arange(1, 6), 12)
+
+    model = pybrush.deap_api.DeapClassifier(
+        pop_size=6, max_gens=1, max_depth=3, max_size=20, num_islands=1,
+        n_jobs=1, validation_size=0.2, random_state=42, functions={"Add": 1.0},
+        class_weights="support", weights_init=False, constants_simplification=False,
+        inexact_simplification=False,
+    ).fit(X, y)
+
+    probabilities = model.predict_proba(X)
+    assert probabilities.shape == (len(X), 5)
+    assert np.isfinite(probabilities).all()
+    
+    np.testing.assert_allclose(probabilities.sum(axis=1), 1.0, atol=1e-6)
+    np.testing.assert_array_equal(model.classes_, np.arange(1, 6))
+
+
+def test_deap_fits_split_with_class_weights():
+    X = np.arange(5, dtype=np.float32).reshape(-1, 1)
+    y = np.array([0, 1, 0, 0, 1])
+    model = pybrush.deap_api.DeapClassifier(
+        pop_size=4, max_gens=1, max_depth=3, max_size=15,
+        num_islands=1, n_jobs=1, validation_size=0, random_state=42,
+        functions={"Add": 1.0}, feature_types=["ArrayF"],
+        class_weights=[1.0, 9.0], weights_init=False,
+        constants_simplification=False, inexact_simplification=False,
+    ).fit(X, y)
+    individual = pybrush.individual.ClassifierIndividual({"Tree": [
+        {"node_type": "Logistic", "is_weighted": False},
+        {"node_type": "SplitBest"},
+        {"node_type": "Constant", "feature": "constF", "W": 1},
+        {"node_type": "Constant", "feature": "constF", "W": -1},
+    ], "is_fitted_": False})
+
+    model.toolbox_.assign_fit(individual)
+    assert "x_0>=1.00" in individual.program.get_model("tree")
+
+
 # @pytest.mark.parametrize('setup,num_islands',
 #                          [('DEAP_classification_setup',  1),
 #                           ('DEAP_regression_setup',      1),
@@ -254,4 +294,4 @@ def test_fixed_nodes(setup, fixed_node, brush_args, request):
         for p, p_original_model in zip(pop, pop_models):
             assert p.program.get_model() == p_original_model, \
                 "Variation operator changed the original model."
-        
+
