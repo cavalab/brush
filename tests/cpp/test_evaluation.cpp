@@ -474,6 +474,26 @@ TEST(Evaluation, BinaryOptimizerUsesClassWeights)
     EXPECT_GT(probability.mean(), 0.8f);
 }
 
+TEST(Evaluation, BinaryLogLossClipsBothProbabilityExtremes)
+{
+    VectorXf y(4), probabilities(4);
+    y << 0, 1, 1, 0;
+    
+    // Those values will be clipped
+    probabilities << 0, 1, 0, 1;
+
+    // will contain
+    const auto loss = Brush::Eval::log_loss(y, probabilities);
+
+    // should be next to zero
+    EXPECT_LT(loss(0), 1e-4f);
+    EXPECT_LT(loss(1), 1e-4f);
+
+    // should be high, since eps=1e-6
+    EXPECT_GT(loss(2), 13.0f); // -log(eps) > 13 --> eps < e^{-13}
+    EXPECT_GT(loss(3), 13.0f);
+}
+
 
 // TEST(EvaluationTest, UpdateFitnessTest) {
 //     // TODO: Add test case for update_fitness function
