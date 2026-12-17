@@ -62,6 +62,50 @@ TEST(Program, MakeRegressor)
         }
 }
 
+TEST(Program, DotLabelsOrderedTemporalOperands)
+{
+    const json definition = {{"Tree", {
+        {{"node_type", "Add"}, {"is_weighted", false}},
+        {{"node_type", "Terminal"}, {"feature", "left_feature"},
+         {"is_weighted", true}, {"W", 2.0}},
+        {{"node_type", "Terminal"}, {"feature", "right_feature"},
+         {"is_weighted", false}}
+    }}, {"is_fitted_", false}};
+
+    for (auto type : {NodeType::Before, NodeType::After, NodeType::During,
+                      NodeType::CustomBinaryOp}) {
+
+        RegressorProgram program = definition;
+        program.Tree.begin()->node_type = type;
+        
+        const auto dot = program.get_dot_model();
+
+        EXPECT_NE(dot.find("-> \"left_feature\" [label=\"left (weight 2.00)\""), string::npos);
+        EXPECT_NE(dot.find("-> \"right_feature\" [label=\"right\""), string::npos);
+    }
+}
+
+TEST(Program, DotLabelsOrderedMatrixArguments)
+{
+    RepresenterProgram program;
+    Node root(NodeType::Sin, Signature<ArrayXXf(ArrayXf, ArrayXf, ArrayXf)>{});
+    root.set_is_weighted(false);
+
+    auto top = program.Tree.insert(program.Tree.begin(), root);
+
+    for (const auto& name : {"first", "second", "third"}) {
+        Node child(NodeType::Terminal, Signature<ArrayXf()>{}, false, name);
+        child.set_is_weighted(false);
+        program.Tree.append_child(top, child);
+    }
+
+    const auto dot = program.get_dot_model();
+
+    EXPECT_NE(dot.find("-> \"first\" [label=\"arg 1\""), string::npos);
+    EXPECT_NE(dot.find("-> \"second\" [label=\"arg 2\""), string::npos);
+    EXPECT_NE(dot.find("-> \"third\" [label=\"arg 3\""), string::npos);
+}
+
 TEST(Program, FitRegressor)
 {
     Parameters params;
