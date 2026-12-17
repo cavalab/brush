@@ -24,6 +24,10 @@ class EstimatorInterface():
         Population size.
     max_gens : int, default 100
         Maximum iterations of the algorithm.
+    optimizer_max_iterations : int, default 7
+        Maximum iterations for each weight optimization. Set to 0 to skip
+        weight optimization; split nodes are still fitted. Ordinal models
+        apply the limit separately to each threshold branch.
     max_time: int, optional (default: -1)
         Maximum time terminational criterion in seconds. If -1, not used.
     max_stall: int, optional (default: 0)
@@ -69,12 +73,19 @@ class EstimatorInterface():
         A dictionary with keys naming the function set and values giving the probability
         of sampling them, or a list of functions which will be weighted uniformly.
         If empty, all available functions are included in the search space.
+        ``And`` and ``Or`` combine two Boolean conditions per sample; ``All`` and
+        ``Any`` combine two to 64 Boolean conditions per sample, and can grow
+        or shrink through mutation. ``Geq`` fits unfixed literal thresholds
+        using the training split criterion. These operators can be used in the
+        condition of a ``SplitOn`` node.
     feature_types : list or dict, optional
         Explicit feature types (``ArrayF``, ``ArrayI``, or ``ArrayB``), either
         in column order or keyed by DataFrame column name. Unspecified columns
         are inferred: binary values become ``ArrayB``, integral columns with at
         most ten distinct values become ``ArrayI``, and other numeric columns
         become ``ArrayF``. Use ``ArrayI`` for encoded categories of any cardinality.
+        Boolean features reject NaN and infinity; handle missing values before
+        using them.
         DataFrame string and categorical columns are encoded consistently at
         prediction time. For ``SplitBest``, unseen categories follow the other
         branch. It searches all category partitions up to ten values; for larger
@@ -215,6 +226,11 @@ class EstimatorInterface():
         For user-defined values, a list with class weights for each class is
         expected.
         If `scorer` is `"balanced_accuracy"`, this setting is ignored
+    multiclf_root : {"softmax", "ordimax"}, default "softmax"
+        Multiclass output root. "ordimax" treats the sorted class labels as
+        ordered, fitting one binary classifier for each threshold y > class.
+        Its class scores use Frank and Hall's product formula and are
+        normalized to sum to one. Binary classifiers use their usual root.
     logfile: str, optional (default: "")
         If specified, writes CSV logs of the run. "" means don't log.
         Files are appended to (every call to `fit` has its own `run_id`):
@@ -268,6 +284,8 @@ class EstimatorInterface():
         random_state: int = None,
         class_weights: Union[str, List[float]] = "support",
         feature_types: Union[List[str], Dict[str, str]] = None,
+        multiclf_root: str = "softmax",
+        optimizer_max_iterations: int = 7,
     ) -> None:
         self.pop_size = pop_size
         self.max_gens = max_gens
@@ -304,6 +322,8 @@ class EstimatorInterface():
         self.validation_size = validation_size
         self.class_weights = class_weights
         self.feature_types = feature_types
+        self.multiclf_root = multiclf_root
+        self.optimizer_max_iterations = optimizer_max_iterations
 
     def _prepare_feature_types(self, X):
         self.feature_names_ = []
@@ -372,6 +392,19 @@ class EstimatorInterface():
             self.functions_ = self.functions
 
         params = Parameters()
+
+        if (isinstance(self.optimizer_max_iterations, (bool, np.bool_))
+                or not isinstance(self.optimizer_max_iterations, (int, np.integer))
+                or self.optimizer_max_iterations < 0):
+
+            raise ValueError("optimizer_max_iterations must be a non-negative integer")
+
+        params.optimizer_max_iterations = int(self.optimizer_max_iterations)
+
+        if self.multiclf_root not in ("softmax", "ordimax"):
+            raise ValueError("multiclf_root must be 'softmax' or 'ordimax'")
+
+        params.multiclf_root = self.multiclf_root
 
         # Setting up the classification or regression problem
         if self.mode == "classification":

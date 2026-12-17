@@ -337,7 +337,8 @@ void Engine<T>::close_logs()
 
 template <ProgramType T>
 void Engine<T>::print_stats(float fraction, const string& batch_label,
-                            std::optional<double> estimated_remaining)
+                            std::optional<double> estimated_remaining,
+                            unsigned stall_count)
 {
     const auto elapsed = Util::format_duration(timer.Elapsed().count());
     // progress bar
@@ -351,14 +352,22 @@ void Engine<T>::print_stats(float fraction, const string& batch_label,
     std::cout.precision(5);
     std::cout << std::scientific;
     
-    if(params.max_time == -1)
+    if(params.max_time == -1) {
         std::cout << "Generation " << params.current_gen+1 << "/" 
-            << params.max_gens << " [" + bar + space + "]";
-    else
+            << params.max_gens;
+
+        if (params.max_stall != 0)
+            std::cout << " (stale " << stall_count << "/" << params.max_stall << ")";
+    } else {
         std::cout << "Time elapsed " << elapsed
             << "/" << Util::format_duration(params.max_time)
-            << " (Generation " << params.current_gen+1
-            << ") [" + bar + space + "]";
+            << " (Generation " << params.current_gen+1;
+            
+        if (params.max_stall != 0)
+            std::cout << ", stale " << stall_count << "/" << params.max_stall;
+        std::cout << ")";
+    }
+    std::cout << " [" + bar + space + "]";
 
     if (!batch_label.empty())
         std::cout << " (" << batch_label << ")";
@@ -731,7 +740,7 @@ void Engine<T>::run(Dataset &data)
                             // OBS: when we call partial_fit, the python side invokes
                             // engine_.invalidate_population_fit(), so they will all be invalid
                             if (!ind.get_is_fitted() || !ind.program.is_fitted_) {
-                                ind.program.fit(batch, params.class_weights);
+                                ind.program.fit(batch, params.class_weights, params.optimizer_max_iterations);
                                 ind.set_is_fitted(true);
                             }
                             variator.simplify_individual(ind, batch, true);
@@ -753,7 +762,7 @@ void Engine<T>::run(Dataset &data)
                     // The previously selected model can be outside the final
                     // population. Rescore it on the same data before comparing.
                     if (!best_ind.get_is_fitted() || !best_ind.program.is_fitted_) {
-                        best_ind.program.fit(batch, params.class_weights);
+                        best_ind.program.fit(batch, params.class_weights, params.optimizer_max_iterations);
                         best_ind.set_is_fitted(true);
                     }
                     if (params.max_gens == 0 &&
@@ -884,7 +893,8 @@ void Engine<T>::run(Dataset &data)
                         if (params.max_time != -1)
                             time_limit_remaining = params.max_time - timer.Elapsed().count();
                         print_stats(fraction, label,
-                                    generation_times.remaining(remaining_generations, time_limit_remaining));
+                                    generation_times.remaining(remaining_generations, time_limit_remaining),
+                                    stall_count);
                     } else
                         print_progress(fraction, label);
                 }
