@@ -28,6 +28,9 @@ namespace Brush {
 // };
 
 static constexpr size_t MAX_ARGS = 5;
+// Boolean groups can grow without adding nesting. Ordinary operators keep
+// their existing compile-time arity limit.
+static constexpr size_t MAX_BOOLEAN_GROUP_ARGS = 64;
 
 template <typename T> struct Jetify { using type = T;};
 template<> struct Jetify<ArrayXf> { using type = ArrayXfJet;};
@@ -156,6 +159,13 @@ struct NarySignature
 template<typename R, typename Arg, size_t ArgCount> 
 using NarySignature_t = typename NarySignature<R,Arg,ArgCount>::type;
 
+inline size_t boolean_group_signature_hash(size_t arity, bool dual)
+{
+    using Binary = Signature<ArrayXb(ArrayXb, ArrayXb)>;
+    const size_t base = dual ? Binary::Dual::hash() : Binary::hash();
+    return base ^ (size_t(0x9e3779b97f4a7c15ULL) * arity);
+}
+
 /**
  * @brief Makes a tuple of signatures with arity below `MaxArgCount`.
  * 
@@ -258,6 +268,11 @@ struct Signatures<NodeType::Not>{
               Signature<ArrayXb(ArrayXb)>
         >;
     }; 
+
+template<NodeType N>
+struct Signatures<N, enable_if_t<is_in_v<N, NodeType::Any, NodeType::All>>>{
+        using type = NarySignatures_t<ArrayXb, ArrayXb, MAX_ARGS + 1>;
+    };
 
 template<>
 struct Signatures<NodeType::Geq>{ 
@@ -431,6 +446,13 @@ struct Signatures<NodeType::Softmax>
 
         using type = decltype(std::tuple_cat(unaryTuple(), naryTuple()));
     };
+
+template <>
+struct Signatures<NodeType::Ordimax>
+{
+    // Each child is a logit for one P(y > threshold).
+    using type = NarySignatures_t<ArrayXXf, ArrayXf, MAX_ARGS+1>;
+};
 
 } // namespace Brush
 #endif

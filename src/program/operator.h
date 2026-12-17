@@ -271,6 +271,39 @@ struct Operator
 };
 
 //////////////////////////////////////////////////////////////////////////////////
+// Multiclass Program::fit handles ordinal branches sequentially. This
+// operator evaluates their logits and combines the resulting class scores.
+template<typename S, bool Fit>
+struct Operator<NodeType::Ordimax, S, Fit>
+{
+    using RetType = typename S::RetType;
+    using Arg = typename S::FirstArg;
+    using W = typename S::WeightType;
+
+    RetType eval(const Dataset& d, TreeNode& tn, const W** weights = nullptr,
+                 const vector<float>& class_weights = {}) const
+    {
+        Array<typename Arg::Scalar, Dynamic, Dynamic> logits(d.get_n_samples(), S::ArgCount);
+        TreeNode* child = tn.first_child;
+        for (int threshold = 0; threshold < S::ArgCount; ++threshold) {
+            if (!child)
+                HANDLE_ERROR_THROW("Ordimax is missing a threshold branch");
+            if constexpr (Fit) {
+                Dataset binary(d);
+                binary.weight_labels = d.y;
+                binary.y = (d.y > float(threshold)).template cast<float>();
+                binary.classification = true;
+                logits.col(threshold) = child->template fit<Arg>(binary, class_weights);
+            } else {
+                logits.col(threshold) = child->template predict<Arg>(d, weights);
+            }
+            child = child->next_sibling;
+        }
+        return Function<NodeType::Ordimax>{}(logits);
+    }
+};
+
+//////////////////////////////////////////////////////////////////////////////////
 /// Terminal Overload
 template<typename S, bool Fit>
 struct Operator<NodeType::Terminal, S, Fit>
@@ -415,6 +448,102 @@ struct Operator<NodeType::MeanLabel, S, Fit>
 // Operator overloads 
 //  Split
 #include "split.h"
+
+// Evaluate Boolean groups using their runtime child count. Every child must be
+// evaluated in order, including when the result is already known, so weight
+// pointers and fitting side effects remain aligned with the tree.
+template<NodeType NT, typename S, bool Fit>
+struct Operator<NT, S, Fit, enable_if_t<is_in_v<NT, NodeType::Any, NodeType::All>>>
+{
+    using RetType = typename S::RetType;
+    using Scalar = typename RetType::Scalar;
+    using W = typename S::WeightType;
+
+    RetType eval(const Dataset& d, TreeNode& tn, const W** weights = nullptr,
+                 const vector<float>& class_weights = {}) const
+    {
+        RetType result(d.get_n_samples());
+        for (Eigen::Index i = 0; i < result.size(); ++i)
+            result(i) = Scalar(NT == NodeType::All);
+
+        auto* child = tn.first_child;
+        for (size_t arg = 0; arg < tn.data.arg_types.size(); ++arg) {
+            if (!child)
+                HANDLE_ERROR_THROW("Any or All is missing a child");
+            RetType values;
+            if constexpr (Fit)
+                values = child->template fit<RetType>(d, class_weights);
+            else
+                values = child->template predict<RetType>(d, weights);
+            for (Eigen::Index i = 0; i < result.size(); ++i) {
+                if constexpr (std::is_same_v<Scalar, bJet>) {
+                    if constexpr (NT == NodeType::Any)
+                        result(i).a = result(i).a || values(i).a;
+                    else
+                        result(i).a = result(i).a && values(i).a;
+                    result(i).v.setZero();
+                } else if constexpr (NT == NodeType::Any) {
+                    result(i) = result(i) || values(i);
+                } else {
+                    result(i) = result(i) && values(i);
+                }
+            }
+            child = child->next_sibling;
+        }
+        return result;
+    }
+};
+
+// Fit a literal comparison threshold using the same supervised split search
+// as SplitBest. Comparisons between two expressions retain their old behavior.
+template<typename S, bool Fit>
+struct Operator<NodeType::Geq, S, Fit>
+{
+    using RetType = typename S::RetType;
+    using Arg = typename S::FirstArg;
+    using W = typename S::WeightType;
+
+    RetType eval(const Dataset& d, TreeNode& tn, const W** weights = nullptr,
+                 const vector<float>& class_weights = {}) const
+    {
+        auto* left_node = tn.first_child;
+        auto* right_node = left_node ? left_node->next_sibling : nullptr;
+        if (!left_node || !right_node)
+            HANDLE_ERROR_THROW("Geq requires two children");
+        Arg left, right;
+        if constexpr (Fit) {
+            left = left_node->template fit<Arg>(d, class_weights);
+            right = right_node->template fit<Arg>(d, class_weights);
+            if constexpr (std::is_same_v<typename Arg::Scalar, float>) {
+                const bool left_constant = left_node->data.node_type == NodeType::Constant;
+                const bool right_constant = right_node->data.node_type == NodeType::Constant;
+                if (left_constant != right_constant) {
+                    auto* threshold_node = left_constant ? left_node : right_node;
+                    const ArrayXf values = left_constant ? ArrayXf(-right) : ArrayXf(left);
+                    if (!threshold_node->data.weight_is_fixed && values.size() > 1
+                        && d.y.size() == values.size() && values.isFinite().all()) {
+                        const auto [threshold, score] = Split::best_float_threshold(
+                            values, d.y, d.classification, class_weights, d.weight_labels);
+                        const auto classes = d.classification ? unique(d.y) : vector<float>{};
+                        const float unsplit = Split::gain(d.y, d.y, d.classification, classes,
+                                                          class_weights, d.weight_labels, d.weight_labels);
+                        if (std::isfinite(score) && score < MAX_FLT && score < unsplit) {
+                            threshold_node->data.W = left_constant ? -threshold : threshold;
+                            if (left_constant)
+                                left.setConstant(threshold_node->data.W);
+                            else
+                                right.setConstant(threshold_node->data.W);
+                        }
+                    }
+                }
+            }
+        } else {
+            left = left_node->template predict<Arg>(d, weights);
+            right = right_node->template predict<Arg>(d, weights);
+        }
+        return Function<NodeType::Geq>{}(left, right);
+    }
+};
 ////////////////////////////////////////////////////////////////////////////
 // Dispatch functions
 template<typename R, NodeType NT, typename S, bool Fit, typename W> 
