@@ -694,6 +694,9 @@ struct SearchSpace
                 node_map[n.ret_type][n.args_type()][n.node_type] = n;
                 // sampling probability map
                 float w = use_all? 1.0 : user_ops.at(name);
+                // Ordimax is a fixed multiclass root, not a general operator.
+                if constexpr (NT == NodeType::Ordimax)
+                    w = 0.0f;
                 node_map_weights[n.ret_type][n.args_type()][n.node_type] = w;
             }
         }
@@ -738,6 +741,9 @@ struct SearchSpace
         {
             auto nt = [](auto i) { return static_cast<NodeType>(1UL << i); };
             (MakeNodes<nt(Is)>(user_ops, unique_data_types), ...);
+            MakeNodes<NodeType::Ordimax>(user_ops, unique_data_types);
+            MakeNodes<NodeType::Any>(user_ops, unique_data_types);
+            MakeNodes<NodeType::All>(user_ops, unique_data_types);
         }
 }; // SearchSpace
 
@@ -797,13 +803,17 @@ P SearchSpace::make_program(const Parameters& params, int max_d, int max_size)
     }
     else if (P::program_type == ProgramType::MulticlassClassifier)
     {
-        auto softmax = sample_op(NodeType::Softmax, DataType::MatrixF,
-                                 params.n_classes, true);
+        if (params.multiclf_root != "softmax" && params.multiclf_root != "ordimax")
+            HANDLE_ERROR_THROW("multiclf_root must be 'softmax' or 'ordimax'");
+        const bool ordinal = params.multiclf_root == "ordimax";
+        auto softmax = sample_op(ordinal ? NodeType::Ordimax : NodeType::Softmax,
+                                 DataType::MatrixF,
+                                 params.n_classes - (ordinal ? 1 : 0), true);
 
         if (!softmax) // should never happen. Let's keep this here just so we can catch if it ever happens
             HANDLE_ERROR_THROW(fmt::format(
-                "Multiclass Softmax supports between 2 and {} classes; got {}.\n",
-                MAX_ARGS, params.n_classes));
+                "Unsupported multiclass root or class count: {} with {} classes.\n",
+                params.multiclf_root, params.n_classes));
 
                 Node node_softmax = softmax.value();
 

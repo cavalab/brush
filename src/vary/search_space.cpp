@@ -218,6 +218,8 @@ void SearchSpace::init(const Dataset& d, const unordered_map<string,float>& user
                 NodeTypeName.at(static_cast<NodeType>(1UL << op_index))
             );
         }
+        op_names.push_back("Any");
+        op_names.push_back("All");
     }
     else
     {
@@ -289,17 +291,19 @@ void SearchSpace::init(const Dataset& d, const unordered_map<string,float>& user
                 op_names.push_back("OffsetSum");
             }
 
-            // Convert ArrayXf to std::vector<float> for compatibility with std::set
-            std::vector<float> vec(d.y.data(), d.y.data() + d.y.size());
-            std::set<float> unique_classes(vec.begin(), vec.end());
-
-            if (unique_classes.size()==2 && (extended_user_ops.find("Logistic") == extended_user_ops.end())) {
+            // The search space can be built from a subset missing some classes.
+            // Register all classification roots; Parameters selects the one used.
+            if (extended_user_ops.find("Logistic") == extended_user_ops.end()) {
                 extended_user_ops.insert({"Logistic", 0.0f});
                 op_names.push_back("Logistic");
             }
-            else if (extended_user_ops.find("Softmax") == extended_user_ops.end()) {
+            if (extended_user_ops.find("Softmax") == extended_user_ops.end()) {
                 extended_user_ops.insert({"Softmax", 0.0f});
                 op_names.push_back("Softmax");
+            }
+            if (extended_user_ops.find("Ordimax") == extended_user_ops.end()) {
+                extended_user_ops.insert({"Ordimax", 0.0f});
+                op_names.push_back("Ordimax");
             }
         }
 
