@@ -63,7 +63,8 @@ public:
     void print_progress(float percentage, const string& batch_label = "");
     void calculate_stats();
     void print_stats(float fraction, const string& batch_label = "",
-                     std::optional<double> estimated_remaining = std::nullopt);
+                     std::optional<double> estimated_remaining = std::nullopt,
+                     unsigned stall_count = 0);
 
     // all hyperparameters are controlled by the parameter class. please refer to that to change something
     inline Parameters& get_params(){return params;}
