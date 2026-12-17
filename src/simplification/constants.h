@@ -29,6 +29,21 @@ namespace Brush { namespace Simpl{
 
                 // create a copy of the tree
                 Program<P> simplified_program(program);
+                bool ordinal = false;
+                ArrayXXf ordinal_predictions;
+                if constexpr (P == PT::MulticlassClassifier) {
+                    ordinal = simplified_program.Tree.begin()->node_type == NodeType::Ordimax;
+                    if (ordinal)
+                        ordinal_predictions = simplified_program.predict_proba(d);
+                }
+                auto replaceable = [&](auto&& self, const TreeNode* node) -> bool {
+                    if (node->data.get_prob_change() <= 0 || node->data.weight_is_fixed)
+                        return false;
+                    for (auto* child = node->first_child; child; child = child->next_sibling)
+                        if (!self(self, child))
+                            return false;
+                    return true;
+                };
                 
                 // iterate over the tree, trying to replace each node with a constant, and keeping the change if the pred does not change.
                 TreeIter spot = simplified_program.Tree.begin();
@@ -41,6 +56,7 @@ namespace Brush { namespace Simpl{
                     if (Isnt<NodeType::Terminal, NodeType::Constant, NodeType::MeanLabel>(n.node_type)
                     &&  n.get_prob_change()>0
                     &&  (IsWeighable(n.ret_type) || n.ret_type == DataType::ArrayI)
+                    &&  (!ordinal || replaceable(replaceable, spot.node))
                     )
                     {       
                         // TODO: check if holds alternative and use this information, instead of making it templated. Also, return void.
@@ -92,8 +108,27 @@ namespace Brush { namespace Simpl{
                             if (records)
                                 original = spot.node->get_model();
 
+                            const tree<Node> original_branch(spot);
                             simplified_program.Tree.erase_children(spot); 
                             spot = simplified_program.Tree.replace(spot, cte);
+
+                            if constexpr (P == PT::MulticlassClassifier) {
+                                if (ordinal) {
+                                    const ArrayXXf updated = simplified_program.predict_proba(d);
+                                    constexpr float epsilon = 1e-6f;
+                                    auto argmax = Function<NodeType::ArgMax>{};
+                                    const float max_log_change =
+                                        (ordinal_predictions.max(epsilon).min(1.0f - epsilon).log()
+                                         - updated.max(epsilon).min(1.0f - epsilon).log()).abs().maxCoeff();
+                                    if (!(argmax(ordinal_predictions) == argmax(updated)).all()
+                                        || !std::isfinite(max_log_change)
+                                        || max_log_change >= std::sqrt(1e-5f)) {
+                                        spot = simplified_program.Tree.move_ontop(spot, original_branch.begin());
+                                        ++spot;
+                                        continue;
+                                    }
+                                }
+                            }
 
                             if (records)
                                 records->push_back({0, 0, "constants",
