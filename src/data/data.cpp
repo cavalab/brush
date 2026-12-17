@@ -68,6 +68,14 @@ DataType StateType(const State& arg)
 {
     return StateTypes.at(arg.index());
 }
+
+static ArrayXb checked_boolean_values(const ArrayXf& x)
+{
+    if (!x.isFinite().all())
+        HANDLE_ERROR_THROW("Boolean features cannot contain NaN or infinity; handle missing values before using them");
+    return x.cast<bool>();
+}
+
 State check_type(const ArrayXf& x, const string t)
 {
     State tmp;
@@ -78,7 +86,7 @@ State check_type(const ArrayXf& x, const string t)
         DataType feature_type = DataNameType.at(t);
             
         if (feature_type == DataType::ArrayB)
-            tmp = ArrayXb(x.cast<bool>());
+            tmp = checked_boolean_values(x);
         else if (feature_type == DataType::ArrayI)
             tmp = ArrayXi(x.cast<int>());
         else if (feature_type == DataType::ArrayF)
@@ -130,7 +138,7 @@ State cast_type(const ArrayXf& x, const StateRef& x_ref)
     if (std::holds_alternative<ArrayXi>(x_ref))
         return ArrayXi(x.cast<int>());
     else if (std::holds_alternative<ArrayXb>(x_ref))
-        return ArrayXb(x.cast<bool>());
+        return checked_boolean_values(x);
     
     return x;
 }
@@ -162,6 +170,10 @@ Dataset Dataset::operator()(const vector<size_t>& idx) const
     }
     // using constructor 1
     Dataset result(new_features, new_y, this->classification);
+    
+    if (weight_labels.size() > 0)
+        result.weight_labels = weight_labels(idx);
+
     // Preserve the original feature name and type order from parent
     // The constructor's init() may have reordered them, so we fix that here
     result.feature_names = this->feature_names;
