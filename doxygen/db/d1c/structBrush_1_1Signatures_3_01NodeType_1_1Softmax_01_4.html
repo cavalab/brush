@@ -126,26 +126,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/d1c/structB
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a9d9f0bb56d44130476e0c6f3c510d043" id="r_a9d9f0bb56d44130476e0c6f3c510d043"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a9d9f0bb56d44130476e0c6f3c510d043">unaryTuple</a> = std::tuple&lt; <a class="el" href="../../d2/d75/structBrush_1_1Signature.html">Signature</a>&lt;ArrayXXf(ArrayXXf)&gt; &gt;</td></tr>
-<tr class="memitem:aa3dca49ea49a595cf72d565fb1578fe2" id="r_aa3dca49ea49a595cf72d565fb1578fe2"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa3dca49ea49a595cf72d565fb1578fe2">naryTuple</a> = <a class="el" href="../../dc/d5c/namespaceBrush.html#aa7f62d6842debd5e9ff4afabeb46111a">NarySignatures_t</a>&lt;ArrayXXf,ArrayXf,<a class="el" href="../../dc/d5c/namespaceBrush.html#a5720ee549e0df722bd77a7495c0c6f60">MAX_ARGS</a>&gt;</td></tr>
-<tr class="memitem:ac2739d5b9532e5370264dcff1aca5047" id="r_ac2739d5b9532e5370264dcff1aca5047"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ac2739d5b9532e5370264dcff1aca5047">type</a> = decltype(std::tuple_cat(<a class="el" href="#a9d9f0bb56d44130476e0c6f3c510d043">unaryTuple</a>(), <a class="el" href="#aa3dca49ea49a595cf72d565fb1578fe2">naryTuple</a>()))</td></tr>
+<tr class="memitem:aed581434d2c333f39f2f13e33afbdaa1" id="r_aed581434d2c333f39f2f13e33afbdaa1"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aed581434d2c333f39f2f13e33afbdaa1">naryTuple</a> = <a class="el" href="../../dc/d5c/namespaceBrush.html#aa7f62d6842debd5e9ff4afabeb46111a">NarySignatures_t</a>&lt;ArrayXXf,ArrayXf,<a class="el" href="../../dc/d5c/namespaceBrush.html#a5720ee549e0df722bd77a7495c0c6f60">MAX_ARGS</a>+1&gt;</td></tr>
+<tr class="memitem:ac2739d5b9532e5370264dcff1aca5047" id="r_ac2739d5b9532e5370264dcff1aca5047"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ac2739d5b9532e5370264dcff1aca5047">type</a> = decltype(std::tuple_cat(<a class="el" href="#a9d9f0bb56d44130476e0c6f3c510d043">unaryTuple</a>(), <a class="el" href="#aed581434d2c333f39f2f13e33afbdaa1">naryTuple</a>()))</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="../../d8/d8b/signatures_8h_source.html#l00426">426</a> of file <a class="el" href="../../d8/d8b/signatures_8h_source.html">signatures.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="aa3dca49ea49a595cf72d565fb1578fe2" name="aa3dca49ea49a595cf72d565fb1578fe2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3dca49ea49a595cf72d565fb1578fe2">&#9670;&#160;</a></span>naryTuple</h2>
+<a id="aed581434d2c333f39f2f13e33afbdaa1" name="aed581434d2c333f39f2f13e33afbdaa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed581434d2c333f39f2f13e33afbdaa1">&#9670;&#160;</a></span>naryTuple</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="../../d1/d9a/structBrush_1_1Signatures.html">Brush::Signatures</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a31d953b9d49a6b4378f45097047976d0">NodeType::Softmax</a> &gt;::naryTuple = <a class="el" href="../../dc/d5c/namespaceBrush.html#aa7f62d6842debd5e9ff4afabeb46111a">NarySignatures_t</a>&lt;ArrayXXf,ArrayXf,<a class="el" href="../../dc/d5c/namespaceBrush.html#a5720ee549e0df722bd77a7495c0c6f60">MAX_ARGS</a>&gt;</td>
+          <td class="memname">using <a class="el" href="../../d1/d9a/structBrush_1_1Signatures.html">Brush::Signatures</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a31d953b9d49a6b4378f45097047976d0">NodeType::Softmax</a> &gt;::naryTuple = <a class="el" href="../../dc/d5c/namespaceBrush.html#aa7f62d6842debd5e9ff4afabeb46111a">NarySignatures_t</a>&lt;ArrayXXf,ArrayXf,<a class="el" href="../../dc/d5c/namespaceBrush.html#a5720ee549e0df722bd77a7495c0c6f60">MAX_ARGS</a>+1&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d8b/signatures_8h_source.html#l00429">429</a> of file <a class="el" href="../../d8/d8b/signatures_8h_source.html">signatures.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d8b/signatures_8h_source.html#l00430">430</a> of file <a class="el" href="../../d8/d8b/signatures_8h_source.html">signatures.h</a>.</p>
 
 </div>
 </div>
@@ -156,12 +156,12 @@ Public Types</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="../../d1/d9a/structBrush_1_1Signatures.html">Brush::Signatures</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a31d953b9d49a6b4378f45097047976d0">NodeType::Softmax</a> &gt;::type = decltype(std::tuple_cat(<a class="el" href="#a9d9f0bb56d44130476e0c6f3c510d043">unaryTuple</a>(), <a class="el" href="#aa3dca49ea49a595cf72d565fb1578fe2">naryTuple</a>()))</td>
+          <td class="memname">using <a class="el" href="../../d1/d9a/structBrush_1_1Signatures.html">Brush::Signatures</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a31d953b9d49a6b4378f45097047976d0">NodeType::Softmax</a> &gt;::type = decltype(std::tuple_cat(<a class="el" href="#a9d9f0bb56d44130476e0c6f3c510d043">unaryTuple</a>(), <a class="el" href="#aed581434d2c333f39f2f13e33afbdaa1">naryTuple</a>()))</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d8b/signatures_8h_source.html#l00431">431</a> of file <a class="el" href="../../d8/d8b/signatures_8h_source.html">signatures.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d8b/signatures_8h_source.html#l00432">432</a> of file <a class="el" href="../../d8/d8b/signatures_8h_source.html">signatures.h</a>.</p>
 
 </div>
 </div>

@@ -3,6 +3,7 @@
   <compounddef id="d7/da5/classDataset" kind="class" language="C++" prot="public">
     <compoundname>Dataset</compoundname>
     <includes refid="d2/dbd/data_8h" local="no">data.h</includes>
+    <innerclass refid="dc/d7f/structDataset_1_1BatchProgress" prot="public">Dataset::BatchProgress</innerclass>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="d7/da5/classDataset_1a4112a2cb86ce4138c3c4bea966c96b65" prot="private" static="no" mutable="no">
         <type><ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; size_t &gt;</type>
@@ -90,6 +91,21 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/data/data.h" line="66" column="24" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="66" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="d7/da5/classDataset_1a8322f4e275b3ce77fc8bdddf962e9b61" prot="private" static="no" mutable="yes">
+        <type>size_t</type>
+        <definition>size_t Brush::Data::Dataset::batch_epoch</definition>
+        <argsstring></argsstring>
+        <name>batch_epoch</name>
+        <qualifiedname>Dataset::batch_epoch</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="67" column="24" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a1c3dbde303375f3ad0586ad855bcd1bf" prot="private" static="no" mutable="no">
         <type><ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref> &gt;</type>
         <definition>vector&lt;string&gt; Brush::Data::Dataset::feature_name_order_</definition>
@@ -103,7 +119,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="68" column="16" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="68" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="69" column="16" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="69" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -120,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="72" column="21" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="72" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="79" column="21" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="79" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a52d591cce797480e80f8cf1f1482702e" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5f" kindref="member">DataType</ref> &gt;</type>
@@ -135,7 +151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="75" column="21" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="75" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="82" column="21" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a8b9d0d635516aa675f9783d7c6ab1b72" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref> &gt;</type>
@@ -150,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="78" column="21" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="78" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="85" column="21" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="85" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a652aba735323fddf7bf79407e7e4fc83" prot="public" static="no" mutable="no">
         <type>std::unordered_map&lt; <ref refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5f" kindref="member">DataType</ref>, <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref> &gt; &gt;</type>
@@ -165,8 +181,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="81" column="28" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="81" bodyend="-1"/>
-        <referencedby refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">Split::get_best_threshold_by_type</referencedby>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="88" column="28" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="88" bodyend="-1"/>
+        <referencedby refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">Split::get_best_threshold_by_type</referencedby>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a23f1c86e056b6806e7fa66c8fe6ea9ff" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref>, <ref refid="d4/d59/split_8cpp_1aeec1ea0d55dd44db207801471be4f09c" kindref="member">State</ref> &gt;</type>
@@ -181,7 +197,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="84" column="18" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="84" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="91" column="18" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1ade105f069d4f745d44374b7b8a3a9b0d" prot="public" static="no" mutable="no">
         <type>ArrayXf</type>
@@ -196,9 +212,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="90" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="90" bodyend="-1"/>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a771c7574933c9720bdb9fb2e51571bbd" compoundref="d4/df2/split_8h" startline="228" endline="274">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">Split::get_best_threshold_by_type</referencedby>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="97" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="97" bodyend="-1"/>
+        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" compoundref="d4/df2/split_8h" startline="250" endline="300">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
+        <referencedby refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">Split::get_best_threshold_by_type</referencedby>
         <referencedby refid="da/d4c/classBrush_1_1Eval_1_1Scorer_1a3797d5ee458a9b91b165b53a8e53cbf6" compoundref="da/d3b/scorer_8h" startline="63" endline="68">Brush::Eval::Scorer&lt; P &gt;::score</referencedby>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a1a8a1e77afdecb032696bdf38e5c424c" prot="public" static="no" mutable="no">
@@ -214,9 +230,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="93" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="93" bodyend="-1"/>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a771c7574933c9720bdb9fb2e51571bbd" compoundref="d4/df2/split_8h" startline="228" endline="274">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">Split::get_best_threshold_by_type</referencedby>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="100" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="100" bodyend="-1"/>
+        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" compoundref="d4/df2/split_8h" startline="250" endline="300">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
+        <referencedby refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">Split::get_best_threshold_by_type</referencedby>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a8a1a428f46a5c80322000f4bef0a09d4" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::reference_wrapper&lt; const ArrayXXf &gt; &gt;</type>
@@ -230,7 +246,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="94" column="23" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="94" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="101" column="23" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1aae2b4b532ccc55a95f65b75a5cd9e176" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -245,7 +261,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="97" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="97" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="104" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="104" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a6cadfbd9f8a4700361e63defb7d6f6e0" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -259,7 +275,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="98" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="98" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="105" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="105" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a47efbb19e4ca04538d4ef04f0a87d856" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -273,7 +289,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="99" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="99" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="106" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="106" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a6ac1f4f56991e43a782dd519c414916a" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -288,7 +304,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="102" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="102" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="109" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="109" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="d7/da5/classDataset_1a8cba7a5f962538d67012264fb6c97ed4" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -302,7 +318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="103" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="103" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="110" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="110" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -323,7 +339,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="105" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="139" bodyend="182"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="112" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="139" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1aacd5afd19b9cee9d9d84e4290eeabb6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -338,7 +354,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="109" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="419" bodyend="547"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="116" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="420" bodyend="548"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1aa9e841d2f28f1466b82428dddba49227" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d9/d28/classmap" kindref="compound">map</ref>&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref>, <ref refid="d4/d59/split_8cpp_1aeec1ea0d55dd44db207801471be4f09c" kindref="member">State</ref> &gt;</type>
@@ -372,7 +388,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="112" column="13" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="560" bodyend="628"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="119" column="13" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="562" bodyend="630"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1aa09045b1736581575ec928a7eba7dd98" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d9/d28/classmap" kindref="compound">map</ref>&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref>, <ref refid="d4/d59/split_8cpp_1aeec1ea0d55dd44db207801471be4f09c" kindref="member">State</ref> &gt;</type>
@@ -400,7 +416,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="119" column="13" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="631" bodyend="682"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="126" column="13" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="633" bodyend="684"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a2b8f61c5fb8f2128ddbe82108e7644d6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -447,7 +463,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="125" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="125" bodyend="140"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="132" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="132" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1ad017496e1ae05e52999af69f409e19b1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -509,7 +525,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="143" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="143" bodyend="164"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="150" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="150" bodyend="171"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a00560cec5545ae35e9e9dd838647b883" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -560,7 +576,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="167" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="167" bodyend="184"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="174" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="174" bodyend="191"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a8401b18d80d94ca2e4a47e80bc130ec4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -586,7 +602,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="189" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="189" bodyend="202"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="196" column="9" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="196" bodyend="209"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a59ec8554d617a4a99ba7feec09bdc62c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -600,7 +616,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="204" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="204" bodyend="219"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="211" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="211" bodyend="226"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a44ebc4ada574ea7a3a843ae74810aac9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -614,7 +630,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="220" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="220" bodyend="225"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="227" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="227" bodyend="232"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1ae69087b8c020840f254e3679cd324ba5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref></type>
@@ -628,7 +644,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="229" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="383" bodyend="383"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="236" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="384" bodyend="384"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a1ddb847fd1ceff63e60ffd79542409d9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref></type>
@@ -642,7 +658,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="230" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="384" bodyend="384"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="237" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="385" bodyend="385"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a52324d5e7201e2150b60811f8f399844" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref> &gt;</type>
@@ -656,7 +672,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="231" column="16" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="386" bodyend="414"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="238" column="16" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="387" bodyend="415"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a2b7b42b1b16630554b2e49102098a170" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -670,8 +686,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="233" column="20" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="233" bodyend="238"/>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1af103a8ad8b7580d3c3a82b5c997b26c0" compoundref="d4/df2/split_8h" startline="276" endline="306">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::predict</referencedby>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="240" column="20" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="240" bodyend="245"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a6edc04702aee605a766f4a79c375d0c6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -685,7 +700,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="239" column="20" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="239" bodyend="239"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="246" column="20" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="246" bodyend="246"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a5020e43def6267598be0ba3d2b46e616" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref></type>
@@ -700,7 +715,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="242" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="185" bodyend="370"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="249" column="17" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="185" bodyend="371"/>
+      </memberdef>
+      <memberdef kind="function" id="d7/da5/classDataset_1af7ac7c60b5238c1793b88dc6287108ab" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="dc/d7f/structDataset_1_1BatchProgress" kindref="compound">BatchProgress</ref> &gt;</type>
+        <definition>std::optional&lt; BatchProgress &gt; Brush::Data::Dataset::get_batch_progress</definition>
+        <argsstring>() const</argsstring>
+        <name>get_batch_progress</name>
+        <qualifiedname>Dataset::get_batch_progress</qualifiedname>
+        <briefdescription>
+<para>Position of the most recently selected batch, if batching is active. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="252" column="23" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="252" bodyend="257"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1ade358be2a762f2a6df738a41fe1095b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -714,7 +744,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="244" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="549" bodyend="549"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="259" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="550" bodyend="550"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1afa07fa8dff0f8e01293509d6b7cc0dc3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -732,7 +762,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="245" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="550" bodyend="557"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="260" column="14" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="551" bodyend="559"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a2923e87bfc5d20fc3b45b9f72ca71de2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5f" kindref="member">DataType</ref></type>
@@ -750,8 +780,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="247" column="18" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="247" bodyend="267"/>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a771c7574933c9720bdb9fb2e51571bbd" compoundref="d4/df2/split_8h" startline="228" endline="274">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="262" column="18" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="262" bodyend="282"/>
+        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" compoundref="d4/df2/split_8h" startline="250" endline="300">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a52fc24ef058c0e8a3d330aa25e46338d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::array&lt; <ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref>, 2 &gt;</type>
@@ -769,8 +799,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="269" column="20" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="372" bodyend="381"/>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1af103a8ad8b7580d3c3a82b5c997b26c0" compoundref="d4/df2/split_8h" startline="276" endline="306">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::predict</referencedby>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="284" column="20" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="373" bodyend="382"/>
       </memberdef>
       <memberdef kind="function" id="d7/da5/classDataset_1a86f779c55c96ff7182b4e649f87fbf24" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="d4/d59/split_8cpp_1aeec1ea0d55dd44db207801471be4f09c" kindref="member">State</ref></type>
@@ -788,7 +817,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.h" line="271" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="271" bodyend="276"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.h" line="286" column="15" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="286" bodyend="291"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -854,12 +883,13 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/brush/brush/src/data/data.h" line="50" column="1" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="51" bodyend="279"/>
+    <location file="/home/runner/work/brush/brush/src/data/data.h" line="50" column="1" bodyfile="/home/runner/work/brush/brush/src/data/data.h" bodystart="51" bodyend="294"/>
     <listofallmembers>
       <member refid="d7/da5/classDataset_1a3a627573e3e5cc6acb479e2563b6433f" prot="private" virt="non-virtual"><scope>Dataset</scope><name>batch_cycle_batch_cursor</name></member>
       <member refid="d7/da5/classDataset_1afd6922bed58b07c8f18c56c44f5889f5" prot="private" virt="non-virtual"><scope>Dataset</scope><name>batch_cycle_cursor</name></member>
       <member refid="d7/da5/classDataset_1ac9ddc2fde1a1e6a16ae28cb743c71923" prot="private" virt="non-virtual"><scope>Dataset</scope><name>batch_cycle_idx</name></member>
       <member refid="d7/da5/classDataset_1aeecd5f654d8e3cdd3db0a4052171e09f" prot="private" virt="non-virtual"><scope>Dataset</scope><name>batch_cycle_sizes</name></member>
+      <member refid="d7/da5/classDataset_1a8322f4e275b3ce77fc8bdddf962e9b61" prot="private" virt="non-virtual"><scope>Dataset</scope><name>batch_epoch</name></member>
       <member refid="d7/da5/classDataset_1a6ac1f4f56991e43a782dd519c414916a" prot="public" virt="non-virtual"><scope>Dataset</scope><name>batch_size</name></member>
       <member refid="d7/da5/classDataset_1a1a8a1e77afdecb032696bdf38e5c424c" prot="public" virt="non-virtual"><scope>Dataset</scope><name>classification</name></member>
       <member refid="d7/da5/classDataset_1aa09045b1736581575ec928a7eba7dd98" prot="public" virt="non-virtual"><scope>Dataset</scope><name>copy_and_make_features</name></member>
@@ -873,6 +903,7 @@
       <member refid="d7/da5/classDataset_1a23f1c86e056b6806e7fa66c8fe6ea9ff" prot="public" virt="non-virtual"><scope>Dataset</scope><name>features</name></member>
       <member refid="d7/da5/classDataset_1a652aba735323fddf7bf79407e7e4fc83" prot="public" virt="non-virtual"><scope>Dataset</scope><name>features_of_type</name></member>
       <member refid="d7/da5/classDataset_1a5020e43def6267598be0ba3d2b46e616" prot="public" virt="non-virtual"><scope>Dataset</scope><name>get_batch</name></member>
+      <member refid="d7/da5/classDataset_1af7ac7c60b5238c1793b88dc6287108ab" prot="public" virt="non-virtual"><scope>Dataset</scope><name>get_batch_progress</name></member>
       <member refid="d7/da5/classDataset_1ade358be2a762f2a6df738a41fe1095b5" prot="public" virt="non-virtual"><scope>Dataset</scope><name>get_batch_size</name></member>
       <member refid="d7/da5/classDataset_1a2923e87bfc5d20fc3b45b9f72ca71de2" prot="public" virt="non-virtual"><scope>Dataset</scope><name>get_feature_type</name></member>
       <member refid="d7/da5/classDataset_1a52324d5e7201e2150b60811f8f399844" prot="public" virt="non-virtual"><scope>Dataset</scope><name>get_feature_types</name></member>

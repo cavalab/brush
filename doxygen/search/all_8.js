@@ -13,5 +13,6 @@ var searchData=
   ['hash_5fargs_10',['hash_args',['../da/dd5/structBrush_1_1SigBase.html#ad1fb7c49bbae03d555731a517a4329b7',1,'Brush::SigBase::hash_args()'],['../da/dd5/structBrush_1_1SigBase.html#ad1fb7c49bbae03d555731a517a4329b7',1,'Brush::SigBase&lt; R &gt;::hash_args()']]],
   ['hashstorage_11',['HashStorage',['../d4/d71/classBrush_1_1Simpl_1_1HashStorage.html',1,'Brush::Simpl::HashStorage'],['../d4/d71/classBrush_1_1Simpl_1_1HashStorage.html#ac60eb12f5119da28941e61efac059e42',1,'Brush::Simpl::HashStorage::HashStorage()']]],
   ['hashtuple_12',['HashTuple',['../d1/d3a/structBrush_1_1Node.html#ae7b7cdb3fb99aa7d3a807ec58e0d9e9d',1,'Brush::Node::HashTuple'],['../d8/d49/structNode.html#ae7b7cdb3fb99aa7d3a807ec58e0d9e9d',1,'Node::HashTuple']]],
-  ['high_5fresolution_5fclock_13',['high_resolution_clock',['../d8/da4/classBrush_1_1Util_1_1Timer.html#ab650cf34f8650b85732e59d8857eb616',1,'Brush::Util::Timer']]]
+  ['hasoptimizableweight_13',['HasOptimizableWeight',['../dc/d5c/namespaceBrush.html#ace5b23c80b4eada35fbdbdd395e143e4',1,'Brush']]],
+  ['high_5fresolution_5fclock_14',['high_resolution_clock',['../d8/da4/classBrush_1_1Util_1_1Timer.html#ab650cf34f8650b85732e59d8857eb616',1,'Brush::Util::Timer']]]
 ];

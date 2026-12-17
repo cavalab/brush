@@ -6,7 +6,7 @@
     <templateparamlist>
     </templateparamlist>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1a658716df7b04f9fb8f48afc4a5221971" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1ab0ab7f0fc599754f657e2b17f3c132f0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T1</type>
@@ -28,22 +28,55 @@
           <type>const T2 &amp;</type>
           <declname>t2</declname>
         </param>
+    <requiresclause>(!is_one_of_v&lt;typename T1::Scalar, int, <ref refid="dc/d5c/namespaceBrush_1a12cdc4558b7841338641fdc58bbda013" kindref="member">iJet</ref>&gt;)    </requiresclause>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/functions.h" line="80" column="21" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="80" bodyend="80"/>
+        <location file="/home/runner/work/brush/brush/src/program/functions.h" line="81" column="21" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="81" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1ae4a69650ce474716e8bceac9b51befce" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T1</type>
+          </param>
+          <param>
+            <type>typename T2</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto Brush::Function&lt; NodeType::Div &gt;::operator()</definition>
+        <argsstring>(const T1 &amp;t1, const T2 &amp;t2)</argsstring>
+        <name>operator()</name>
+        <qualifiedname>Brush::Function&lt; NodeType::Div &gt;::operator()</qualifiedname>
+        <param>
+          <type>const T1 &amp;</type>
+          <declname>t1</declname>
+        </param>
+        <param>
+          <type>const T2 &amp;</type>
+          <declname>t2</declname>
+        </param>
+    <requiresclause>is_one_of_v&lt;typename T1::Scalar, int, <ref refid="dc/d5c/namespaceBrush_1a12cdc4558b7841338641fdc58bbda013" kindref="member">iJet</ref>&gt;    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/functions.h" line="85" column="21" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="85" bodyend="102"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/brush/brush/src/program/functions.h" line="77" column="5" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="78" bodyend="81"/>
+    <location file="/home/runner/work/brush/brush/src/program/functions.h" line="77" column="5" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="78" bodyend="103"/>
     <listofallmembers>
-      <member refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1a658716df7b04f9fb8f48afc4a5221971" prot="public" virt="non-virtual"><scope>Brush::Function&lt; NodeType::Div &gt;</scope><name>operator()</name></member>
+      <member refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1ab0ab7f0fc599754f657e2b17f3c132f0" prot="public" virt="non-virtual"><scope>Brush::Function&lt; NodeType::Div &gt;</scope><name>operator()</name></member>
+      <member refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1ae4a69650ce474716e8bceac9b51befce" prot="public" virt="non-virtual"><scope>Brush::Function&lt; NodeType::Div &gt;</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

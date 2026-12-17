@@ -13,5 +13,6 @@ var searchData=
   ['dtable_5ffit_10',['dtable_fit',['../dc/d5c/namespaceBrush.html#ab00cdf5cac845f372ec06d02f7a316b5',1,'Brush']]],
   ['dtable_5fpredict_11',['dtable_predict',['../dc/d5c/namespaceBrush.html#a175d0497be0c922c453075fed37ecec0',1,'Brush']]],
   ['dtypes_12',['dtypes',['../d2/df8/structBrush_1_1Util_1_1Normalizer.html#a574c6632238c45c3b505b2c0eab9744e',1,'Brush::Util::Normalizer']]],
-  ['dynamic_5fupdate_13',['dynamic_update',['../db/d10/classBrush_1_1MAB_1_1ThompsonSamplingBandit.html#a08a370a0d6cd8751f1748544ff47e419',1,'Brush::MAB::ThompsonSamplingBandit']]]
+  ['durations_13',['durations',['../d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes.html#a84c75f9815185d4a7776f0bcfa1df569',1,'Brush::Util::RecentGenerationTimes']]],
+  ['dynamic_5fupdate_14',['dynamic_update',['../db/d10/classBrush_1_1MAB_1_1ThompsonSamplingBandit.html#a08a370a0d6cd8751f1748544ff47e419',1,'Brush::MAB::ThompsonSamplingBandit']]]
 ];

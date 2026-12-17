@@ -34,11 +34,15 @@ var annotated_dup =
         [ "Inexact_simplifier", "de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier.html", "de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier" ],
         [ "SimplificationRecord", "d2/d2f/structBrush_1_1Simpl_1_1SimplificationRecord.html", "d2/d2f/structBrush_1_1Simpl_1_1SimplificationRecord" ]
       ] ],
+      [ "Split", "d7/da9/namespaceBrush_1_1Split.html", [
+        [ "Candidate", "d3/db3/structBrush_1_1Split_1_1Candidate.html", "d3/db3/structBrush_1_1Split_1_1Candidate" ]
+      ] ],
       [ "Util", "d6/d2e/namespaceBrush_1_1Util.html", [
         [ "CsvWriter", "de/d31/classBrush_1_1Util_1_1CsvWriter.html", "de/d31/classBrush_1_1Util_1_1CsvWriter" ],
         [ "Log_Stats", "db/d7e/structBrush_1_1Util_1_1Log__Stats.html", "db/d7e/structBrush_1_1Util_1_1Log__Stats" ],
         [ "Logger", "dd/d56/classBrush_1_1Util_1_1Logger.html", "dd/d56/classBrush_1_1Util_1_1Logger" ],
         [ "Normalizer", "d2/df8/structBrush_1_1Util_1_1Normalizer.html", "d2/df8/structBrush_1_1Util_1_1Normalizer" ],
+        [ "RecentGenerationTimes", "d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes.html", "d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes" ],
         [ "Rnd", "d2/d2d/classBrush_1_1Util_1_1Rnd.html", "d2/d2d/classBrush_1_1Util_1_1Rnd" ],
         [ "Timer", "d8/da4/classBrush_1_1Util_1_1Timer.html", "d8/da4/classBrush_1_1Util_1_1Timer" ]
       ] ],
@@ -212,6 +216,9 @@ var annotated_dup =
     ] ],
     [ "nlohmann", "d3/d9b/namespacenlohmann.html", [
       [ "adl_serializer&lt; std::shared_ptr&lt; T &gt; &gt;", "d8/d3c/structnlohmann_1_1adl__serializer_3_01std_1_1shared__ptr_3_01T_01_4_01_4.html", "d8/d3c/structnlohmann_1_1adl__serializer_3_01std_1_1shared__ptr_3_01T_01_4_01_4" ]
+    ] ],
+    [ "Split", "de/dd1/namespaceSplit.html", [
+      [ "Candidate", "d6/dcd/structSplit_1_1Candidate.html", "d6/dcd/structSplit_1_1Candidate" ]
     ] ],
     [ "std", "d8/dcc/namespacestd.html", [
       [ "hash&lt; std::tuple&lt; TT... &gt; &gt;", "de/d30/structstd_1_1hash_3_01std_1_1tuple_3_01TT_8_8_8_01_4_01_4.html", "de/d30/structstd_1_1hash_3_01std_1_1tuple_3_01TT_8_8_8_01_4_01_4" ],

@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes" kind="class" language="C++" prot="public">
+    <compoundname>Brush::Util::RecentGenerationTimes</compoundname>
+    <includes refid="d2/d6a/progress_8h" local="no">progress.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a673f42de7e90aba49895e8fb6d182045" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t Brush::Util::RecentGenerationTimes::window_size</definition>
+        <argsstring></argsstring>
+        <name>window_size</name>
+        <qualifiedname>Brush::Util::RecentGenerationTimes::window_size</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/util/progress.h" line="48" column="29" bodyfile="/home/runner/work/brush/brush/src/util/progress.h" bodystart="48" bodyend="-1"/>
+        <referencedby refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a9e431a28f034527d80b88422c63ecd3a" compoundref="d2/d6a/progress_8h" startline="22" endline="27">record</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a84c75f9815185d4a7776f0bcfa1df569" prot="private" static="no" mutable="no">
+        <type>std::deque&lt; double &gt;</type>
+        <definition>std::deque&lt;double&gt; Brush::Util::RecentGenerationTimes::durations</definition>
+        <argsstring></argsstring>
+        <name>durations</name>
+        <qualifiedname>Brush::Util::RecentGenerationTimes::durations</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/util/progress.h" line="49" column="16" bodyfile="/home/runner/work/brush/brush/src/util/progress.h" bodystart="49" bodyend="-1"/>
+        <referencedby refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a9e431a28f034527d80b88422c63ecd3a" compoundref="d2/d6a/progress_8h" startline="22" endline="27">record</referencedby>
+        <referencedby refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a74f560fa2afa6ffad0dcf96e21a6a13d" compoundref="d2/d6a/progress_8h" startline="31" endline="45">remaining</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a9e431a28f034527d80b88422c63ecd3a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Brush::Util::RecentGenerationTimes::record</definition>
+        <argsstring>(double seconds)</argsstring>
+        <name>record</name>
+        <qualifiedname>Brush::Util::RecentGenerationTimes::record</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>seconds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/util/progress.h" line="22" column="10" bodyfile="/home/runner/work/brush/brush/src/util/progress.h" bodystart="22" bodyend="27"/>
+        <references refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a84c75f9815185d4a7776f0bcfa1df569" compoundref="d2/d6a/progress_8h" startline="49">durations</references>
+        <references refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a673f42de7e90aba49895e8fb6d182045" compoundref="d2/d6a/progress_8h" startline="48">window_size</references>
+        <referencedby refid="d0/d75/classBrush_1_1Engine_1a4248c80ebcd035a70953065045e04705" compoundref="da/d5c/engine_8cpp" startline="576" endline="961">Brush::Engine&lt; T &gt;::run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a74f560fa2afa6ffad0dcf96e21a6a13d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::optional&lt; double &gt;</type>
+        <definition>std::optional&lt; double &gt; Brush::Util::RecentGenerationTimes::remaining</definition>
+        <argsstring>(size_t generations, std::optional&lt; double &gt; time_limit_remaining=std::nullopt) const</argsstring>
+        <name>remaining</name>
+        <qualifiedname>Brush::Util::RecentGenerationTimes::remaining</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>generations</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; double &gt;</type>
+          <declname>time_limit_remaining</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/util/progress.h" line="31" column="19" bodyfile="/home/runner/work/brush/brush/src/util/progress.h" bodystart="31" bodyend="45"/>
+        <references refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a84c75f9815185d4a7776f0bcfa1df569" compoundref="d2/d6a/progress_8h" startline="49">durations</references>
+        <referencedby refid="d0/d75/classBrush_1_1Engine_1a4248c80ebcd035a70953065045e04705" compoundref="da/d5c/engine_8cpp" startline="576" endline="961">Brush::Engine&lt; T &gt;::run</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Brush::Util::RecentGenerationTimes</label>
+        <link refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>durations</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::deque&lt; double &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/brush/brush/src/util/progress.h" line="20" column="1" bodyfile="/home/runner/work/brush/brush/src/util/progress.h" bodystart="20" bodyend="50"/>
+    <listofallmembers>
+      <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a84c75f9815185d4a7776f0bcfa1df569" prot="private" virt="non-virtual"><scope>Brush::Util::RecentGenerationTimes</scope><name>durations</name></member>
+      <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a9e431a28f034527d80b88422c63ecd3a" prot="public" virt="non-virtual"><scope>Brush::Util::RecentGenerationTimes</scope><name>record</name></member>
+      <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a74f560fa2afa6ffad0dcf96e21a6a13d" prot="public" virt="non-virtual"><scope>Brush::Util::RecentGenerationTimes</scope><name>remaining</name></member>
+      <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a673f42de7e90aba49895e8fb6d182045" prot="private" virt="non-virtual"><scope>Brush::Util::RecentGenerationTimes</scope><name>window_size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

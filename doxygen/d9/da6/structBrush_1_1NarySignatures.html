@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d9/da6/structB
 </div><!--header-->
 <div class="contents">
 
-<p>Makes a tuple of signatures with increasing arity up to <span class="tt">MaxArgCount</span>.  
+<p>Makes a tuple of signatures with arity below <span class="tt">MaxArgCount</span>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../d8/d8b/signatures_8h_source.html">signatures.h</a>&gt;</code></p>
@@ -145,13 +145,13 @@ Static Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename R, typename Arg, size_t MaxArgCount&gt;<br />
-struct Brush::NarySignatures&lt; R, Arg, MaxArgCount &gt;</div><p>Makes a tuple of signatures with increasing arity up to <span class="tt">MaxArgCount</span>. </p>
+struct Brush::NarySignatures&lt; R, Arg, MaxArgCount &gt;</div><p>Makes a tuple of signatures with arity below <span class="tt">MaxArgCount</span>. </p>
 <p>Assumes the types of the arguments are identical.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">R</td><td>return type of the signature. </td></tr>
     <tr><td class="paramname">Arg</td><td>shared type of every argument. </td></tr>
-    <tr><td class="paramname">MaxArgCount</td><td>maximum number of arguments. </td></tr>
+    <tr><td class="paramname">MaxArgCount</td><td>exclusive upper bound on the number of arguments. </td></tr>
   </table>
   </dd>
 </dl>

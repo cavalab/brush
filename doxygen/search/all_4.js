@@ -55,7 +55,7 @@ var searchData=
   ['df_52',['df',['../df/d09/structBrush_1_1TinyCostFunction.html#aa2bfb371b47dee9dea885199da1dcc22',1,'Brush::TinyCostFunction']]],
   ['dispatch_5ftable_2ecpp_53',['dispatch_table.cpp',['../df/d47/dispatch__table_8cpp.html',1,'']]],
   ['dispatch_5ftable_2eh_54',['dispatch_table.h',['../df/d61/dispatch__table_8h.html',1,'']]],
-  ['dispatchop_55',['DispatchOp',['../dc/d5c/namespaceBrush.html#a295fffe6ae57b4a3c871c7cfe1450e1d',1,'Brush::DispatchOp(const Data::Dataset &amp;d, TreeNode &amp;tn, const W **weights)'],['../dc/d5c/namespaceBrush.html#a835c559533dfd1b02fb7c2ded01c2442',1,'Brush::DispatchOp(const Data::Dataset &amp;d, TreeNode &amp;tn)']]],
+  ['dispatchop_55',['DispatchOp',['../dc/d5c/namespaceBrush.html#a295fffe6ae57b4a3c871c7cfe1450e1d',1,'Brush::DispatchOp(const Data::Dataset &amp;d, TreeNode &amp;tn, const W **weights)'],['../dc/d5c/namespaceBrush.html#a02bcd61ef8c59e49c6e62f6893ba981c',1,'Brush::DispatchOp(const Data::Dataset &amp;d, TreeNode &amp;tn, const vector&lt; float &gt; &amp;class_weights)']]],
   ['dispatchtable_56',['DispatchTable',['../d3/da8/structBrush_1_1DispatchTable.html',1,'Brush::DispatchTable&lt; Fit &gt;'],['../d3/da8/structBrush_1_1DispatchTable.html#a2fb5ff961bb4cf63fe23573642b28742',1,'Brush::DispatchTable::DispatchTable()'],['../d3/da8/structBrush_1_1DispatchTable.html#ae8aff43f233f9a548a853c961ac184be',1,'Brush::DispatchTable::DispatchTable(DispatchTable const &amp;other)'],['../d3/da8/structBrush_1_1DispatchTable.html#aa88ae2404961ecae9bd5d0528b73706f',1,'Brush::DispatchTable::DispatchTable(DispatchTable &amp;&amp;other) noexcept']]],
   ['distance_57',['distance',['../d2/d2f/structBrush_1_1Simpl_1_1SimplificationRecord.html#a560b967ebfff93bb529f5616f2a0b37a',1,'Brush::Simpl::SimplificationRecord']]],
   ['div_58',['Div',['../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a43d11850893d2fe84a1e618121c1cc0a',1,'Brush']]],
@@ -72,7 +72,8 @@ var searchData=
   ['dummy_2ecpp_69',['dummy.cpp',['../d4/d05/dummy_8cpp.html',1,'']]],
   ['dummy_2eh_70',['dummy.h',['../d2/d94/dummy_8h.html',1,'']]],
   ['dummybandit_71',['DummyBandit',['../dd/d41/classBrush_1_1MAB_1_1DummyBandit.html',1,'Brush::MAB::DummyBandit'],['../dd/d41/classBrush_1_1MAB_1_1DummyBandit.html#a52c1c5b4e2c67706db9db7973ab8e2cb',1,'Brush::MAB::DummyBandit::DummyBandit(vector&lt; string &gt; arms)'],['../dd/d41/classBrush_1_1MAB_1_1DummyBandit.html#ab1f789efb2c1a00b22352b0a69b5ce13',1,'Brush::MAB::DummyBandit::DummyBandit(map&lt; string, float &gt; arms_probs)']]],
-  ['during_72',['During',['../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a6bff18384c86302924dc53ce5595a5ee',1,'Brush']]],
-  ['during_73',['during',['../d7/d56/structBrush_1_1Data_1_1TimeSeries.html#a5909f9853c5891a7369f378725a99550',1,'Brush::Data::TimeSeries::during()'],['../d0/d8e/structTimeSeries.html#a5909f9853c5891a7369f378725a99550',1,'TimeSeries::during()']]],
-  ['dynamic_5fupdate_74',['dynamic_update',['../db/d10/classBrush_1_1MAB_1_1ThompsonSamplingBandit.html#a08a370a0d6cd8751f1748544ff47e419',1,'Brush::MAB::ThompsonSamplingBandit']]]
+  ['durations_72',['durations',['../d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes.html#a84c75f9815185d4a7776f0bcfa1df569',1,'Brush::Util::RecentGenerationTimes']]],
+  ['during_73',['During',['../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a6bff18384c86302924dc53ce5595a5ee',1,'Brush']]],
+  ['during_74',['during',['../d7/d56/structBrush_1_1Data_1_1TimeSeries.html#a5909f9853c5891a7369f378725a99550',1,'Brush::Data::TimeSeries::during()'],['../d0/d8e/structTimeSeries.html#a5909f9853c5891a7369f378725a99550',1,'TimeSeries::during()']]],
+  ['dynamic_5fupdate_75',['dynamic_update',['../db/d10/classBrush_1_1MAB_1_1ThompsonSamplingBandit.html#a08a370a0d6cd8751f1748544ff47e419',1,'Brush::MAB::ThompsonSamplingBandit']]]
 ];

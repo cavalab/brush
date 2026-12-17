@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="d3/db3/structBrush_1_1Split_1_1Candidate" kind="struct" language="C++" prot="public">
+    <compoundname>Brush::Split::Candidate</compoundname>
+    <includes refid="d7/de0/operator_8h" local="no">operator.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="d3/db3/structBrush_1_1Split_1_1Candidate_1a93bcec0654ed394a87c03bc2bc8c510f" prot="public" static="no" mutable="no">
+        <type><ref refid="d5/d92/classstring" kindref="compound">string</ref></type>
+        <definition>string Brush::Split::Candidate::feature</definition>
+        <argsstring></argsstring>
+        <name>feature</name>
+        <qualifiedname>Brush::Split::Candidate::feature</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="60" column="16" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="d3/db3/structBrush_1_1Split_1_1Candidate_1aeaf7a764ac819f1c285042d609e45ff6" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Brush::Split::Candidate::threshold</definition>
+        <argsstring></argsstring>
+        <name>threshold</name>
+        <qualifiedname>Brush::Split::Candidate::threshold</qualifiedname>
+        <initializer>= 0.0f</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="61" column="15" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="61" bodyend="-1"/>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" compoundref="d4/d59/split_8cpp" startline="28" endline="179">Brush::Split::best_category_split</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="d3/db3/structBrush_1_1Split_1_1Candidate_1a7472a75edb3a9f52f0f215bebc8d156f" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Brush::Split::Candidate::score</definition>
+        <argsstring></argsstring>
+        <name>score</name>
+        <qualifiedname>Brush::Split::Candidate::score</qualifiedname>
+        <initializer>= MAX_FLT</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="62" column="15" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="62" bodyend="-1"/>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" compoundref="d4/d59/split_8cpp" startline="28" endline="179">Brush::Split::best_category_split</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="d3/db3/structBrush_1_1Split_1_1Candidate_1a984ca2353b217a83707d8a6c882be7a8" prot="public" static="no" mutable="no">
+        <type><ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; int &gt;</type>
+        <definition>vector&lt;int&gt; Brush::Split::Candidate::categories</definition>
+        <argsstring></argsstring>
+        <name>categories</name>
+        <qualifiedname>Brush::Split::Candidate::categories</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="63" column="16" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="63" bodyend="-1"/>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" compoundref="d4/d59/split_8cpp" startline="28" endline="179">Brush::Split::best_category_split</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Brush::Split::Candidate</label>
+        <link refid="d3/db3/structBrush_1_1Split_1_1Candidate"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>feature</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>categories</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="2">
+        <label>std::string</label>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::vector&lt; int &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/brush/brush/src/program/split.h" line="59" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="59" bodyend="64"/>
+    <listofallmembers>
+      <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a984ca2353b217a83707d8a6c882be7a8" prot="public" virt="non-virtual"><scope>Brush::Split::Candidate</scope><name>categories</name></member>
+      <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a93bcec0654ed394a87c03bc2bc8c510f" prot="public" virt="non-virtual"><scope>Brush::Split::Candidate</scope><name>feature</name></member>
+      <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a7472a75edb3a9f52f0f215bebc8d156f" prot="public" virt="non-virtual"><scope>Brush::Split::Candidate</scope><name>score</name></member>
+      <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1aeaf7a764ac819f1c285042d609e45ff6" prot="public" virt="non-virtual"><scope>Brush::Split::Candidate</scope><name>threshold</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

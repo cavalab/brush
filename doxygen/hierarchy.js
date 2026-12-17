@@ -9,6 +9,10 @@ var hierarchy =
       [ "Brush::MAB::DummyBandit", "dd/d41/classBrush_1_1MAB_1_1DummyBandit.html", null ],
       [ "Brush::MAB::ThompsonSamplingBandit", "db/d10/classBrush_1_1MAB_1_1ThompsonSamplingBandit.html", null ]
     ] ],
+    [ "Brush::Data::Dataset::BatchProgress", "d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress.html", null ],
+    [ "Dataset::BatchProgress", "dc/d7f/structDataset_1_1BatchProgress.html", null ],
+    [ "Brush::Split::Candidate", "d3/db3/structBrush_1_1Split_1_1Candidate.html", null ],
+    [ "Split::Candidate", "d6/dcd/structSplit_1_1Candidate.html", null ],
     [ "Brush::Sel::NSGA2&lt; T &gt;::comparator_obj", "dd/dc3/structBrush_1_1Sel_1_1NSGA2_1_1comparator__obj.html", null ],
     [ "array&lt; T &gt;::const_iterator", "dc/d95/classarray_1_1const__iterator.html", null ],
     [ "map&lt; K, T &gt;::const_iterator", "d8/d46/classmap_1_1const__iterator.html", null ],
@@ -177,6 +181,7 @@ var hierarchy =
     [ "Brush::Engine&lt; T &gt;::PopSummary", "dd/daf/structBrush_1_1Engine_1_1PopSummary.html", null ],
     [ "Brush::Pop::Population&lt; T &gt;", "da/da3/classBrush_1_1Pop_1_1Population.html", null ],
     [ "Brush::Program&lt; PType &gt;", "db/d88/structBrush_1_1Program.html", null ],
+    [ "Brush::Util::RecentGenerationTimes", "d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes.html", null ],
     [ "Brush::ResidualEvaluator&lt; PT &gt;", "d4/d70/structBrush_1_1ResidualEvaluator.html", null ],
     [ "array&lt; T &gt;::reverse_iterator", "dd/d20/classarray_1_1reverse__iterator.html", null ],
     [ "map&lt; K, T &gt;::reverse_iterator", "dc/ddc/classmap_1_1reverse__iterator.html", null ],

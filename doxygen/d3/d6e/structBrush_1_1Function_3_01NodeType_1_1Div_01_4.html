@@ -125,20 +125,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d3/d6e/structB
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a658716df7b04f9fb8f48afc4a5221971" id="r_a658716df7b04f9fb8f48afc4a5221971"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; </td></tr>
-<tr class="memitem:a658716df7b04f9fb8f48afc4a5221971 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a658716df7b04f9fb8f48afc4a5221971">operator()</a> (const T1 &amp;t1, const T2 &amp;t2)</td></tr>
+<tr class="memitem:ab0ab7f0fc599754f657e2b17f3c132f0" id="r_ab0ab7f0fc599754f657e2b17f3c132f0"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; <br />
+requires (!is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;)</td></tr>
+<tr class="memitem:ab0ab7f0fc599754f657e2b17f3c132f0 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab0ab7f0fc599754f657e2b17f3c132f0">operator()</a> (const T1 &amp;t1, const T2 &amp;t2)</td></tr>
+<tr class="memitem:ae4a69650ce474716e8bceac9b51befce" id="r_ae4a69650ce474716e8bceac9b51befce"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; <br />
+requires is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;</td></tr>
+<tr class="memitem:ae4a69650ce474716e8bceac9b51befce template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ae4a69650ce474716e8bceac9b51befce">operator()</a> (const T1 &amp;t1, const T2 &amp;t2)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00077">77</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a658716df7b04f9fb8f48afc4a5221971" name="a658716df7b04f9fb8f48afc4a5221971"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a658716df7b04f9fb8f48afc4a5221971">&#9670;&#160;</a></span>operator()()</h2>
+<a id="ae4a69650ce474716e8bceac9b51befce" name="ae4a69650ce474716e8bceac9b51befce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4a69650ce474716e8bceac9b51befce">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T1, typename T2&gt; </div>
+template&lt;typename T1, typename T2&gt; <br />
+requires is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -161,7 +166,41 @@ template&lt;typename T1, typename T2&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00080">80</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00085">85</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
+
+</div>
+</div>
+<a id="ab0ab7f0fc599754f657e2b17f3c132f0" name="ab0ab7f0fc599754f657e2b17f3c132f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0ab7f0fc599754f657e2b17f3c132f0">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T1, typename T2&gt; <br />
+requires (!is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="../../d9/d1b/structBrush_1_1Function.html">Brush::Function</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a43d11850893d2fe84a1e618121c1cc0a">NodeType::Div</a> &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">const T1 &amp;</td>          <td class="paramname"><span class="paramname"><em>t1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T2 &amp;</td>          <td class="paramname"><span class="paramname"><em>t2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00081">81</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
 
 </div>
 </div>

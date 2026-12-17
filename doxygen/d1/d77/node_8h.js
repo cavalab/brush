@@ -6,6 +6,7 @@ var node_8h =
     [ "Dataset", "d7/da5/classDataset.html", "d7/da5/classDataset" ],
     [ "DataType", "d1/d77/node_8h.html#a3f2c9b744330ba4a561ac72f048a1a5f", null ],
     [ "Brush::from_json", "dc/d5c/namespaceBrush.html#ad36f62c73493c032059be8cd18590d0e", null ],
+    [ "Brush::HasOptimizableWeight", "dc/d5c/namespaceBrush.html#ace5b23c80b4eada35fbdbdd395e143e4", null ],
     [ "Brush::Is", "dc/d5c/namespaceBrush.html#a4f135739df5fe55a0ff81d943bec8be2", null ],
     [ "Brush::IsCommutative", "dc/d5c/namespaceBrush.html#a2b2fe399958c87099f03e33511fcd3d0", null ],
     [ "Brush::IsDifferentiable", "dc/d5c/namespaceBrush.html#af66d4d1b86198350055ea499bb0238f7", null ],

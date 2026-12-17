@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; Brush 0.1.dev1+gf57d5cc5c documentation</title>
+  <title>Index &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="_static/paint-brush-solid.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=ddbb19f9"></script>
+      <script src="_static/documentation_options.js?v=89a8286e"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -104,6 +104,14 @@
 </li>
       <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset10batch_sizeE">Brush::Data::Dataset::batch_size (C++ member)</a>
 </li>
+      <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset13BatchProgressE">Brush::Data::Dataset::BatchProgress (C++ struct)</a>
+</li>
+      <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset13BatchProgress5batchE">Brush::Data::Dataset::BatchProgress::batch (C++ member)</a>
+</li>
+      <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset13BatchProgress7batchesE">Brush::Data::Dataset::BatchProgress::batches (C++ member)</a>
+</li>
+      <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset13BatchProgress5epochE">Brush::Data::Dataset::BatchProgress::epoch (C++ member)</a>
+</li>
       <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset14classificationE">Brush::Data::Dataset::classification (C++ member)</a>
 </li>
       <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset22copy_and_make_featuresERK8ArrayXXfRK7DatasetRK6vectorI6stringE">Brush::Data::Dataset::copy_and_make_features (C++ function)</a>
@@ -119,6 +127,8 @@
       <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset16features_of_typeE">Brush::Data::Dataset::features_of_type (C++ member)</a>
 </li>
       <li><a href="cpp_api/data.html#_CPPv4NK5Brush4Data7Dataset9get_batchEv">Brush::Data::Dataset::get_batch (C++ function)</a>
+</li>
+      <li><a href="cpp_api/data.html#_CPPv4NK5Brush4Data7Dataset18get_batch_progressEv">Brush::Data::Dataset::get_batch_progress (C++ function)</a>
 </li>
       <li><a href="cpp_api/data.html#_CPPv4N5Brush4Data7Dataset14get_batch_sizeEv">Brush::Data::Dataset::get_batch_size (C++ function)</a>
 </li>
@@ -308,6 +318,8 @@
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine16get_search_spaceEv">Brush::Engine::get_search_space (C++ function)</a>
 </li>
+      <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine25invalidate_population_fitEv">Brush::Engine::invalidate_population_fit (C++ function)</a>
+</li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine9is_fittedE">Brush::Engine::is_fitted (C++ member)</a>
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine10lock_nodesEibb">Brush::Engine::lock_nodes (C++ function)</a>
@@ -320,11 +332,13 @@
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4I_11ProgramTypeEN5Brush6Engine13predict_probaEDaRK3RefIK8ArrayXXfE">Brush::Engine::predict_proba (C++ function)</a>, <a href="cpp_api/engine.html#_CPPv4I_11ProgramTypeEN5Brush6Engine13predict_probaEDaRK7Dataset">[1]</a>
 </li>
-      <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine14print_progressEf">Brush::Engine::print_progress (C++ function)</a>
+      <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine14print_progressEfRK6string">Brush::Engine::print_progress (C++ function)</a>
 </li>
-      <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine11print_statsEf">Brush::Engine::print_stats (C++ function)</a>
+      <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE">Brush::Engine::print_stats (C++ function)</a>
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine3runER7Dataset">Brush::Engine::run (C++ function)</a>
+</li>
+      <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine12set_best_indERK10IndividualI1TE">Brush::Engine::set_best_ind (C++ function)</a>
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush6Engine10set_paramsER10Parameters">Brush::Engine::set_params (C++ function)</a>
 </li>
@@ -584,6 +598,8 @@
 </li>
       <li><a href="cpp_api/node.html#_CPPv4N5Brush4Node8sig_hashE">Brush::Node::sig_hash (C++ member)</a>
 </li>
+      <li><a href="cpp_api/node.html#_CPPv4N5Brush4Node16split_categoriesE">Brush::Node::split_categories (C++ member)</a>
+</li>
       <li><a href="cpp_api/node.html#_CPPv4N5Brush4Node1WE">Brush::Node::W (C++ member)</a>
 </li>
       <li><a href="cpp_api/node.html#_CPPv4N5Brush4Node15weight_is_fixedE">Brush::Node::weight_is_fixed (C++ member)</a>
@@ -702,12 +718,12 @@
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush10Parameters18class_weights_typeE">Brush::Parameters::class_weights_type (C++ member)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush10Parameters7classesE">Brush::Parameters::classes (C++ member)</a>
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush10Parameters14classificationE">Brush::Parameters::classification (C++ member)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush10Parameters24constants_simplificationE">Brush::Parameters::constants_simplification (C++ member)</a>
 </li>
       <li><a href="cpp_api/engine.html#_CPPv4N5Brush10Parameters11current_genE">Brush::Parameters::current_gen (C++ member)</a>
@@ -956,7 +972,7 @@
 </li>
       <li><a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual5errorE">Brush::Pop::Individual::error (C++ member)</a>
 </li>
-      <li><a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfE">Brush::Pop::Individual::fit (C++ function)</a>, <a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual3fitERK7Dataset">[1]</a>
+      <li><a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfE">Brush::Pop::Individual::fit (C++ function)</a>, <a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual3fitERK7Dataset">[1]</a>, <a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual3fitERK7DatasetRK6vectorIfE">[2]</a>
 </li>
       <li><a href="cpp_api/individual.html#_CPPv4N5Brush3Pop10Individual7fitnessE">Brush::Pop::Individual::fitness (C++ member)</a>
 </li>
@@ -1298,7 +1314,13 @@
 </li>
       <li><a href="cpp_api/variation.html#_CPPv4N5Brush3Var9Variation26pop_simplification_recordsEv">Brush::Var::Variation::pop_simplification_records (C++ function)</a>
 </li>
+      <li><a href="cpp_api/variation.html#_CPPv4N5Brush3Var9Variation16reward_variationERK6stringRK10IndividualI1TEf">Brush::Var::Variation::reward_variation (C++ function)</a>
+</li>
       <li><a href="cpp_api/variation.html#_CPPv4N5Brush3Var9Variation12search_spaceE">Brush::Var::Variation::search_space (C++ member)</a>
+</li>
+      <li><a href="cpp_api/variation.html#_CPPv4N5Brush3Var9Variation19simplify_individualER10IndividualI1TERK7Datasetb">Brush::Var::Variation::simplify_individual (C++ function)</a>
+</li>
+      <li><a href="cpp_api/variation.html#_CPPv4N5Brush3Var9Variation12terminal_armERK4Node">Brush::Var::Variation::terminal_arm (C++ function)</a>
 </li>
       <li><a href="cpp_api/variation.html#_CPPv4N5Brush3Var9Variation9update_ssEv">Brush::Var::Variation::update_ss (C++ function)</a>
 </li>

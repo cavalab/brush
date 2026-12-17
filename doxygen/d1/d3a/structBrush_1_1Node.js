@@ -42,6 +42,7 @@ var structBrush_1_1Node =
     [ "ret_type", "d1/d3a/structBrush_1_1Node.html#a65b283648fe779d81ac11f9e4714d920", null ],
     [ "sig_dual_hash", "d1/d3a/structBrush_1_1Node.html#aed6c2af0fae3dd8e5a8aa2fab77479fd", null ],
     [ "sig_hash", "d1/d3a/structBrush_1_1Node.html#a889e0361b55a63a4510a3edabd2fa57c", null ],
+    [ "split_categories", "d1/d3a/structBrush_1_1Node.html#afbf234a5b9d72531c4546dac6e6b53b3", null ],
     [ "W", "d1/d3a/structBrush_1_1Node.html#ab719e64b13753515be49327d98bf2224", null ],
     [ "weight_is_fixed", "d1/d3a/structBrush_1_1Node.html#a3d66063391a65a329ae0c27534d884d5", null ]
 ];

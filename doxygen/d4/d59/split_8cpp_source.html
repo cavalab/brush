@@ -114,137 +114,314 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d4/d59/split_8
 </div><!--header-->
 <div class="contents">
 <a href="../../d4/d59/split_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="../../d7/de0/operator_8h.html">operator.h</a>&quot;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">using </span><a class="code hl_typedef" href="../../d9/d1c/namespaceBrush_1_1Data.html#aeec1ea0d55dd44db207801471be4f09c">Brush::Data::State</a>;</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d7/da9/namespaceBrush_1_1Split.html">Brush::Split</a>{</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a24c9cbb45621f1a04737674db9e224e2">    7</a></span>tuple&lt;string,float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a24c9cbb45621f1a04737674db9e224e2">get_best_variable_and_threshold</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d2/d36/classBrush_1_1Data_1_1Dataset.html">Dataset</a>&amp; d, <a class="code hl_typedef" href="../../df/d61/dispatch__table_8h.html#a5d0d9e773ca46763fb1b1152cafc4179">TreeNode</a>&amp; tn)</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>{</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="comment">/* loops thru variables in d and picks the best threshold</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">     * and feature to split at.</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">using </span>FeatTypes = tuple&lt;ArrayXf,ArrayXi,ArrayXb&gt;;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keyword">constexpr</span> <span class="keyword">auto</span> size = std::tuple_size&lt;FeatTypes&gt;::value;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keyword">auto</span> [feature, threshold, best_score] = <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#acd04486b86f474e72160c903df755c7d">get_best_thresholds&lt;FeatTypes&gt;</a>(d, std::make_index_sequence&lt;size&gt;{});</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">return</span> std::make_tuple(feature, threshold);</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;unordered_set&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">using </span><a class="code hl_typedef" href="../../d9/d1c/namespaceBrush_1_1Data.html#aeec1ea0d55dd44db207801471be4f09c">Brush::Data::State</a>;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">namespace </span><a class="code hl_namespace" href="../../d7/da9/namespaceBrush_1_1Split.html">Brush::Split</a>{</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="}">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a24e644c7efad294956073ddb550d4598">    8</a></span><a class="code hl_struct" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html">Candidate</a> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a24e644c7efad294956073ddb550d4598">get_best_split</a>(<span class="keyword">const</span> <a class="code hl_class" href="../../d2/d36/classBrush_1_1Data_1_1Dataset.html">Dataset</a>&amp; d, <span class="keyword">const</span> vector&lt;float&gt;&amp; class_weights)</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="comment">// Compare candidate splits from float, integer, and boolean features.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="comment">// get_best_thresholds (in split.h) selects among the lowest scores,</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="comment">// breaking near-ties randomly.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keyword">using </span>FeatTypes = tuple&lt;ArrayXf,ArrayXi,ArrayXb&gt;;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keyword">constexpr</span> <span class="keyword">auto</span> size = std::tuple_size&lt;FeatTypes&gt;::value;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#af8a4ba5a5244dc49523252f600a1ef80">get_best_thresholds&lt;FeatTypes&gt;</a>(d, class_weights, std::make_index_sequence&lt;size&gt;{});</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>}</div>
 </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a2458c3bb89a9a2245899c6ab26ecf515">get_thresholds&lt;ArrayXb&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a>&amp; x){ <span class="keywordflow">return</span> vector&lt;float&gt;{1.0}; }</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXbJet&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ac5d3cc055d05202b02d1c70993eb61b7">ArrayXbJet</a>&amp; x){ <span class="keywordflow">return</span> vector&lt;float&gt;{1.0}; }</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXi&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ac5cd76eed6ea70d1c8f429ee37ca9fc0">ArrayXi</a>&amp; x){ </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    vector&lt;float&gt; thresholds;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; val : <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x))</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        thresholds.push_back(val);</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">return</span> thresholds;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXiJet&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ad4d3c3e8d9e723792930ef23b3a1da6f">ArrayXiJet</a>&amp; x){ </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    vector&lt;float&gt; thresholds;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; val : <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x))</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        thresholds.push_back(val.a);</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">return</span> thresholds;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXf&gt;</a>(<span class="keyword">const</span> ArrayXf&amp; x){ </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    vector&lt;float&gt; thresholds;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">auto</span> s = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x);</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i =0; i&lt;s.size()-1; ++i)</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="comment">// thresholds.push_back((s.at(i) + s.at(i+1))/2.0);</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        thresholds.push_back(s.at(i+1));</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> thresholds;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXfJet&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#aa9f9c545473315b227a08920cf5882e4">ArrayXfJet</a>&amp; x){ </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    vector&lt;float&gt; thresholds;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">auto</span> s = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i =0; i&lt;s.size()-1; ++i)</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    {</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="comment">// thresholds.push_back((s.at(i).a + s.at(i+1).a)/float(2.0));</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        thresholds.push_back(s.at(i+1).a);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> thresholds;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#af6d96c1b19eb0e43b1697db8b926e70b">   18</a></span><a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#af6d96c1b19eb0e43b1697db8b926e70b">category_mask</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ac5cd76eed6ea70d1c8f429ee37ca9fc0">ArrayXi</a>&amp; x, <span class="keyword">const</span> vector&lt;int&gt;&amp; categories)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="comment">// Membership selects the first branch; other values select the second.</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a> mask(x.size());</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keyword">const</span> std::unordered_set&lt;int&gt; selected(categories.begin(), categories.end());</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; x.size(); ++i)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        mask(i) = selected.find(x(i)) != selected.end();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">return</span> mask;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a5ba9fd9ac16ec865ad83272b1f2cec1e">   28</a></span><a class="code hl_struct" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html">Candidate</a> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a5ba9fd9ac16ec865ad83272b1f2cec1e">best_category_split</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ac5cd76eed6ea70d1c8f429ee37ca9fc0">ArrayXi</a>&amp; x, <span class="keyword">const</span> ArrayXf&amp; y, <span class="keywordtype">bool</span> classification,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                              <span class="keyword">const</span> vector&lt;float&gt;&amp; class_weights)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="comment">// Integer features represent categories: search for a group of values</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">// (for example, {0, 2}) versus all remaining values.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_struct" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html">Candidate</a> best;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">const</span> <span class="keyword">auto</span> categories = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (categories.size() &lt; 2)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">return</span> best;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">const</span> <span class="keyword">auto</span> classes = classification ? <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(y) : vector&lt;float&gt;{};</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">// Aggregate each category once, so candidate groups can be scored without</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="comment">// rescanning every row. Mass is the sum of sample weights (or row count);</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">// class masses are used for Gini, while sums are used for regression.</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">struct </span>Stats {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordtype">double</span> mass = 0.0, sum = 0.0, sum_squared = 0.0;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        vector&lt;double&gt; classes;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">explicit</span> Stats(<span class="keywordtype">size_t</span> n_classes) : classes(n_classes, 0.0) {}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordtype">void</span> add(<span class="keyword">const</span> Stats&amp; other) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            mass += other.mass;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            sum += other.sum;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            sum_squared += other.sum_squared;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; classes.size(); ++i)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                classes[i] += other.classes[i];</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    };</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">template</span>&lt;&gt;</div>
-<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a31a254e869c995a17b22b0bd5adf9aa4">   56</a></span><a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#ae5981aac972763c24e7b668bfca35e96">threshold_mask&lt;State&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d1c/namespaceBrush_1_1Data.html#aeec1ea0d55dd44db207801471be4f09c">State</a>&amp; x, <span class="keyword">const</span> <span class="keywordtype">float</span>&amp; threshold) { </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">return</span> std::visit(</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        [&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; arg) -&gt; <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a> { </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keyword">using </span>T = std::decay_t&lt;<span class="keyword">decltype</span>(arg)&gt;;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (T::NumDimensions == 1)</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#ae5981aac972763c24e7b668bfca35e96">threshold_mask</a>(arg, threshold); </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                <span class="keywordflow">return</span> ArrayXb::Constant(arg.size(), <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        },</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        x</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    );</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    vector&lt;Stats&gt; stats(categories.size(), Stats(classes.size()));</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    std::unordered_map&lt;int, size_t&gt; category_index;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; categories.size(); ++i)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        category_index[categories[i]] = i;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    std::map&lt;float, size_t&gt; class_index;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; classes.size(); ++i)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        class_index[classes[i]] = i;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    Stats total(classes.size());</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; x.size(); ++i) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="comment">// Classification labels are encoded as indices into class_weights.</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="comment">// Regression and unweighted classification give each row weight 1.</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> weight = classification &amp;&amp; !class_weights.empty()</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            ? class_weights.at(<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(y(i))) : 1.0;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keyword">auto</span>&amp; category = stats[category_index.at(x(i))];</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        category.mass += weight;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        category.sum += weight * y(i);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        category.sum_squared += weight * double(y(i)) * y(i);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">if</span> (classification)</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            category.classes[class_index.at(y(i))] += weight;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; category : stats)</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        total.add(category);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="comment">// Consider a group and its complement; a lower post-split score is better.</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">double</span> best_score = std::numeric_limits&lt;double&gt;::infinity();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">auto</span> consider = [&amp;](<span class="keyword">const</span> Stats&amp; left, vector&lt;int&gt; subset) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> right_mass = total.mass - left.mass;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="comment">// A branch with no effective weight cannot define an impurity.</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">if</span> (left.mass &lt;= 0.0 || right_mass &lt;= 0.0)</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordtype">double</span> score;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">if</span> (classification) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="comment">// Weighted average of the two branches&#39; Gini impurities:</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="comment">// 1 - sum(left_class^2 / left_mass + right_class^2 / right_mass) / total_mass.</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <span class="keywordtype">double</span> explained = 0.0;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; classes.size(); ++i) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                <span class="keyword">const</span> <span class="keywordtype">double</span> left_class = left.classes[i];</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                <span class="keyword">const</span> <span class="keywordtype">double</span> right_class = total.classes[i] - left_class;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                explained += left_class * left_class / left.mass</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>                           + right_class * right_class / right_mass;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            score = 1.0 - explained / total.mass;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            <span class="comment">// Within each branch, sum(y^2) - sum(y)^2 / count is the</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <span class="comment">// squared error around its mean. Normalize by the total count.</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> right_sum = total.sum - left.sum;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> left_error = left.sum_squared - left.sum * left.sum / left.mass;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> right_error = total.sum_squared - left.sum_squared</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                                     - right_sum * right_sum / right_mass;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            score = std::max(0.0, (left_error + right_error) / total.mass);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">if</span> (!std::isfinite(score))</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keyword">constexpr</span> <span class="keywordtype">double</span> tolerance = 1e-12;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">if</span> (score &gt; best_score + tolerance)</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="comment">// A partition and its complement have the same score. Always store the</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="comment">// side containing the smallest category; break equal-score ties by the</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="comment">// sorted category list, independently of class-label ordering.</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        std::sort(subset.begin(), subset.end());</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">if</span> (!std::binary_search(subset.begin(), subset.end(), categories.front())) {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            vector&lt;int&gt; complement;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            std::set_difference(categories.begin(), categories.end(), subset.begin(), subset.end(),</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                                std::back_inserter(complement));</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            subset = std::move(complement);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">if</span> (score &lt; best_score - tolerance</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            || (std::abs(score - best_score) &lt;= tolerance &amp;&amp; subset &lt; best.<a class="code hl_variable" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#a984ca2353b217a83707d8a6c882be7a8">categories</a>)) {</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            best_score = score;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            best.<a class="code hl_variable" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#a7472a75edb3a9f52f0f215bebc8d156f">score</a> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(score);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            <span class="comment">// Prediction uses the full category group, not this single value.</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            best.<a class="code hl_variable" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#aeaf7a764ac819f1c285042d609e45ff6">threshold</a> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(subset.front());</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            best.<a class="code hl_variable" href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#a984ca2353b217a83707d8a6c882be7a8">categories</a> = std::move(subset);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    };</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="comment">// Search all unordered partitions for small categorical features. The first</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">// category is always included to avoid testing the same split twice; the</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="comment">// all-categories group is skipped because its other branch would be empty.</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordflow">if</span> (categories.size() &lt;= 10) {</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> combinations = <span class="keywordtype">size_t</span>{1} &lt;&lt; (categories.size() - 1);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> bits = 0; bits + 1 &lt; combinations; ++bits) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            vector&lt;int&gt; subset{categories.front()};</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            Stats left = stats.front();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 1; i &lt; categories.size(); ++i)</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>                <span class="keywordflow">if</span> (bits &amp; (<span class="keywordtype">size_t</span>{1} &lt;&lt; (i - 1))) {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>                    subset.push_back(categories[i]);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>                    left.add(stats[i]);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>                }</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            consider(left, std::move(subset));</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="comment">// Exhaustive search grows exponentially. For larger features, test</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="comment">// single categories and prefixes ordered by target mean (regression)</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="comment">// or by each class&#39;s weighted proportion (classification). These are</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="comment">// candidate splits, so the best possible grouping is not guaranteed.</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="comment">// Separate class orderings also avoid treating class codes as numbers.</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; categories.size(); ++i)</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            consider(stats[i], {categories[i]});</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> orderings = classification ? classes.size() : 1;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> c = 0; c &lt; orderings; ++c) {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            vector&lt;std::pair&lt;double, size_t&gt;&gt; ordered;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; categories.size(); ++i) {</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>                <span class="keyword">const</span> <span class="keywordtype">double</span> value = stats[i].mass &gt; 0.0</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                    ? (classification ? stats[i].classes[c] : stats[i].sum) / stats[i].mass</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                    : 0.0;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                ordered.emplace_back(value, i);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            }</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            std::sort(ordered.begin(), ordered.end());</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>            vector&lt;int&gt; subset;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            Stats left(classes.size());</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i + 1 &lt; ordered.size(); ++i) {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                <span class="keyword">const</span> <span class="keyword">auto</span> category = ordered[i].second;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                subset.push_back(categories[category]);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                left.add(stats[category]);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>                consider(left, subset);</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        }</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    }</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">return</span> best;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>}</div>
 </div>
-<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a34b904a04926a4b4280fb922618cfe19">   68</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a34b904a04926a4b4280fb922618cfe19">gain</a>(<span class="keyword">const</span> ArrayXf&amp; lsplit, </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keyword">const</span> ArrayXf&amp; rsplit, </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordtype">bool</span> classification, vector&lt;float&gt; unique_classes)</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordtype">float</span> lscore, rscore, score;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">if</span> (classification)</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        {</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            lscore = <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">gini_impurity_index</a>(lsplit, unique_classes);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            rscore = <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">gini_impurity_index</a>(rsplit, unique_classes);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <span class="comment">/* cout &lt;&lt; &quot;lscore: &quot; &lt;&lt; lscore &lt;&lt; &quot;\n&quot;; */</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="comment">/* cout &lt;&lt; &quot;rscore: &quot; &lt;&lt; rscore &lt;&lt; &quot;\n&quot;; */</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            score = (lscore*float(lsplit.size()) + </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                    rscore*float(rsplit.size()))</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                        /(<span class="keywordtype">float</span>(lsplit.size()) + <span class="keywordtype">float</span>(rsplit.size()));</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            lscore = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#ad88c0170839ba79e41dc5715e77abfc8">variance</a>(lsplit);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            rscore = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#ad88c0170839ba79e41dc5715e77abfc8">variance</a>(rsplit);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="comment">/* cout &lt;&lt; &quot;lscore: &quot; &lt;&lt; lscore &lt;&lt; &quot;\n&quot;; */</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="comment">/* cout &lt;&lt; &quot;rscore: &quot; &lt;&lt; rscore &lt;&lt; &quot;\n&quot;; */</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            score = (lscore * float(lsplit.size())</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                   + rscore * float(rsplit.size()))</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                / <span class="keywordtype">float</span>(lsplit.size() + rsplit.size());</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> score;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a2458c3bb89a9a2245899c6ab26ecf515">get_thresholds&lt;ArrayXb&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a>&amp; x){ <span class="keywordflow">return</span> vector&lt;float&gt;{1.0}; }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXbJet&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ac5d3cc055d05202b02d1c70993eb61b7">ArrayXbJet</a>&amp; x){ <span class="keywordflow">return</span> vector&lt;float&gt;{1.0}; }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXi&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ac5cd76eed6ea70d1c8f429ee37ca9fc0">ArrayXi</a>&amp; x){ </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    vector&lt;float&gt; thresholds;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; val : <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x))</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        thresholds.push_back(val);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="keywordflow">return</span> thresholds;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>}</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXiJet&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#ad4d3c3e8d9e723792930ef23b3a1da6f">ArrayXiJet</a>&amp; x){ </div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    vector&lt;float&gt; thresholds;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; val : <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x))</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        thresholds.push_back(val.a);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordflow">return</span> thresholds;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>}</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXf&gt;</a>(<span class="keyword">const</span> ArrayXf&amp; x){ </div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    vector&lt;float&gt; thresholds;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keyword">auto</span> s = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="comment">// With x &gt;= threshold, the smallest value puts every row on one side.</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="comment">// Starting at 1 also handles an empty feature without unsigned underflow.</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 1; i &lt; s.size(); ++i)</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        thresholds.push_back(s.at(i));</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">return</span> thresholds;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>}</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="keyword">template</span>&lt;&gt; vector&lt;float&gt; <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">get_thresholds&lt;ArrayXfJet&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#aa9f9c545473315b227a08920cf5882e4">ArrayXfJet</a>&amp; x){ </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    vector&lt;float&gt; thresholds;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keyword">auto</span> s = <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">unique</a>(x);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 1; i &lt; s.size(); ++i)</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    {</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        thresholds.push_back(s.at(i).a);</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    }</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordflow">return</span> thresholds;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>}</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="keyword">template</span>&lt;&gt;</div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a31a254e869c995a17b22b0bd5adf9aa4">  219</a></span><a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#ae5981aac972763c24e7b668bfca35e96">threshold_mask&lt;State&gt;</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="../../d9/d1c/namespaceBrush_1_1Data.html#aeec1ea0d55dd44db207801471be4f09c">State</a>&amp; x, <span class="keyword">const</span> <span class="keywordtype">float</span>&amp; threshold) { </div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordflow">return</span> std::visit(</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        [&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp; arg) -&gt; <a class="code hl_typedef" href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">ArrayXb</a> { </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            <span class="keyword">using </span>T = std::decay_t&lt;<span class="keyword">decltype</span>(arg)&gt;;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (T::NumDimensions == 1)</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#ae5981aac972763c24e7b668bfca35e96">threshold_mask</a>(arg, threshold); </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                <span class="keywordflow">return</span> ArrayXb::Constant(arg.size(), <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        },</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        x</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    );</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>}</div>
 </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="foldopen" id="foldopen00097" data-start="{" data-end="}">
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">   97</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">gini_impurity_index</a>(<span class="keyword">const</span> ArrayXf&amp; classes, </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                          <span class="keyword">const</span> vector&lt;float&gt;&amp; unique_classes)</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>{</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    vector&lt;float&gt; class_weights;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> c : unique_classes){</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        class_weights.push_back(</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keywordtype">float</span>( (classes.cast&lt;<span class="keywordtype">int</span>&gt;() == <span class="keywordtype">int</span>(c)).count())/classes.size()</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        );</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="comment">/* float total_weight=class_weights.sum(); */</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keyword">auto</span> cw = VectorXf::Map(class_weights.data(), class_weights.size());</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordtype">float</span> gini = 1 - cw.dot(cw);</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">return</span> gini;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
+<div class="foldopen" id="foldopen00231" data-start="{" data-end="}">
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#aebbc8cf8fbcfa5f4116f513947eff7a4">  231</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#aebbc8cf8fbcfa5f4116f513947eff7a4">gain</a>(<span class="keyword">const</span> ArrayXf&amp; lsplit, <span class="keyword">const</span> ArrayXf&amp; rsplit, <span class="keywordtype">bool</span> classification,</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>           vector&lt;float&gt; unique_classes, <span class="keyword">const</span> vector&lt;float&gt;&amp; class_weights)</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>{</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordflow">if</span> (classification) {</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="comment">// Accumulate weighted counts for every class in each branch. With no</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        <span class="comment">// class weights, each row counts once, as in the original Gini score.</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keyword">auto</span> weighted_counts = [&amp;](<span class="keyword">const</span> ArrayXf&amp; labels) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            vector&lt;double&gt; counts(unique_classes.size(), 0.0);</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            <span class="keywordtype">double</span> mass = 0.0;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            <span class="keywordflow">for</span> (<span class="keywordtype">float</span> label : labels) {</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                <span class="keyword">const</span> <span class="keywordtype">double</span> weight = class_weights.empty()</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                    ? 1.0 : class_weights.at(<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(label));</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                <span class="keyword">const</span> <span class="keyword">auto</span> it = std::find(unique_classes.begin(), unique_classes.end(), label);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                counts.at(std::distance(unique_classes.begin(), it)) += weight;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                mass += weight;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>            }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            <span class="keywordflow">return</span> std::make_pair(counts, mass);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        };</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keyword">const</span> <span class="keyword">auto</span> [left, left_mass] = weighted_counts(lsplit);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        <span class="keyword">const</span> <span class="keyword">auto</span> [right, right_mass] = weighted_counts(rsplit);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        <span class="comment">// Reject a branch containing no effective sample weight.</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        <span class="keywordflow">if</span> (left_mass &lt;= 0.0 || right_mass &lt;= 0.0)</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            <span class="keywordflow">return</span> MAX_FLT;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="comment">// Weighted mean Gini of the two branches; lower scores are better.</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordtype">double</span> explained = 0.0;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; unique_classes.size(); ++i)</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            explained += left[i] * left[i] / left_mass + right[i] * right[i] / right_mass;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(1.0 - explained / (left_mass + right_mass));</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    }</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#ad88c0170839ba79e41dc5715e77abfc8">variance</a>(lsplit) * <span class="keywordtype">float</span>(lsplit.size()) + <a class="code hl_function" href="../../d6/d2e/namespaceBrush_1_1Util.html#ad88c0170839ba79e41dc5715e77abfc8">variance</a>(rsplit) * <span class="keywordtype">float</span>(rsplit.size()))</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>         / float(lsplit.size() + rsplit.size());</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>}</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>} <span class="comment">//Brush::Split</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="foldopen" id="foldopen00269" data-start="{" data-end="}">
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno"><a class="line" href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">  269</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">gini_impurity_index</a>(<span class="keyword">const</span> ArrayXf&amp; classes, </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>                          <span class="keyword">const</span> vector&lt;float&gt;&amp; unique_classes)</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>{</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    vector&lt;float&gt; class_weights;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> c : unique_classes){</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        class_weights.push_back(</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>            <span class="keywordtype">float</span>( (classes.cast&lt;<span class="keywordtype">int</span>&gt;() == <span class="keywordtype">int</span>(c)).count())/classes.size()</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        );</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    }</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="comment">/* float total_weight=class_weights.sum(); */</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keyword">auto</span> cw = VectorXf::Map(class_weights.data(), class_weights.size());</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="keywordtype">float</span> gini = 1 - cw.dot(cw);</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="keywordflow">return</span> gini;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>}</div>
+</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>} <span class="comment">//Brush::Split</span></div>
 <div class="ttc" id="aclassBrush_1_1Data_1_1Dataset_html"><div class="ttname"><a href="../../d2/d36/classBrush_1_1Data_1_1Dataset.html">Brush::Data::Dataset</a></div><div class="ttdoc">holds variable type data.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dbd/data_8h_source.html#l00050">data.h:51</a></div></div>
-<div class="ttc" id="adispatch__table_8h_html_a5d0d9e773ca46763fb1b1152cafc4179"><div class="ttname"><a href="../../df/d61/dispatch__table_8h.html#a5d0d9e773ca46763fb1b1152cafc4179">TreeNode</a></div><div class="ttdeci">class tree_node_&lt; Node &gt; TreeNode</div><div class="ttdef"><b>Definition</b> <a href="../../df/d61/dispatch__table_8h_source.html#l00023">dispatch_table.h:23</a></div></div>
 <div class="ttc" id="anamespaceBrush_1_1Data_html_aeec1ea0d55dd44db207801471be4f09c"><div class="ttname"><a href="../../d9/d1c/namespaceBrush_1_1Data.html#aeec1ea0d55dd44db207801471be4f09c">Brush::Data::State</a></div><div class="ttdeci">std::variant&lt; ArrayXb, ArrayXi, ArrayXf, ArrayXXb, ArrayXXi, ArrayXXf, TimeSeriesb, TimeSeriesi, TimeSeriesf, ArrayXbJet, ArrayXiJet, ArrayXfJet, ArrayXXbJet, ArrayXXiJet, ArrayXXfJet, TimeSeriesbJet, TimeSeriesiJet, TimeSeriesfJet &gt; State</div><div class="ttdoc">defines the possible types of data flowing thru nodes.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00140">types.h:140</a></div></div>
 <div class="ttc" id="anamespaceBrush_1_1Split_html"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html">Brush::Split</a></div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00011">operator.h:11</a></div></div>
 <div class="ttc" id="anamespaceBrush_1_1Split_html_a001740e0281a7ba6e86bb1107751126c"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c">Brush::Split::get_thresholds</a></div><div class="ttdeci">vector&lt; float &gt; get_thresholds(const T &amp;x)</div></div>
-<div class="ttc" id="anamespaceBrush_1_1Split_html_a2458c3bb89a9a2245899c6ab26ecf515"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a2458c3bb89a9a2245899c6ab26ecf515">Brush::Split::get_thresholds&lt; ArrayXb &gt;</a></div><div class="ttdeci">vector&lt; float &gt; get_thresholds&lt; ArrayXb &gt;(const ArrayXb &amp;x)</div><div class="ttdef"><b>Definition</b> <a href="#l00007">split.cpp:18</a></div></div>
-<div class="ttc" id="anamespaceBrush_1_1Split_html_a24c9cbb45621f1a04737674db9e224e2"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a24c9cbb45621f1a04737674db9e224e2">Brush::Split::get_best_variable_and_threshold</a></div><div class="ttdeci">tuple&lt; string, float &gt; get_best_variable_and_threshold(const Dataset &amp;d, TreeNode &amp;tn)</div><div class="ttdef"><b>Definition</b> <a href="#l00007">split.cpp:7</a></div></div>
-<div class="ttc" id="anamespaceBrush_1_1Split_html_a34b904a04926a4b4280fb922618cfe19"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a34b904a04926a4b4280fb922618cfe19">Brush::Split::gain</a></div><div class="ttdeci">float gain(const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, vector&lt; float &gt; unique_classes)</div><div class="ttdef"><b>Definition</b> <a href="#l00068">split.cpp:68</a></div></div>
-<div class="ttc" id="anamespaceBrush_1_1Split_html_a702498ef9571a67ddbd364fa57bd97ea"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">Brush::Split::gini_impurity_index</a></div><div class="ttdeci">float gini_impurity_index(const ArrayXf &amp;classes, const vector&lt; float &gt; &amp;uc)</div><div class="ttdef"><b>Definition</b> <a href="#l00097">split.cpp:97</a></div></div>
-<div class="ttc" id="anamespaceBrush_1_1Split_html_acd04486b86f474e72160c903df755c7d"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#acd04486b86f474e72160c903df755c7d">Brush::Split::get_best_thresholds</a></div><div class="ttdeci">auto get_best_thresholds(const Dataset &amp;d, std::index_sequence&lt; Is... &gt;)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00157">operator.h:157</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_a2458c3bb89a9a2245899c6ab26ecf515"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a2458c3bb89a9a2245899c6ab26ecf515">Brush::Split::get_thresholds&lt; ArrayXb &gt;</a></div><div class="ttdeci">vector&lt; float &gt; get_thresholds&lt; ArrayXb &gt;(const ArrayXb &amp;x)</div><div class="ttdef"><b>Definition</b> <a href="#l00028">split.cpp:181</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_a24e644c7efad294956073ddb550d4598"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a24e644c7efad294956073ddb550d4598">Brush::Split::get_best_split</a></div><div class="ttdeci">Candidate get_best_split(const Dataset &amp;d, const vector&lt; float &gt; &amp;class_weights={})</div><div class="ttdef"><b>Definition</b> <a href="#l00008">split.cpp:8</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_a5ba9fd9ac16ec865ad83272b1f2cec1e"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a5ba9fd9ac16ec865ad83272b1f2cec1e">Brush::Split::best_category_split</a></div><div class="ttdeci">Candidate best_category_split(const ArrayXi &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={})</div><div class="ttdef"><b>Definition</b> <a href="#l00028">split.cpp:28</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_a702498ef9571a67ddbd364fa57bd97ea"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea">Brush::Split::gini_impurity_index</a></div><div class="ttdeci">float gini_impurity_index(const ArrayXf &amp;classes, const vector&lt; float &gt; &amp;uc)</div><div class="ttdef"><b>Definition</b> <a href="#l00269">split.cpp:269</a></div></div>
 <div class="ttc" id="anamespaceBrush_1_1Split_html_ae5981aac972763c24e7b668bfca35e96"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#ae5981aac972763c24e7b668bfca35e96">Brush::Split::threshold_mask</a></div><div class="ttdeci">ArrayXb threshold_mask(const T &amp;x, const float &amp;threshold)</div><div class="ttdoc">Applies a learned threshold to a feature, returning a mask.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00016">operator.h:16</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_aebbc8cf8fbcfa5f4116f513947eff7a4"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#aebbc8cf8fbcfa5f4116f513947eff7a4">Brush::Split::gain</a></div><div class="ttdeci">float gain(const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, vector&lt; float &gt; unique_classes, const vector&lt; float &gt; &amp;class_weights={})</div><div class="ttdef"><b>Definition</b> <a href="#l00231">split.cpp:231</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_af6d96c1b19eb0e43b1697db8b926e70b"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#af6d96c1b19eb0e43b1697db8b926e70b">Brush::Split::category_mask</a></div><div class="ttdeci">ArrayXb category_mask(const ArrayXi &amp;x, const vector&lt; int &gt; &amp;categories)</div><div class="ttdef"><b>Definition</b> <a href="#l00018">split.cpp:18</a></div></div>
+<div class="ttc" id="anamespaceBrush_1_1Split_html_af8a4ba5a5244dc49523252f600a1ef80"><div class="ttname"><a href="../../d7/da9/namespaceBrush_1_1Split.html#af8a4ba5a5244dc49523252f600a1ef80">Brush::Split::get_best_thresholds</a></div><div class="ttdeci">auto get_best_thresholds(const Dataset &amp;d, const vector&lt; float &gt; &amp;class_weights, std::index_sequence&lt; Is... &gt;)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00151">operator.h:151</a></div></div>
 <div class="ttc" id="anamespaceBrush_1_1Util_html_abbcdb6fb60bd2927a57691262f14420a"><div class="ttname"><a href="../../d6/d2e/namespaceBrush_1_1Util.html#abbcdb6fb60bd2927a57691262f14420a">Brush::Util::unique</a></div><div class="ttdeci">vector&lt; T &gt; unique(vector&lt; T &gt; w)</div><div class="ttdoc">returns unique elements in vector</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d60/utils_8h_source.html#l00334">utils.h:334</a></div></div>
 <div class="ttc" id="anamespaceBrush_1_1Util_html_ad88c0170839ba79e41dc5715e77abfc8"><div class="ttname"><a href="../../d6/d2e/namespaceBrush_1_1Util.html#ad88c0170839ba79e41dc5715e77abfc8">Brush::Util::variance</a></div><div class="ttdeci">float variance(const ArrayXf &amp;v)</div><div class="ttdoc">calculate variance</div><div class="ttdef"><b>Definition</b> <a href="../../de/d06/utils_8cpp_source.html#l00317">utils.cpp:317</a></div></div>
 <div class="ttc" id="anamespaceBrush_html_a1c0079df772d6e050857327591514810"><div class="ttname"><a href="../../dc/d5c/namespaceBrush.html#a1c0079df772d6e050857327591514810">Brush::ArrayXb</a></div><div class="ttdeci">Eigen::Array&lt; bool, Eigen::Dynamic, 1 &gt; ArrayXb</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00039">types.h:39</a></div></div>
@@ -253,6 +430,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d4/d59/split_8
 <div class="ttc" id="anamespaceBrush_html_ac5d3cc055d05202b02d1c70993eb61b7"><div class="ttname"><a href="../../dc/d5c/namespaceBrush.html#ac5d3cc055d05202b02d1c70993eb61b7">Brush::ArrayXbJet</a></div><div class="ttdeci">Eigen::Array&lt; bJet, Eigen::Dynamic, 1 &gt; ArrayXbJet</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00051">types.h:51</a></div></div>
 <div class="ttc" id="anamespaceBrush_html_ad4d3c3e8d9e723792930ef23b3a1da6f"><div class="ttname"><a href="../../dc/d5c/namespaceBrush.html#ad4d3c3e8d9e723792930ef23b3a1da6f">Brush::ArrayXiJet</a></div><div class="ttdeci">Eigen::Array&lt; iJet, Eigen::Dynamic, 1 &gt; ArrayXiJet</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d49/types_8h_source.html#l00050">types.h:50</a></div></div>
 <div class="ttc" id="aoperator_8h_html"><div class="ttname"><a href="../../d7/de0/operator_8h.html">operator.h</a></div></div>
+<div class="ttc" id="astructBrush_1_1Split_1_1Candidate_html"><div class="ttname"><a href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html">Brush::Split::Candidate</a></div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00059">operator.h:59</a></div></div>
+<div class="ttc" id="astructBrush_1_1Split_1_1Candidate_html_a7472a75edb3a9f52f0f215bebc8d156f"><div class="ttname"><a href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#a7472a75edb3a9f52f0f215bebc8d156f">Brush::Split::Candidate::score</a></div><div class="ttdeci">float score</div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00062">operator.h:62</a></div></div>
+<div class="ttc" id="astructBrush_1_1Split_1_1Candidate_html_a984ca2353b217a83707d8a6c882be7a8"><div class="ttname"><a href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#a984ca2353b217a83707d8a6c882be7a8">Brush::Split::Candidate::categories</a></div><div class="ttdeci">vector&lt; int &gt; categories</div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00063">operator.h:63</a></div></div>
+<div class="ttc" id="astructBrush_1_1Split_1_1Candidate_html_aeaf7a764ac819f1c285042d609e45ff6"><div class="ttname"><a href="../../d3/db3/structBrush_1_1Split_1_1Candidate.html#aeaf7a764ac819f1c285042d609e45ff6">Brush::Split::Candidate::threshold</a></div><div class="ttdeci">float threshold</div><div class="ttdef"><b>Definition</b> <a href="../../d7/de0/operator_8h_source.html#l00061">operator.h:61</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

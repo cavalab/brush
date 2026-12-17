@@ -66,20 +66,20 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d1/d32/record_8h_source.html",
-"d2/d2d/classBrush_1_1Util_1_1Rnd.html#aaefc1dfb704aa94c17973a8798e81603",
-"d3/da8/structBrush_1_1DispatchTable.html#a7f205306356c4feb6cb2fdc9509db02e",
-"d4/dc3/structBrush_1_1SearchSpace.html#aa0d0eb72a9afd0fb54c414b66ad822ff",
-"d6/d2e/namespaceBrush_1_1Util.html#aa1982ec999d497f97eed7572863a58fa",
-"d7/d56/structBrush_1_1Data_1_1TimeSeries.html#a0713bbad886421937e47f11c79c1c03b",
-"d8/d3c/structnlohmann_1_1adl__serializer_3_01std_1_1shared__ptr_3_01T_01_4_01_4.html#a92685b9751ed834e511152e058816f29",
-"da/d4c/classBrush_1_1Eval_1_1Scorer.html#a074ffe387edb4090061c5aa0402ebb1d",
-"db/d7e/structBrush_1_1Util_1_1Log__Stats.html#ad6978c4386468c44dd252345c11ca126",
-"dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8affca562be079b9e4e41ea9d6a86c582b",
-"dd/d0f/structBrush_1_1Sel_1_1Selection.html#a717879ee6286397a025fe67b947283d2",
-"de/d83/classBrush_1_1Pop_1_1Individual.html#a4c8b9afd9297b200b8b0527353569297",
-"de/deb/structBrush_1_1Parameters.html#a49392abcea1d48447c024a23137fd788",
-"df/dde/classBrush_1_1MAB_1_1BanditOperator.html#afe6a2789a3e73970c443b7a05b05c6fa"
+"d1/d30/structBrush_1_1Pop_1_1Archive.html#ae48c8db22bdf072955564c079e379610",
+"d2/d2d/classBrush_1_1Util_1_1Rnd.html#a9f0fe39c1fd498b378c8d4abe7b9d71b",
+"d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4.html",
+"d4/db2/selection__operator_8cpp.html",
+"d6/d13/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Abs_00_041c8b69233b6ea6ea1dff31c8b98dd13.html#a810a2d854acc0f1afe07f0a5ba39628c",
+"d6/dd0/structBrush_1_1Fitness.html#af8ccf40c598f102153c058e9f470c9a2",
+"d7/da5/classDataset.html#ab8f3010fa3099efe3aac8fcd3140faf6",
+"d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4.html#a0a729da1a61e625544c79406c1d38a8f",
+"db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4.html#ac2739d5b9532e5370264dcff1aca5047",
+"dc/d31/structBrush_1_1Operator.html#ab4b156eb563db21ac32223aabfb9b92c",
+"dc/d96/structBrush_1_1UnJetify_3_01Data_1_1TimeSeriesiJet_01_4.html",
+"de/d26/nodetype_8h.html#a66dd2004d1ee46aa2b08a5b2ff462d29",
+"de/dd1/namespaceSplit.html#ae73fc4f202315cacaf7c7680a2cd4217",
+"df/d09/structBrush_1_1TinyCostFunction.html#a65a0b55ab386a3727ee7cd800fabf3f6"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

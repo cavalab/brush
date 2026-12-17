@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dataset &mdash; Brush 0.1.dev1+gf57d5cc5c documentation</title>
+  <title>Dataset &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/paint-brush-solid.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=ddbb19f9"></script>
+      <script src="../_static/documentation_options.js?v=89a8286e"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -81,6 +81,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Data7Dataset13get_n_samplesEv"><code class="docutils literal notranslate"><span class="pre">get_n_samples()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Data7Dataset14get_n_featuresEv"><code class="docutils literal notranslate"><span class="pre">get_n_features()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Data7Dataset9get_batchEv"><code class="docutils literal notranslate"><span class="pre">get_batch()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Data7Dataset18get_batch_progressEv"><code class="docutils literal notranslate"><span class="pre">get_batch_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset14get_batch_sizeEv"><code class="docutils literal notranslate"><span class="pre">get_batch_size()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset14set_batch_sizeEf"><code class="docutils literal notranslate"><span class="pre">set_batch_size()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Data7Dataset16get_feature_typeERK6string"><code class="docutils literal notranslate"><span class="pre">get_feature_type()</span></code></a></li>
@@ -99,6 +100,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset13shuffle_splitE"><code class="docutils literal notranslate"><span class="pre">shuffle_split</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset10batch_sizeE"><code class="docutils literal notranslate"><span class="pre">batch_size</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset9use_batchE"><code class="docutils literal notranslate"><span class="pre">use_batch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset13BatchProgressE"><code class="docutils literal notranslate"><span class="pre">Brush::Data::Dataset::BatchProgress</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -250,6 +252,12 @@
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5Brush4Data7Dataset18get_batch_progressEv">
+<span id="_CPPv3NK5Brush4Data7Dataset18get_batch_progressEv"></span><span id="_CPPv2NK5Brush4Data7Dataset18get_batch_progressEv"></span><span id="Brush::Data::Dataset::get_batch_progressC"></span><span class="target" id="d2/d36/classBrush_1_1Data_1_1Dataset_1af7ac7c60b5238c1793b88dc6287108ab"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5Brush4Data7Dataset13BatchProgressE" title="Brush::Data::Dataset::BatchProgress"><span class="n"><span class="pre">BatchProgress</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_batch_progress</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5Brush4Data7Dataset18get_batch_progressEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Position of the most recently selected batch, if batching is active. </p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N5Brush4Data7Dataset14get_batch_sizeEv">
 <span id="_CPPv3N5Brush4Data7Dataset14get_batch_sizeEv"></span><span id="_CPPv2N5Brush4Data7Dataset14get_batch_sizeEv"></span><span id="Brush::Data::Dataset::get_batch_size"></span><span class="target" id="d2/d36/classBrush_1_1Data_1_1Dataset_1ade358be2a762f2a6df738a41fe1095b5"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_batch_size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush4Data7Dataset14get_batch_sizeEv" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -352,6 +360,29 @@
 <dd></dd></dl>
 
 </div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Data7Dataset13BatchProgressE">
+<span id="_CPPv3N5Brush4Data7Dataset13BatchProgressE"></span><span id="_CPPv2N5Brush4Data7Dataset13BatchProgressE"></span><span id="Brush::Data::Dataset::BatchProgress"></span><span class="target" id="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BatchProgress</span></span></span><a class="headerlink" href="#_CPPv4N5Brush4Data7Dataset13BatchProgressE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Data7Dataset13BatchProgress5epochE">
+<span id="_CPPv3N5Brush4Data7Dataset13BatchProgress5epochE"></span><span id="_CPPv2N5Brush4Data7Dataset13BatchProgress5epochE"></span><span id="Brush::Data::Dataset::BatchProgress::epoch__s"></span><span class="target" id="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress_1a8ff1a7ee467505535a97610f73a67e61"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">epoch</span></span></span><a class="headerlink" href="#_CPPv4N5Brush4Data7Dataset13BatchProgress5epochE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Data7Dataset13BatchProgress5batchE">
+<span id="_CPPv3N5Brush4Data7Dataset13BatchProgress5batchE"></span><span id="_CPPv2N5Brush4Data7Dataset13BatchProgress5batchE"></span><span id="Brush::Data::Dataset::BatchProgress::batch__s"></span><span class="target" id="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress_1afa162ec1a964d233d53f6c5d5a6b6270"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">batch</span></span></span><a class="headerlink" href="#_CPPv4N5Brush4Data7Dataset13BatchProgress5batchE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Data7Dataset13BatchProgress7batchesE">
+<span id="_CPPv3N5Brush4Data7Dataset13BatchProgress7batchesE"></span><span id="_CPPv2N5Brush4Data7Dataset13BatchProgress7batchesE"></span><span id="Brush::Data::Dataset::BatchProgress::batches__s"></span><span class="target" id="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress_1af6cb7f9d154dbcdb1c8f417a776e4d03"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">batches</span></span></span><a class="headerlink" href="#_CPPv4N5Brush4Data7Dataset13BatchProgress7batchesE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </section>

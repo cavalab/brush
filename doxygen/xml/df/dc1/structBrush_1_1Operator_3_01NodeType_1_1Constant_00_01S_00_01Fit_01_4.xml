@@ -26,7 +26,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="332" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="332" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="336" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="336" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a9c73f02bcd42c10cd4094ab2f9fb06dd" prot="public" static="no">
         <type>typename S::WeightType</type>
@@ -40,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="333" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="333" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="337" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="337" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" prot="public" static="no">
         <type>conditional_t&lt;((UnaryOp&lt; <ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NT</ref> &gt;||NaryOp&lt; <ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NT</ref> &gt;) &amp;&amp;S::ArgCount &gt; 1), Array&lt; typename S::FirstArg::Scalar, -1, S::ArgCount &gt;, typename S::ArgTypes &gt;</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="101" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="101" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="105" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="105" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" prot="public" static="no">
         <type>typename S::template <ref refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kindref="member">NthType</ref>&lt; N &gt;</type>
@@ -73,11 +73,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="114" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="114" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="118" column="5" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="118" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a1309f7a7253c0899447c91ebfee84a3a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1aeb3c0dc0bf960f76d89836331d719e75" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -96,7 +96,7 @@
         </templateparamlist>
         <type><ref refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1ae31c2ad26f952d7030c85024f68165f6" kindref="member">RetType</ref></type>
         <definition>RetType Brush::Operator&lt; NodeType::Constant, S, Fit &gt;::eval</definition>
-        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights=nullptr) const</argsstring>
+        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights=nullptr, const vector&lt; float &gt; &amp;class_weights={}) const</argsstring>
         <name>eval</name>
         <qualifiedname>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;::eval</qualifiedname>
         <param>
@@ -112,16 +112,18 @@
           <declname>weights</declname>
           <defval>nullptr</defval>
         </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="336" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="336" bodyend="350"/>
-        <references refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a6edc04702aee605a766f4a79c375d0c6" compoundref="d2/dbd/data_8h" startline="239" endline="239">Brush::Data::Dataset::get_n_features</references>
-        <references refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a2b7b42b1b16630554b2e49102098a170" compoundref="d2/dbd/data_8h" startline="233" endline="238">Brush::Data::Dataset::get_n_samples</references>
-        <references refid="d7/d6b/namespaceBrush_1_1util_1ac055af6270e6bbb0cef4f33d70f0cb04" compoundref="d7/de0/operator_8h" startline="20" endline="61">Brush::util::get_weight</references>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="340" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="340" bodyend="354"/>
       </memberdef>
       <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -135,12 +137,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="125" column="5"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="129" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1aa4adc47d9cddb762f26e38747773bba6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>T</type>
         <definition>T Brush::Operator&lt; NT, S, Fit, void &gt;::get_kids</definition>
-        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights=nullptr) const</argsstring>
+        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights, const vector&lt; float &gt; &amp;class_weights) const</argsstring>
         <name>get_kids</name>
         <qualifiedname>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;::get_kids</qualifiedname>
         <param>
@@ -154,7 +156,10 @@
         <param>
           <type>const <ref refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a9c73f02bcd42c10cd4094ab2f9fb06dd" kindref="member">W</ref> **</type>
           <declname>weights</declname>
-          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
         </param>
         <briefdescription>
 <para>get a std::array or eigen array of kids </para>
@@ -163,12 +168,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="131" column="7" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="131" bodyend="159"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="135" column="7" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="135" bodyend="163"/>
       </memberdef>
-      <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kindref="member">NthType</ref>&lt; I &gt;</type>
         <definition>NthType&lt; I &gt; Brush::Operator&lt; NT, S, Fit, void &gt;::get_kid</definition>
-        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights) const</argsstring>
+        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights, const vector&lt; float &gt; &amp;class_weights) const</argsstring>
         <name>get_kid</name>
         <qualifiedname>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;::get_kid</qualifiedname>
         <param>
@@ -183,6 +188,10 @@
           <type>const <ref refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a9c73f02bcd42c10cd4094ab2f9fb06dd" kindref="member">W</ref> **</type>
           <declname>weights</declname>
         </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+        </param>
         <briefdescription>
 <para>gets one kid for a tuple of kids </para>
         </briefdescription>
@@ -190,12 +199,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="163" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="163" bodyend="174"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="167" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="167" bodyend="178"/>
       </memberdef>
-      <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>T</type>
         <definition>T Brush::Operator&lt; NT, S, Fit, void &gt;::get_kids_seq</definition>
-        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights, std::index_sequence&lt; Is... &gt;) const</argsstring>
+        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn, const W **weights, const vector&lt; float &gt; &amp;class_weights, std::index_sequence&lt; Is... &gt;) const</argsstring>
         <name>get_kids_seq</name>
         <qualifiedname>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;::get_kids_seq</qualifiedname>
         <param>
@@ -209,6 +218,10 @@
         <param>
           <type>const <ref refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a9c73f02bcd42c10cd4094ab2f9fb06dd" kindref="member">W</ref> **</type>
           <declname>weights</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
         </param>
         <param>
           <type>std::index_sequence&lt; Is... &gt;</type>
@@ -258,7 +271,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="186" column="7" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="186" bodyend="189"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="190" column="7" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="190" bodyend="193"/>
       </memberdef>
       <memberdef kind="function" id="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1ae31c2ad26f952d7030c85024f68165f6" kindref="member">RetType</ref></type>
@@ -298,7 +311,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="210" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="210" bodyend="213"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="214" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="214" bodyend="217"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -315,7 +328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="110" column="29" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="110" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="114" column="29" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="114" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>auto</type>
@@ -330,23 +343,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="120" column="27" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="120" bodyend="123"/>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="124" column="27" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="124" bodyend="127"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/brush/brush/src/program/operator.h" line="330" column="1" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="331" bodyend="352"/>
+    <location file="/home/runner/work/brush/brush/src/program/operator.h" line="334" column="1" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="335" bodyend="356"/>
     <listofallmembers>
       <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>apply</name></member>
       <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>ArgCount</name></member>
       <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>ArgTypes</name></member>
-      <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a1309f7a7253c0899447c91ebfee84a3a" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>eval</name></member>
+      <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1aeb3c0dc0bf960f76d89836331d719e75" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>eval</name></member>
       <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>F</name></member>
-      <member refid="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>get_kid</name></member>
-      <member refid="dc/d31/structBrush_1_1Operator_1aa4adc47d9cddb762f26e38747773bba6" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>get_kids</name></member>
-      <member refid="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>get_kids_seq</name></member>
+      <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>get_kid</name></member>
+      <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>get_kids</name></member>
+      <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>get_kids_seq</name></member>
       <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>NthType</name></member>
       <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>Operator</name></member>
       <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1ae31c2ad26f952d7030c85024f68165f6" prot="public" virt="non-virtual"><scope>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</scope><name>RetType</name></member>

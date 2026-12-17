@@ -1,0 +1,28 @@
+var namespaceBrush_1_1Split =
+[
+    [ "Candidate", "d3/db3/structBrush_1_1Split_1_1Candidate.html", "d3/db3/structBrush_1_1Split_1_1Candidate" ],
+    [ "best_category_split", "d7/da9/namespaceBrush_1_1Split.html#a5ba9fd9ac16ec865ad83272b1f2cec1e", null ],
+    [ "best_threshold", "d7/da9/namespaceBrush_1_1Split.html#a1a529e8eb8f73d66274875fa7ac3ab6e", null ],
+    [ "category_mask", "d7/da9/namespaceBrush_1_1Split.html#af6d96c1b19eb0e43b1697db8b926e70b", null ],
+    [ "gain", "d7/da9/namespaceBrush_1_1Split.html#aebbc8cf8fbcfa5f4116f513947eff7a4", null ],
+    [ "get_best_split", "d7/da9/namespaceBrush_1_1Split.html#a24e644c7efad294956073ddb550d4598", null ],
+    [ "get_best_threshold_by_type", "d7/da9/namespaceBrush_1_1Split.html#a98df1add5558010566f66dd425d8e7f3", null ],
+    [ "get_best_thresholds", "d7/da9/namespaceBrush_1_1Split.html#af8a4ba5a5244dc49523252f600a1ef80", null ],
+    [ "get_thresholds", "d7/da9/namespaceBrush_1_1Split.html#a001740e0281a7ba6e86bb1107751126c", null ],
+    [ "get_thresholds< ArrayXb >", "d7/da9/namespaceBrush_1_1Split.html#a2458c3bb89a9a2245899c6ab26ecf515", null ],
+    [ "get_thresholds< ArrayXbJet >", "d7/da9/namespaceBrush_1_1Split.html#afedcaa3cd4c8945a45cf2ffd09b069cb", null ],
+    [ "get_thresholds< ArrayXf >", "d7/da9/namespaceBrush_1_1Split.html#aa11b0a18853ea5ce138a587d6adc845b", null ],
+    [ "get_thresholds< ArrayXfJet >", "d7/da9/namespaceBrush_1_1Split.html#a2e0e2f52d0fe0a55b22d95cb6af72771", null ],
+    [ "get_thresholds< ArrayXi >", "d7/da9/namespaceBrush_1_1Split.html#a938b791ea7fee55496f077ff72ad086c", null ],
+    [ "get_thresholds< ArrayXiJet >", "d7/da9/namespaceBrush_1_1Split.html#ab096da9b935cd72a5b274cf4b8b3c838", null ],
+    [ "gini_impurity_index", "d7/da9/namespaceBrush_1_1Split.html#a702498ef9571a67ddbd364fa57bd97ea", null ],
+    [ "stitch", "d7/da9/namespaceBrush_1_1Split.html#a95a1d89dbcce9a23948e284b31bdea96", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#a6271c8c5797d64f510a2af77f22e92a8", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#af04abf98b358d36e56f13fe41110f9c3", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#a43971b4fbb2d5f08a6565a670de1d2fa", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#a70ae464066cbd637d2f2a5f14bc1e138", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#ab79ff675d214159c9ea8d1dae2d44e47", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#ad3da08bcc3527be129a2dee104d10125", null ],
+    [ "threshold_mask", "d7/da9/namespaceBrush_1_1Split.html#ae5981aac972763c24e7b668bfca35e96", null ],
+    [ "threshold_mask< State >", "d7/da9/namespaceBrush_1_1Split.html#a31a254e869c995a17b22b0bd5adf9aa4", null ]
+];

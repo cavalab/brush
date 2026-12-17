@@ -42,6 +42,7 @@ var structNode =
     [ "ret_type", "d8/d49/structNode.html#a65b283648fe779d81ac11f9e4714d920", null ],
     [ "sig_dual_hash", "d8/d49/structNode.html#aed6c2af0fae3dd8e5a8aa2fab77479fd", null ],
     [ "sig_hash", "d8/d49/structNode.html#a889e0361b55a63a4510a3edabd2fa57c", null ],
+    [ "split_categories", "d8/d49/structNode.html#afbf234a5b9d72531c4546dac6e6b53b3", null ],
     [ "W", "d8/d49/structNode.html#ab719e64b13753515be49327d98bf2224", null ],
     [ "weight_is_fixed", "d8/d49/structNode.html#a3d66063391a65a329ae0c27534d884d5", null ]
 ];

@@ -1,11 +1,13 @@
 var classBrush_1_1Data_1_1Dataset =
 [
+    [ "BatchProgress", "d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress.html", "d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress" ],
     [ "Dataset", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a2b8f61c5fb8f2128ddbe82108e7644d6", null ],
     [ "Dataset", "d2/d36/classBrush_1_1Data_1_1Dataset.html#ad017496e1ae05e52999af69f409e19b1", null ],
     [ "Dataset", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a00560cec5545ae35e9e9dd838647b883", null ],
     [ "Dataset", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a8401b18d80d94ca2e4a47e80bc130ec4", null ],
     [ "copy_and_make_features", "d2/d36/classBrush_1_1Data_1_1Dataset.html#aa09045b1736581575ec928a7eba7dd98", null ],
     [ "get_batch", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a5020e43def6267598be0ba3d2b46e616", null ],
+    [ "get_batch_progress", "d2/d36/classBrush_1_1Data_1_1Dataset.html#af7ac7c60b5238c1793b88dc6287108ab", null ],
     [ "get_batch_size", "d2/d36/classBrush_1_1Data_1_1Dataset.html#ade358be2a762f2a6df738a41fe1095b5", null ],
     [ "get_feature_type", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a2923e87bfc5d20fc3b45b9f72ca71de2", null ],
     [ "get_feature_types", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a52324d5e7201e2150b60811f8f399844", null ],
@@ -25,6 +27,7 @@ var classBrush_1_1Data_1_1Dataset =
     [ "batch_cycle_cursor", "d2/d36/classBrush_1_1Data_1_1Dataset.html#afd6922bed58b07c8f18c56c44f5889f5", null ],
     [ "batch_cycle_idx", "d2/d36/classBrush_1_1Data_1_1Dataset.html#ac9ddc2fde1a1e6a16ae28cb743c71923", null ],
     [ "batch_cycle_sizes", "d2/d36/classBrush_1_1Data_1_1Dataset.html#aeecd5f654d8e3cdd3db0a4052171e09f", null ],
+    [ "batch_epoch", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a8322f4e275b3ce77fc8bdddf962e9b61", null ],
     [ "batch_size", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a6ac1f4f56991e43a782dd519c414916a", null ],
     [ "classification", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a1a8a1e77afdecb032696bdf38e5c424c", null ],
     [ "feature_name_order_", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a1c3dbde303375f3ad0586ad855bcd1bf", null ],

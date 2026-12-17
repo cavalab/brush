@@ -150,6 +150,10 @@ Collaboration diagram for Dataset:</div>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:BatchProgress" id="r_BatchProgress"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../dc/d7f/structDataset_1_1BatchProgress.html">BatchProgress</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:afa676d96150281b2384a07e4a3fcc352" id="r_afa676d96150281b2384a07e4a3fcc352"><td class="memItemLeft"><a class="el" href="../../d7/da5/classDataset.html">Dataset</a>&#160;</td><td class="memItemRight"><a class="el" href="#afa676d96150281b2384a07e4a3fcc352">operator()</a> (const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; size_t &gt; &amp;idx) const</td></tr>
@@ -173,6 +177,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6edc04702aee605a766f4a79c375d0c6" id="r_a6edc04702aee605a766f4a79c375d0c6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6edc04702aee605a766f4a79c375d0c6">get_n_features</a> () const</td></tr>
 <tr class="memitem:a5020e43def6267598be0ba3d2b46e616" id="r_a5020e43def6267598be0ba3d2b46e616"><td class="memItemLeft"><a class="el" href="../../d7/da5/classDataset.html">Dataset</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5020e43def6267598be0ba3d2b46e616">get_batch</a> () const</td></tr>
 <tr class="memdesc:a5020e43def6267598be0ba3d2b46e616"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select the next batch without replacement. Classification batches preserve the prevalence of the remaining class-specific queues.  <br /></td></tr>
+<tr class="memitem:af7ac7c60b5238c1793b88dc6287108ab" id="r_af7ac7c60b5238c1793b88dc6287108ab"><td class="memItemLeft">std::optional&lt; <a class="el" href="../../dc/d7f/structDataset_1_1BatchProgress.html">BatchProgress</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af7ac7c60b5238c1793b88dc6287108ab">get_batch_progress</a> () const</td></tr>
+<tr class="memdesc:af7ac7c60b5238c1793b88dc6287108ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of the most recently selected batch, if batching is active.  <br /></td></tr>
 <tr class="memitem:ade358be2a762f2a6df738a41fe1095b5" id="r_ade358be2a762f2a6df738a41fe1095b5"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ade358be2a762f2a6df738a41fe1095b5">get_batch_size</a> ()</td></tr>
 <tr class="memitem:afa07fa8dff0f8e01293509d6b7cc0dc3" id="r_afa07fa8dff0f8e01293509d6b7cc0dc3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afa07fa8dff0f8e01293509d6b7cc0dc3">set_batch_size</a> (float new_size)</td></tr>
 <tr class="memitem:a2923e87bfc5d20fc3b45b9f72ca71de2" id="r_a2923e87bfc5d20fc3b45b9f72ca71de2"><td class="memItemLeft"><a class="el" href="../../dc/d5c/namespaceBrush.html#a3f2c9b744330ba4a561ac72f048a1a5f">DataType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2923e87bfc5d20fc3b45b9f72ca71de2">get_feature_type</a> (const <a class="el" href="../../d5/d92/classstring.html">string</a> &amp;name) const</td></tr>
@@ -212,6 +218,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:aeecd5f654d8e3cdd3db0a4052171e09f" id="r_aeecd5f654d8e3cdd3db0a4052171e09f"><td class="memItemLeft"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aeecd5f654d8e3cdd3db0a4052171e09f">batch_cycle_sizes</a></td></tr>
 <tr class="memitem:afd6922bed58b07c8f18c56c44f5889f5" id="r_afd6922bed58b07c8f18c56c44f5889f5"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#afd6922bed58b07c8f18c56c44f5889f5">batch_cycle_cursor</a> = 0</td></tr>
 <tr class="memitem:a3a627573e3e5cc6acb479e2563b6433f" id="r_a3a627573e3e5cc6acb479e2563b6433f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a3a627573e3e5cc6acb479e2563b6433f">batch_cycle_batch_cursor</a> = 0</td></tr>
+<tr class="memitem:a8322f4e275b3ce77fc8bdddf962e9b61" id="r_a8322f4e275b3ce77fc8bdddf962e9b61"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8322f4e275b3ce77fc8bdddf962e9b61">batch_epoch</a> = 0</td></tr>
 <tr class="memitem:a1c3dbde303375f3ad0586ad855bcd1bf" id="r_a1c3dbde303375f3ad0586ad855bcd1bf"><td class="memItemLeft"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; <a class="el" href="../../d5/d92/classstring.html">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1c3dbde303375f3ad0586ad855bcd1bf">feature_name_order_</a></td></tr>
 <tr class="memdesc:a1c3dbde303375f3ad0586ad855bcd1bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">stores the original feature name order before map sorting  <br /></td></tr>
 </table>
@@ -270,7 +277,7 @@ Private Attributes</h2></td></tr>
 <li>initialize data from a map. </li>
 </ol>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00125">125</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00132">132</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -339,7 +346,7 @@ Private Attributes</h2></td></tr>
 <li>initialize data from a matrix with feature columns. </li>
 </ol>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00143">143</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00150">150</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -398,7 +405,7 @@ Private Attributes</h2></td></tr>
 <li>initialize data from X and feature names </li>
 </ol>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00167">167</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00174">174</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -434,7 +441,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00189">189</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00196">196</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -465,7 +472,7 @@ Private Attributes</h2></td></tr>
 
 <p>turns input into a feature map, with feature types copied from a reference </p>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00631">631</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00633">633</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -490,6 +497,35 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af7ac7c60b5238c1793b88dc6287108ab" name="af7ac7c60b5238c1793b88dc6287108ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7ac7c60b5238c1793b88dc6287108ab">&#9670;&#160;</a></span>get_batch_progress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="../../dc/d7f/structDataset_1_1BatchProgress.html">BatchProgress</a> &gt; <a class="el" href="../../d2/d36/classBrush_1_1Data_1_1Dataset.html#af7ac7c60b5238c1793b88dc6287108ab">Brush::Data::Dataset::get_batch_progress</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Position of the most recently selected batch, if batching is active. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00252">252</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+
+</div>
+</div>
 <a id="ade358be2a762f2a6df738a41fe1095b5" name="ade358be2a762f2a6df738a41fe1095b5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ade358be2a762f2a6df738a41fe1095b5">&#9670;&#160;</a></span>get_batch_size()</h2>
 
@@ -505,7 +541,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00549">549</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00550">550</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -532,16 +568,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00247">247</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00262">262</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d7/da5/classDataset_a2923e87bfc5d20fc3b45b9f72ca71de2_icgraph.png" border="0" usemap="#ad7/da5/classDataset_a2923e87bfc5d20fc3b45b9f72ca71de2_icgraph" loading="lazy" alt=""/></div>
 <map name="ad7/da5/classDataset_a2923e87bfc5d20fc3b45b9f72ca71de2_icgraph" id="ad7/da5/classDataset_a2923e87bfc5d20fc3b45b9f72ca71de2_icgraph">
-<area shape="rect" title=" " alt="" coords="472,39,663,67"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="239,5,424,101"/>
-<area shape="poly" title=" " alt="" coords="454,53,425,56,424,51,459,53"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="5,5,191,101"/>
+<area shape="rect" title=" " alt="" coords="239,39,430,67"/>
+<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a3a77298296216ccaaaf1fd42728c336b" title=" " alt="" coords="5,5,191,101"/>
 <area shape="poly" title=" " alt="" coords="221,54,191,56,191,51,226,53"/>
 </map>
 </div>
@@ -563,7 +597,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00386">386</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00387">387</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -590,7 +624,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00239">239</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00246">246</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -617,22 +651,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00233">233</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d7/da5/classDataset_a2b7b42b1b16630554b2e49102098a170_icgraph.png" border="0" usemap="#ad7/da5/classDataset_a2b7b42b1b16630554b2e49102098a170_icgraph" loading="lazy" alt=""/></div>
-<map name="ad7/da5/classDataset_a2b7b42b1b16630554b2e49102098a170_icgraph" id="ad7/da5/classDataset_a2b7b42b1b16630554b2e49102098a170_icgraph">
-<area shape="rect" title=" " alt="" coords="705,39,884,67"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#af103a8ad8b7580d3c3a82b5c997b26c0" title=" " alt="" coords="472,5,657,101"/>
-<area shape="poly" title=" " alt="" coords="687,53,658,56,658,51,692,53"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="5,5,191,101"/>
-<area shape="poly" title=" " alt="" coords="454,39,424,38,331,35,239,38,192,43,190,38,238,33,331,29,424,33,459,38"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="239,48,424,144"/>
-<area shape="poly" title=" " alt="" coords="459,72,425,81,424,76,454,73"/>
-<area shape="poly" title=" " alt="" coords="221,76,191,73,191,67,226,76"/>
-</map>
-</div>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00240">240</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -651,7 +670,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00383">383</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00384">384</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -670,7 +689,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00384">384</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00385">385</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -697,7 +716,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00220">220</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00227">227</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -718,7 +737,7 @@ Here is the caller graph for this function:</div>
 
 <p>call init at the end of constructors to define metafeatures of the data. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00419">419</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00420">420</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -753,7 +772,7 @@ Here is the caller graph for this function:</div>
 
 <p>turns input data into a feature map </p>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00560">560</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00562">562</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -801,7 +820,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00271">271</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00286">286</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -828,7 +847,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00204">204</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00211">211</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -847,7 +866,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00550">550</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00551">551</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -866,22 +885,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00372">372</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d7/da5/classDataset_a52fc24ef058c0e8a3d330aa25e46338d_icgraph.png" border="0" usemap="#ad7/da5/classDataset_a52fc24ef058c0e8a3d330aa25e46338d_icgraph" loading="lazy" alt=""/></div>
-<map name="ad7/da5/classDataset_a52fc24ef058c0e8a3d330aa25e46338d_icgraph" id="ad7/da5/classDataset_a52fc24ef058c0e8a3d330aa25e46338d_icgraph">
-<area shape="rect" title=" " alt="" coords="705,39,814,67"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#af103a8ad8b7580d3c3a82b5c997b26c0" title=" " alt="" coords="472,5,657,101"/>
-<area shape="poly" title=" " alt="" coords="687,53,658,56,658,51,693,53"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="5,5,191,101"/>
-<area shape="poly" title=" " alt="" coords="454,39,424,38,331,35,239,38,192,43,190,38,238,33,331,29,424,33,459,38"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="239,48,424,144"/>
-<area shape="poly" title=" " alt="" coords="459,72,425,81,424,76,454,73"/>
-<area shape="poly" title=" " alt="" coords="221,76,191,73,191,67,226,76"/>
-</map>
-</div>
+<p class="definition">Definition at line <a class="el" href="../../da/dc9/data_8cpp_source.html#l00373">373</a> of file <a class="el" href="../../da/dc9/data_8cpp_source.html">data.cpp</a>.</p>
 
 </div>
 </div>
@@ -982,6 +986,30 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a8322f4e275b3ce77fc8bdddf962e9b61" name="a8322f4e275b3ce77fc8bdddf962e9b61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8322f4e275b3ce77fc8bdddf962e9b61">&#9670;&#160;</a></span>batch_epoch</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="../../d2/d36/classBrush_1_1Data_1_1Dataset.html#a8322f4e275b3ce77fc8bdddf962e9b61">Brush::Data::Dataset::batch_epoch</a> = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel mutable">mutable</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00067">67</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+
+</div>
+</div>
 <a id="a6ac1f4f56991e43a782dd519c414916a" name="a6ac1f4f56991e43a782dd519c414916a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6ac1f4f56991e43a782dd519c414916a">&#9670;&#160;</a></span>batch_size</h2>
 
@@ -996,7 +1024,7 @@ Here is the caller graph for this function:</div>
 
 <p>percentage of training data size to use in each batch. if 1.0, then all data is used </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00102">102</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00109">109</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1014,7 +1042,7 @@ Here is the caller graph for this function:</div>
 
 <p>whether this is a classification problem </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00093">93</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00100">100</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1040,7 +1068,7 @@ Here is the caller graph for this function:</div>
 
 <p>stores the original feature name order before map sorting </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00068">68</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00069">69</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1058,7 +1086,7 @@ Here is the caller graph for this function:</div>
 
 <p>names of the feature types as string representations. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00078">78</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00085">85</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1076,7 +1104,7 @@ Here is the caller graph for this function:</div>
 
 <p>types of data in the features. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00075">75</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00082">82</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1094,7 +1122,7 @@ Here is the caller graph for this function:</div>
 
 <p>dataset features, as key value pairs </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00084">84</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00091">91</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1112,7 +1140,7 @@ Here is the caller graph for this function:</div>
 
 <p>map from data types to features having that type. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00081">81</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00088">88</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1128,7 +1156,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00099">99</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00106">106</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1170,7 +1198,7 @@ Here is the caller graph for this function:</div>
 
 <p>keeps track of the unique data types in the dataset. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00072">72</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00079">79</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1186,7 +1214,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00103">103</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00110">110</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1202,7 +1230,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00098">98</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00105">105</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1244,7 +1272,7 @@ Here is the caller graph for this function:</div>
 
 <p>percentage of original data used for train. if 0.0, then all data is used for train and validation </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00097">97</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00104">104</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1260,7 +1288,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00094">94</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00101">101</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>
@@ -1278,7 +1306,7 @@ Here is the caller graph for this function:</div>
 
 <p>length N array, the target label </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00090">90</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dbd/data_8h_source.html#l00097">97</a> of file <a class="el" href="../../d2/dbd/data_8h_source.html">data.h</a>.</p>
 
 </div>
 </div>

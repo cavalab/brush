@@ -5,5 +5,6 @@ var searchData=
   ['weights_2',['weights',['../d6/dd0/structBrush_1_1Fitness.html#a1207d03059fa2d786e983270388b1f16',1,'Brush::Fitness']]],
   ['weights_5finit_3',['weights_init',['../de/deb/structBrush_1_1Parameters.html#ad60ceac73cd4773e3d808531463a87eb',1,'Brush::Parameters']]],
   ['weightsmap_4',['weightsMap',['../de/d83/classBrush_1_1Pop_1_1Individual.html#a0445d333388f2198459c25dd2b01794c',1,'Brush::Pop::Individual']]],
-  ['wvalues_5',['wvalues',['../d6/dd0/structBrush_1_1Fitness.html#a972dd960fd7c2a68449827ec987d0671',1,'Brush::Fitness']]]
+  ['window_5fsize_5',['window_size',['../d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes.html#a673f42de7e90aba49895e8fb6d182045',1,'Brush::Util::RecentGenerationTimes']]],
+  ['wvalues_6',['wvalues',['../d6/dd0/structBrush_1_1Fitness.html#a972dd960fd7c2a68449827ec987d0671',1,'Brush::Fitness']]]
 ];

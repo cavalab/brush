@@ -3,6 +3,7 @@ var classBrush_1_1Pop_1_1Individual =
     [ "Individual", "de/d83/classBrush_1_1Pop_1_1Individual.html#a7224f798511c371e30acf92a8aa37a31", null ],
     [ "Individual", "de/d83/classBrush_1_1Pop_1_1Individual.html#acca3bba8a620c4498bf51dc1ddc9aea3", null ],
     [ "fit", "de/d83/classBrush_1_1Pop_1_1Individual.html#a4fbf8d65d5cfe6e28c655d6c2a543902", null ],
+    [ "fit", "de/d83/classBrush_1_1Pop_1_1Individual.html#a218a35f9e8ce6f508f54f2d6d17bc671", null ],
     [ "fit", "de/d83/classBrush_1_1Pop_1_1Individual.html#a96d05b4f293705a35f00f5f60db18a11", null ],
     [ "get_complexity", "de/d83/classBrush_1_1Pop_1_1Individual.html#a14fd7a5cc46f3dde2d71b6ef8f128e05", null ],
     [ "get_depth", "de/d83/classBrush_1_1Pop_1_1Individual.html#ad17e7fd9fab8894a38aa6a46653198d4", null ],

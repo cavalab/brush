@@ -12,6 +12,9 @@ var classBrush_1_1Var_1_1Variation =
     [ "log_simplification_table", "d5/d14/classBrush_1_1Var_1_1Variation.html#a5278c88ba4e962848a994787a68ce4a6", null ],
     [ "mutate", "d5/d14/classBrush_1_1Var_1_1Variation.html#af8a04b3abeea0f0f9e5b6e358aa65c09", null ],
     [ "pop_simplification_records", "d5/d14/classBrush_1_1Var_1_1Variation.html#aab2118da11bb18c19bda7a882ed191df", null ],
+    [ "reward_variation", "d5/d14/classBrush_1_1Var_1_1Variation.html#a6ee1e059191263a9ebcfdea02c8d623c", null ],
+    [ "simplify_individual", "d5/d14/classBrush_1_1Var_1_1Variation.html#aa6049ac7bbeb11849210e7959ef5c5ee", null ],
+    [ "terminal_arm", "d5/d14/classBrush_1_1Var_1_1Variation.html#ad4038e403c29e3823739d52ea9f15add", null ],
     [ "update_ss", "d5/d14/classBrush_1_1Var_1_1Variation.html#ac3440610a9989704a29120584ab8e123", null ],
     [ "vary", "d5/d14/classBrush_1_1Var_1_1Variation.html#a344233ce053ca4b267539182fecbbc91", null ],
     [ "vary_and_update", "d5/d14/classBrush_1_1Var_1_1Variation.html#aa92b9a932da6fbd3b019ab00551a806f", null ],
@@ -21,6 +24,7 @@ var classBrush_1_1Var_1_1Variation =
     [ "op_bandits", "d5/d14/classBrush_1_1Var_1_1Variation.html#a21485a94fc3b448451983abe5ea6507b", null ],
     [ "parameters", "d5/d14/classBrush_1_1Var_1_1Variation.html#adae97420f4b1ac89a28903fc473c9f57", null ],
     [ "search_space", "d5/d14/classBrush_1_1Var_1_1Variation.html#a656380481257dd8f03ceebcb07f0019f", null ],
+    [ "simplification_data", "d5/d14/classBrush_1_1Var_1_1Variation.html#a384de9e949d7c59f068489a2fd542c20", null ],
     [ "simplification_records", "d5/d14/classBrush_1_1Var_1_1Variation.html#aef3cb07f9593b79b3441cf104d33da17", null ],
     [ "terminal_bandits", "d5/d14/classBrush_1_1Var_1_1Variation.html#af7704a86cf70a5af6b7d4fab4e328a8c", null ],
     [ "variation_bandit", "d5/d14/classBrush_1_1Var_1_1Variation.html#a5a134c3d6b952ac01254d396f9dd2726", null ]

@@ -121,6 +121,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('de/dd1/namespa
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:Candidate" id="r_Candidate"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d6/dcd/structSplit_1_1Candidate.html">Candidate</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a32d9e8db103f509738ced38619513853" id="r_a32d9e8db103f509738ced38619513853"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -151,23 +155,82 @@ requires same_as&lt;typename T::Scalar, iJet&gt;</td></tr>
 <tr class="memitem:af4db5ae1dea3133b0d28f43cae62e322 template"><td class="memItemLeft"><a class="el" href="../../d8/d5c/functions_8h.html#a6a33354c51ab1e4986b2a222aac825a7">ArrayXb</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4db5ae1dea3133b0d28f43cae62e322">threshold_mask</a> (const T &amp;x, const float &amp;threshold)</td></tr>
 <tr class="memdesc:af4db5ae1dea3133b0d28f43cae62e322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a learned threshold to a feature, returning a mask.  <br /></td></tr>
 <tr class="memitem:acd99d8ce752cff6548bd895f2a3e619f" id="r_acd99d8ce752cff6548bd895f2a3e619f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#acd99d8ce752cff6548bd895f2a3e619f">gini_impurity_index</a> (const ArrayXf &amp;classes, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;uc)</td></tr>
-<tr class="memitem:a80c2d566bfead7fb604689467324b611" id="r_a80c2d566bfead7fb604689467324b611"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a80c2d566bfead7fb604689467324b611">gain</a> (const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; unique_classes)</td></tr>
+<tr class="memitem:a772b290d6752772afa10f802706cfe58" id="r_a772b290d6752772afa10f802706cfe58"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a772b290d6752772afa10f802706cfe58">gain</a> (const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; unique_classes, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights={})</td></tr>
 <tr class="memitem:a6b748bcbfac42c22bb32903ece27548c" id="r_a6b748bcbfac42c22bb32903ece27548c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a6b748bcbfac42c22bb32903ece27548c template"><td class="memItemLeft"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6b748bcbfac42c22bb32903ece27548c">get_thresholds</a> (const T &amp;x)</td></tr>
-<tr class="memitem:aeeb954ceac763d5703017034b2d3191a" id="r_aeeb954ceac763d5703017034b2d3191a"><td class="memItemLeft">tuple&lt; <a class="el" href="../../d5/d92/classstring.html">string</a>, float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aeeb954ceac763d5703017034b2d3191a">get_best_variable_and_threshold</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, <a class="el" href="../../df/d61/dispatch__table_8h.html#a5d0d9e773ca46763fb1b1152cafc4179">TreeNode</a> &amp;tn)</td></tr>
-<tr class="memitem:a8933966c6b11cefe6449cb08ec900b09" id="r_a8933966c6b11cefe6449cb08ec900b09"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a8933966c6b11cefe6449cb08ec900b09 template"><td class="memItemLeft">tuple&lt; float, float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8933966c6b11cefe6449cb08ec900b09">best_threshold</a> (const T &amp;x, const ArrayXf &amp;y, bool classification)</td></tr>
-<tr class="memitem:aafc092b8203061cdffb0278bc56ac377" id="r_aafc092b8203061cdffb0278bc56ac377"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:aafc092b8203061cdffb0278bc56ac377 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aafc092b8203061cdffb0278bc56ac377">get_best_threshold_by_type</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, auto &amp;results)</td></tr>
-<tr class="memitem:a48dabad3e3171cc9169551e1e9f37cf3" id="r_a48dabad3e3171cc9169551e1e9f37cf3"><td class="memTemplParams" colspan="2">template&lt;typename Ts, std::size_t... Is&gt; </td></tr>
-<tr class="memitem:a48dabad3e3171cc9169551e1e9f37cf3 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a48dabad3e3171cc9169551e1e9f37cf3">get_best_thresholds</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, std::index_sequence&lt; Is... &gt;)</td></tr>
+<tr class="memitem:ac67efd752eeb72fecc96a32903c6dd08" id="r_ac67efd752eeb72fecc96a32903c6dd08"><td class="memItemLeft"><a class="el" href="../../d6/dcd/structSplit_1_1Candidate.html">Candidate</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac67efd752eeb72fecc96a32903c6dd08">best_category_split</a> (const ArrayXi &amp;x, const ArrayXf &amp;y, bool classification, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights={})</td></tr>
+<tr class="memitem:ae159012ca02db8ff0c8c13033b410443" id="r_ae159012ca02db8ff0c8c13033b410443"><td class="memItemLeft"><a class="el" href="../../d6/dcd/structSplit_1_1Candidate.html">Candidate</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae159012ca02db8ff0c8c13033b410443">get_best_split</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights={})</td></tr>
+<tr class="memitem:a4e63a010536d37a811366d3cd7c62908" id="r_a4e63a010536d37a811366d3cd7c62908"><td class="memItemLeft"><a class="el" href="../../d8/d5c/functions_8h.html#a6a33354c51ab1e4986b2a222aac825a7">ArrayXb</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4e63a010536d37a811366d3cd7c62908">category_mask</a> (const ArrayXi &amp;x, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; int &gt; &amp;categories)</td></tr>
+<tr class="memitem:ae9a12ff741ce0defbbaa20f83312f3ba" id="r_ae9a12ff741ce0defbbaa20f83312f3ba"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ae9a12ff741ce0defbbaa20f83312f3ba template"><td class="memItemLeft">tuple&lt; float, float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae9a12ff741ce0defbbaa20f83312f3ba">best_threshold</a> (const T &amp;x, const ArrayXf &amp;y, bool classification, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights={})</td></tr>
+<tr class="memitem:aedeb49732031f952485d08b549ccfd3f" id="r_aedeb49732031f952485d08b549ccfd3f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aedeb49732031f952485d08b549ccfd3f template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aedeb49732031f952485d08b549ccfd3f">get_best_threshold_by_type</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, auto &amp;results, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights)</td></tr>
+<tr class="memitem:a9716791d8adaa9351770e35a489610ad" id="r_a9716791d8adaa9351770e35a489610ad"><td class="memTemplParams" colspan="2">template&lt;typename Ts, std::size_t... Is&gt; </td></tr>
+<tr class="memitem:a9716791d8adaa9351770e35a489610ad template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a9716791d8adaa9351770e35a489610ad">get_best_thresholds</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights, std::index_sequence&lt; Is... &gt;)</td></tr>
 <tr class="memitem:ae2c2cd77d0d65db06ba52b438750c9b0" id="r_ae2c2cd77d0d65db06ba52b438750c9b0"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ae2c2cd77d0d65db06ba52b438750c9b0 template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#ae2c2cd77d0d65db06ba52b438750c9b0">stitch</a> (std::array&lt; T, 2 &gt; &amp;child_outputs, const <a class="el" href="../../d8/d5c/functions_8h.html#a6a33354c51ab1e4986b2a222aac825a7">ArrayXb</a> &amp;mask)</td></tr>
 <tr class="memdesc:ae2c2cd77d0d65db06ba52b438750c9b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stitches together outputs from left or right child based on threshold.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a8933966c6b11cefe6449cb08ec900b09" name="a8933966c6b11cefe6449cb08ec900b09"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8933966c6b11cefe6449cb08ec900b09">&#9670;&#160;</a></span>best_threshold()</h2>
+<a id="ac67efd752eeb72fecc96a32903c6dd08" name="ac67efd752eeb72fecc96a32903c6dd08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac67efd752eeb72fecc96a32903c6dd08">&#9670;&#160;</a></span>best_category_split()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d6/dcd/structSplit_1_1Candidate.html">Candidate</a> Split::best_category_split </td>
+          <td>(</td>
+          <td class="paramtype">const ArrayXi &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ArrayXf &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>classification</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_cgraph" id="ade/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,156,74"/>
+<area shape="poly" title=" " alt="" coords="51,28,50,19,55,11,65,5,81,3,97,5,108,14,103,14,95,10,80,8,67,10,59,14,55,20,56,29"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_icgraph" id="ade/dd1/namespaceSplit_ac67efd752eeb72fecc96a32903c6dd08_icgraph">
+<area shape="rect" title=" " alt="" coords="476,91,626,136"/>
+<area shape="poly" title=" " alt="" coords="585,75,573,72,551,69,531,71,519,76,514,82,515,92,510,89,509,81,516,72,530,66,551,64,575,67,590,76"/>
+<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a3a77298296216ccaaaf1fd42728c336b" title=" " alt="" coords="243,5,428,101"/>
+<area shape="poly" title=" " alt="" coords="459,88,428,82,429,76,464,88"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#aedeb49732031f952485d08b549ccfd3f" title=" " alt="" coords="244,150,426,194"/>
+<area shape="poly" title=" " alt="" coords="464,137,421,152,419,146,459,138"/>
+<area shape="poly" title=" " alt="" coords="369,134,357,130,335,128,315,130,303,135,298,141,299,150,294,147,293,139,300,130,314,125,335,123,359,125,374,135"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#a9716791d8adaa9351770e35a489610ad" title=" " alt="" coords="5,158,195,186"/>
+<area shape="poly" title=" " alt="" coords="226,172,195,174,195,169,232,172"/>
+<area shape="poly" title=" " alt="" coords="139,143,126,139,100,137,75,139,62,143,59,149,65,158,59,157,53,149,58,139,74,133,100,131,128,134,144,143"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae9a12ff741ce0defbbaa20f83312f3ba" name="ae9a12ff741ce0defbbaa20f83312f3ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9a12ff741ce0defbbaa20f83312f3ba">&#9670;&#160;</a></span>best_threshold()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -187,45 +250,39 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>classification</em></span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>classification</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00061">61</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00070">70</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_cgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_cgraph" id="ade/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_cgraph">
-<area shape="rect" title=" " alt="" coords="5,105,160,133"/>
-<area shape="poly" title=" " alt="" coords="47,105,41,96,46,87,60,81,83,79,107,81,121,89,116,91,105,86,82,84,61,86,49,91,47,96,52,104"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a80c2d566bfead7fb604689467324b611" title=" " alt="" coords="246,29,332,57"/>
-<area shape="poly" title=" " alt="" coords="117,102,207,67,233,60,229,63,209,72,120,107"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a6b748bcbfac42c22bb32903ece27548c" title=" " alt="" coords="212,105,366,133"/>
-<area shape="poly" title=" " alt="" coords="160,117,199,118,194,120,161,122"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#af4db5ae1dea3133b0d28f43cae62e322" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="208,181,370,209"/>
-<area shape="poly" title=" " alt="" coords="123,131,237,174,232,177,122,136"/>
-<area shape="poly" title=" " alt="" coords="253,28,248,20,252,11,266,5,289,3,313,5,328,14,322,14,312,10,289,8,267,10,256,15,253,20,258,29"/>
-<area shape="poly" title=" " alt="" coords="253,104,248,96,252,87,266,81,289,79,313,81,328,90,322,90,312,86,289,84,267,86,256,91,253,96,258,106"/>
-<area shape="poly" title=" " alt="" coords="253,180,248,172,252,163,266,157,289,155,313,157,328,166,322,166,312,162,289,160,267,162,256,167,253,172,258,182"/>
+<div class="center"><img src="../../de/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_cgraph" id="ade/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,160,57"/>
+<area shape="poly" title=" " alt="" coords="55,28,51,20,54,11,65,5,83,3,101,5,112,14,107,14,99,10,82,8,67,10,58,14,56,20,60,29"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_icgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_icgraph" id="ade/dd1/namespaceSplit_a8933966c6b11cefe6449cb08ec900b09_icgraph">
+<div class="center"><img src="../../de/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_icgraph" id="ade/dd1/namespaceSplit_ae9a12ff741ce0defbbaa20f83312f3ba_icgraph">
 <area shape="rect" title=" " alt="" coords="476,99,630,127"/>
 <area shape="poly" title=" " alt="" coords="589,84,577,80,553,78,531,80,518,85,515,90,521,100,516,98,510,90,515,81,529,75,553,73,579,75,594,84"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="243,5,428,101"/>
+<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a3a77298296216ccaaaf1fd42728c336b" title=" " alt="" coords="243,5,428,101"/>
 <area shape="poly" title=" " alt="" coords="483,95,428,81,429,76,488,95"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#aafc092b8203061cdffb0278bc56ac377" title=" " alt="" coords="244,150,426,194"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#aedeb49732031f952485d08b549ccfd3f" title=" " alt="" coords="244,150,426,194"/>
 <area shape="poly" title=" " alt="" coords="487,131,421,152,420,146,482,132"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="7,5,193,101"/>
-<area shape="poly" title=" " alt="" coords="224,54,194,56,192,51,229,52"/>
 <area shape="poly" title=" " alt="" coords="369,134,358,130,335,128,315,130,303,135,297,141,298,150,294,147,292,139,299,130,314,125,335,123,359,125,375,135"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a48dabad3e3171cc9169551e1e9f37cf3" title=" " alt="" coords="5,158,195,186"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#a9716791d8adaa9351770e35a489610ad" title=" " alt="" coords="5,158,195,186"/>
 <area shape="poly" title=" " alt="" coords="226,172,195,174,195,169,232,172"/>
 <area shape="poly" title=" " alt="" coords="139,143,126,139,100,137,75,139,62,143,59,149,65,158,59,157,53,149,58,139,74,133,100,131,128,134,144,143"/>
 </map>
@@ -233,8 +290,47 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a80c2d566bfead7fb604689467324b611" name="a80c2d566bfead7fb604689467324b611"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80c2d566bfead7fb604689467324b611">&#9670;&#160;</a></span>gain()</h2>
+<a id="a4e63a010536d37a811366d3cd7c62908" name="a4e63a010536d37a811366d3cd7c62908"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e63a010536d37a811366d3cd7c62908">&#9670;&#160;</a></span>category_mask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d8/d5c/functions_8h.html#a6a33354c51ab1e4986b2a222aac825a7">ArrayXb</a> Split::category_mask </td>
+          <td>(</td>
+          <td class="paramtype">const ArrayXi &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>categories</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_cgraph" id="ade/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,164,57"/>
+<area shape="poly" title=" " alt="" coords="56,28,52,20,56,11,67,5,85,3,104,5,115,14,110,14,102,10,84,8,68,10,60,14,58,20,62,29"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_icgraph" id="ade/dd1/namespaceSplit_a4e63a010536d37a811366d3cd7c62908_icgraph">
+<area shape="rect" title=" " alt="" coords="5,29,164,57"/>
+<area shape="poly" title=" " alt="" coords="110,14,102,10,84,8,68,10,60,14,58,20,62,29,56,28,52,20,56,11,67,5,85,3,104,5,115,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a772b290d6752772afa10f802706cfe58" name="a772b290d6752772afa10f802706cfe58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a772b290d6752772afa10f802706cfe58">&#9670;&#160;</a></span>gain()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -257,15 +353,20 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>unique_classes</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>unique_classes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_cgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_cgraph" id="ade/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_cgraph">
+<div class="center"><img src="../../de/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_cgraph" id="ade/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_cgraph">
 <area shape="rect" title=" " alt="" coords="5,29,92,57"/>
 <area shape="poly" title=" " alt="" coords="32,28,31,12,38,5,49,3,60,5,66,14,61,14,57,10,48,8,41,10,36,14,37,29"/>
 </map>
@@ -273,30 +374,58 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_icgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_icgraph" id="ade/dd1/namespaceSplit_a80c2d566bfead7fb604689467324b611_icgraph">
-<area shape="rect" title=" " alt="" coords="678,99,765,127"/>
-<area shape="poly" title=" " alt="" coords="749,84,740,80,721,78,704,80,695,85,693,90,697,100,692,98,687,90,691,81,703,75,722,73,742,75,754,85"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a8933966c6b11cefe6449cb08ec900b09" title=" " alt="" coords="476,99,630,127"/>
-<area shape="poly" title=" " alt="" coords="660,113,631,116,631,111,665,113"/>
-<area shape="poly" title=" " alt="" coords="580,84,572,80,553,78,536,80,527,85,524,90,528,100,524,98,519,90,523,81,534,75,553,73,573,75,585,84"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="243,5,428,101"/>
-<area shape="poly" title=" " alt="" coords="483,95,428,81,429,76,488,95"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#aafc092b8203061cdffb0278bc56ac377" title=" " alt="" coords="244,150,426,194"/>
-<area shape="poly" title=" " alt="" coords="487,131,421,152,420,146,482,132"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="7,5,193,101"/>
-<area shape="poly" title=" " alt="" coords="224,54,194,56,192,51,229,52"/>
-<area shape="poly" title=" " alt="" coords="369,134,358,130,335,128,315,130,303,135,297,141,298,150,294,147,292,139,299,130,314,125,335,123,359,125,375,135"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a48dabad3e3171cc9169551e1e9f37cf3" title=" " alt="" coords="5,158,195,186"/>
-<area shape="poly" title=" " alt="" coords="226,172,195,174,195,169,232,172"/>
-<area shape="poly" title=" " alt="" coords="139,143,126,139,100,137,75,139,62,143,59,149,65,158,59,157,53,149,58,139,74,133,100,131,128,134,144,143"/>
+<div class="center"><img src="../../de/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_icgraph" id="ade/dd1/namespaceSplit_a772b290d6752772afa10f802706cfe58_icgraph">
+<area shape="rect" title=" " alt="" coords="5,29,92,57"/>
+<area shape="poly" title=" " alt="" coords="61,14,57,10,48,8,41,10,36,14,37,29,32,28,31,12,38,5,49,3,60,5,66,14"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="aafc092b8203061cdffb0278bc56ac377" name="aafc092b8203061cdffb0278bc56ac377"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aafc092b8203061cdffb0278bc56ac377">&#9670;&#160;</a></span>get_best_threshold_by_type()</h2>
+<a id="ae159012ca02db8ff0c8c13033b410443" name="ae159012ca02db8ff0c8c13033b410443"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae159012ca02db8ff0c8c13033b410443">&#9670;&#160;</a></span>get_best_split()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d6/dcd/structSplit_1_1Candidate.html">Candidate</a> Split::get_best_split </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_cgraph" id="ade/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,155,57"/>
+<area shape="poly" title=" " alt="" coords="53,28,49,20,53,11,63,5,80,3,98,5,109,14,103,14,96,10,80,8,65,10,57,14,55,20,59,29"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_icgraph" id="ade/dd1/namespaceSplit_ae159012ca02db8ff0c8c13033b410443_icgraph">
+<area shape="rect" title=" " alt="" coords="239,39,388,67"/>
+<area shape="poly" title=" " alt="" coords="349,24,337,20,313,18,291,20,279,25,276,30,281,40,276,38,270,30,275,21,290,15,313,13,339,15,354,24"/>
+<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a3a77298296216ccaaaf1fd42728c336b" title=" " alt="" coords="5,5,191,101"/>
+<area shape="poly" title=" " alt="" coords="220,54,191,56,191,51,226,53"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aedeb49732031f952485d08b549ccfd3f" name="aedeb49732031f952485d08b549ccfd3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedeb49732031f952485d08b549ccfd3f">&#9670;&#160;</a></span>get_best_threshold_by_type()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,41 +440,40 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">auto &amp;</td>          <td class="paramname"><span class="paramname"><em>results</em></span>&#160;)</td>
+          <td class="paramtype">auto &amp;</td>          <td class="paramname"><span class="paramname"><em>results</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00118">118</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00126">126</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_cgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_cgraph" id="ade/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_cgraph">
-<area shape="rect" title=" " alt="" coords="5,97,188,142"/>
-<area shape="poly" title=" " alt="" coords="55,96,54,87,61,78,75,72,97,70,120,73,135,81,130,82,119,78,96,75,76,77,64,82,59,88,60,97"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a8933966c6b11cefe6449cb08ec900b09" title=" " alt="" coords="236,105,390,133"/>
-<area shape="poly" title=" " alt="" coords="187,117,222,118,217,120,188,122"/>
-<area shape="poly" title=" " alt="" coords="277,104,272,96,276,87,290,81,313,79,337,81,352,90,346,90,336,86,313,84,291,86,280,91,277,96,282,106"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a80c2d566bfead7fb604689467324b611" title=" " alt="" coords="476,29,562,57"/>
-<area shape="poly" title=" " alt="" coords="348,102,437,67,459,62,464,61,439,72,350,107"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a6b748bcbfac42c22bb32903ece27548c" title=" " alt="" coords="442,105,596,133"/>
-<area shape="poly" title=" " alt="" coords="390,117,429,119,424,120,391,122"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#af4db5ae1dea3133b0d28f43cae62e322" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="438,181,600,209"/>
-<area shape="poly" title=" " alt="" coords="353,131,468,175,462,176,352,136"/>
-<area shape="poly" title=" " alt="" coords="483,28,478,20,482,11,496,5,519,3,544,5,558,14,553,14,542,10,519,8,498,10,486,15,483,20,488,30"/>
-<area shape="poly" title=" " alt="" coords="483,104,478,96,482,87,496,81,519,79,544,81,558,90,553,90,542,86,519,84,498,86,486,91,483,96,488,106"/>
-<area shape="poly" title=" " alt="" coords="484,180,478,172,482,163,496,157,519,155,544,157,558,166,553,166,542,162,519,160,498,162,486,167,483,172,488,182"/>
+<div class="center"><img src="../../de/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_cgraph" id="ade/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_cgraph">
+<area shape="rect" title=" " alt="" coords="5,72,188,117"/>
+<area shape="poly" title=" " alt="" coords="55,71,54,62,61,53,75,47,97,45,120,48,135,56,130,57,119,53,96,51,76,53,64,57,59,63,60,72"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#ac67efd752eeb72fecc96a32903c6dd08" title=" " alt="" coords="238,29,388,74"/>
+<area shape="poly" title=" " alt="" coords="187,74,225,69,220,70,189,79"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#ae9a12ff741ce0defbbaa20f83312f3ba" title=" " alt="" coords="236,122,390,150"/>
+<area shape="poly" title=" " alt="" coords="188,109,225,118,220,119,188,114"/>
+<area shape="poly" title=" " alt="" coords="272,28,270,19,277,10,291,5,313,3,336,5,352,14,346,14,335,10,313,8,293,10,280,15,275,21,276,30"/>
+<area shape="poly" title=" " alt="" coords="276,120,270,113,274,103,289,97,313,95,338,98,354,107,348,106,337,103,313,100,290,102,278,107,275,113,280,122"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_icgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_icgraph" id="ade/dd1/namespaceSplit_aafc092b8203061cdffb0278bc56ac377_icgraph">
+<div class="center"><img src="../../de/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_icgraph" id="ade/dd1/namespaceSplit_aedeb49732031f952485d08b549ccfd3f_icgraph">
 <area shape="rect" title=" " alt="" coords="243,29,425,74"/>
 <area shape="poly" title=" " alt="" coords="370,14,358,10,334,8,312,10,298,15,293,21,294,30,290,27,288,19,295,10,311,5,334,3,359,5,376,14"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a48dabad3e3171cc9169551e1e9f37cf3" title=" " alt="" coords="5,38,195,66"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#a9716791d8adaa9351770e35a489610ad" title=" " alt="" coords="5,38,195,66"/>
 <area shape="poly" title=" " alt="" coords="225,52,195,54,195,49,230,51"/>
 <area shape="poly" title=" " alt="" coords="138,23,126,19,100,16,76,18,62,23,59,29,65,37,60,37,54,29,59,19,74,13,100,11,127,14,144,22"/>
 </map>
@@ -353,8 +481,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a48dabad3e3171cc9169551e1e9f37cf3" name="a48dabad3e3171cc9169551e1e9f37cf3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48dabad3e3171cc9169551e1e9f37cf3">&#9670;&#160;</a></span>get_best_thresholds()</h2>
+<a id="a9716791d8adaa9351770e35a489610ad" name="a9716791d8adaa9351770e35a489610ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9716791d8adaa9351770e35a489610ad">&#9670;&#160;</a></span>get_best_thresholds()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -369,86 +497,42 @@ template&lt;typename Ts, std::size_t... Is&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">std::index_sequence&lt; Is... &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00156">156</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00150">150</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_cgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_cgraph" id="ade/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_cgraph">
-<area shape="rect" title=" " alt="" coords="5,105,195,133"/>
-<area shape="poly" title=" " alt="" coords="60,105,54,96,59,87,74,81,100,79,127,81,144,89,139,91,126,86,100,84,76,86,62,91,59,96,65,104"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#aafc092b8203061cdffb0278bc56ac377" title=" " alt="" coords="243,97,425,142"/>
-<area shape="poly" title=" " alt="" coords="194,117,230,118,224,120,195,122"/>
-<area shape="poly" title=" " alt="" coords="293,95,291,87,298,78,312,72,334,70,357,73,373,82,367,82,356,78,334,75,314,77,301,82,296,88,297,98"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a8933966c6b11cefe6449cb08ec900b09" title=" " alt="" coords="473,105,627,133"/>
-<area shape="poly" title=" " alt="" coords="425,117,460,119,454,119,425,122"/>
-<area shape="poly" title=" " alt="" coords="514,104,509,96,513,87,527,81,550,79,575,81,589,90,584,90,573,86,550,84,529,86,517,91,514,96,519,106"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a80c2d566bfead7fb604689467324b611" title=" " alt="" coords="713,29,800,57"/>
-<area shape="poly" title=" " alt="" coords="585,102,674,67,696,62,701,61,676,72,587,107"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a6b748bcbfac42c22bb32903ece27548c" title=" " alt="" coords="679,105,834,133"/>
-<area shape="poly" title=" " alt="" coords="628,117,667,119,661,119,628,122"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#af4db5ae1dea3133b0d28f43cae62e322" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="675,181,838,209"/>
-<area shape="poly" title=" " alt="" coords="591,131,705,176,700,175,590,136"/>
-<area shape="poly" title=" " alt="" coords="721,28,715,20,720,11,734,5,757,3,781,5,795,14,790,14,779,10,756,8,735,10,723,15,721,20,726,30"/>
-<area shape="poly" title=" " alt="" coords="721,104,715,96,720,87,734,81,757,79,781,81,795,90,790,90,779,86,756,84,735,86,723,91,721,96,726,106"/>
-<area shape="poly" title=" " alt="" coords="721,180,715,172,720,163,734,157,757,155,781,157,795,167,790,166,779,162,756,160,735,162,723,167,721,172,726,182"/>
+<div class="center"><img src="../../de/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_cgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_cgraph" id="ade/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_cgraph">
+<area shape="rect" title=" " alt="" coords="5,80,195,108"/>
+<area shape="poly" title=" " alt="" coords="60,80,54,72,59,62,74,56,100,54,127,56,144,65,139,66,126,62,100,59,76,61,62,66,59,71,65,80"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#aedeb49732031f952485d08b549ccfd3f" title=" " alt="" coords="243,72,425,117"/>
+<area shape="poly" title=" " alt="" coords="194,92,230,94,224,95,195,97"/>
+<area shape="poly" title=" " alt="" coords="293,70,291,62,298,53,312,47,334,45,357,48,373,57,367,57,356,53,334,51,314,53,301,57,296,63,297,73"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#ac67efd752eeb72fecc96a32903c6dd08" title=" " alt="" coords="475,29,625,74"/>
+<area shape="poly" title=" " alt="" coords="425,74,457,70,462,69,426,79"/>
+<area shape="rect" href="../../de/dd1/namespaceSplit.html#ae9a12ff741ce0defbbaa20f83312f3ba" title=" " alt="" coords="473,122,627,150"/>
+<area shape="poly" title=" " alt="" coords="425,109,462,119,457,118,425,114"/>
+<area shape="poly" title=" " alt="" coords="509,27,507,19,514,10,529,5,550,3,574,5,589,14,584,14,572,10,550,8,530,10,518,15,513,21,514,30"/>
+<area shape="poly" title=" " alt="" coords="513,120,507,113,512,103,526,97,550,95,576,98,591,107,586,106,574,103,550,100,528,102,515,107,512,113,518,122"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_icgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_icgraph" id="ade/dd1/namespaceSplit_a48dabad3e3171cc9169551e1e9f37cf3_icgraph">
+<div class="center"><img src="../../de/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_icgraph" loading="lazy" alt=""/></div>
+<map name="ade/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_icgraph" id="ade/dd1/namespaceSplit_a9716791d8adaa9351770e35a489610ad_icgraph">
 <area shape="rect" title=" " alt="" coords="5,29,195,57"/>
 <area shape="poly" title=" " alt="" coords="131,14,121,10,100,8,80,10,70,15,67,20,72,29,67,28,62,20,66,11,79,5,100,3,122,5,136,14"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="aeeb954ceac763d5703017034b2d3191a" name="aeeb954ceac763d5703017034b2d3191a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeeb954ceac763d5703017034b2d3191a">&#9670;&#160;</a></span>get_best_variable_and_threshold()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">tuple&lt; <a class="el" href="../../d5/d92/classstring.html">string</a>, float &gt; Split::get_best_variable_and_threshold </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../df/d61/dispatch__table_8h.html#a5d0d9e773ca46763fb1b1152cafc4179">TreeNode</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>tn</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_cgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_cgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_cgraph" id="ade/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,180,74"/>
-<area shape="poly" title=" " alt="" coords="59,28,58,19,63,10,75,5,93,3,111,5,124,14,119,14,110,10,92,8,77,10,67,14,63,21,64,30"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../de/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_icgraph" loading="lazy" alt=""/></div>
-<map name="ade/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_icgraph" id="ade/dd1/namespaceSplit_aeeb954ceac763d5703017034b2d3191a_icgraph">
-<area shape="rect" title=" " alt="" coords="472,31,646,76"/>
-<area shape="poly" title=" " alt="" coords="595,15,582,12,559,9,538,11,525,16,519,22,520,32,516,29,514,21,522,12,537,6,559,4,584,7,600,16"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="239,5,424,101"/>
-<area shape="poly" title=" " alt="" coords="453,53,425,56,424,51,459,53"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="5,5,191,101"/>
-<area shape="poly" title=" " alt="" coords="221,54,191,56,191,51,226,53"/>
 </map>
 </div>
 
@@ -484,21 +568,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/dd1/namespaceSplit_a6b748bcbfac42c22bb32903ece27548c_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a6b748bcbfac42c22bb32903ece27548c_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/dd1/namespaceSplit_a6b748bcbfac42c22bb32903ece27548c_icgraph" id="ade/dd1/namespaceSplit_a6b748bcbfac42c22bb32903ece27548c_icgraph">
-<area shape="rect" title=" " alt="" coords="678,99,833,127"/>
-<area shape="poly" title=" " alt="" coords="788,84,778,80,755,78,735,80,723,85,720,90,725,100,720,98,715,90,719,81,733,75,756,73,779,75,794,84"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a8933966c6b11cefe6449cb08ec900b09" title=" " alt="" coords="476,99,630,127"/>
-<area shape="poly" title=" " alt="" coords="660,113,630,116,630,111,666,113"/>
-<area shape="poly" title=" " alt="" coords="586,84,576,80,553,78,532,80,521,85,518,90,523,100,518,98,513,90,517,81,531,75,553,73,577,75,591,84"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="243,5,428,101"/>
-<area shape="poly" title=" " alt="" coords="483,95,428,81,429,76,488,95"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#aafc092b8203061cdffb0278bc56ac377" title=" " alt="" coords="244,150,426,194"/>
-<area shape="poly" title=" " alt="" coords="487,131,421,152,420,146,482,132"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="7,5,193,101"/>
-<area shape="poly" title=" " alt="" coords="224,54,194,56,192,51,229,52"/>
-<area shape="poly" title=" " alt="" coords="369,134,358,130,335,128,315,130,303,135,297,141,298,150,294,147,292,139,299,130,314,125,335,123,359,125,375,135"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a48dabad3e3171cc9169551e1e9f37cf3" title=" " alt="" coords="5,158,195,186"/>
-<area shape="poly" title=" " alt="" coords="226,172,195,174,195,169,232,172"/>
-<area shape="poly" title=" " alt="" coords="139,143,126,139,100,137,75,139,62,143,59,149,65,158,59,157,53,149,58,139,74,133,100,131,128,134,144,143"/>
+<area shape="rect" title=" " alt="" coords="5,29,160,57"/>
+<area shape="poly" title=" " alt="" coords="107,14,99,10,82,8,67,10,58,14,56,20,60,29,55,28,51,20,54,11,65,5,83,3,101,5,112,14"/>
 </map>
 </div>
 
@@ -566,7 +637,7 @@ template&lt;typename T&gt; </div>
 
 <p>Stitches together outputs from left or right child based on threshold. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00175">175</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d4/df2/split_8h_source.html#l00178">178</a> of file <a class="el" href="../../d4/df2/split_8h_source.html">split.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -581,15 +652,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/dd1/namespaceSplit_ae2c2cd77d0d65db06ba52b438750c9b0_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_ae2c2cd77d0d65db06ba52b438750c9b0_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/dd1/namespaceSplit_ae2c2cd77d0d65db06ba52b438750c9b0_icgraph" id="ade/dd1/namespaceSplit_ae2c2cd77d0d65db06ba52b438750c9b0_icgraph">
-<area shape="rect" title="Stitches together outputs from left or right child based on threshold." alt="" coords="705,39,800,67"/>
-<area shape="poly" title=" " alt="" coords="783,24,773,20,752,18,733,20,723,25,720,30,725,40,720,38,715,30,719,21,732,15,753,13,775,15,788,24"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#af103a8ad8b7580d3c3a82b5c997b26c0" title=" " alt="" coords="472,5,657,101"/>
-<area shape="poly" title=" " alt="" coords="687,53,658,56,658,51,693,53"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="5,5,191,101"/>
-<area shape="poly" title=" " alt="" coords="454,39,424,38,331,35,239,38,192,43,190,38,238,33,331,29,424,33,459,38"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="239,48,424,144"/>
-<area shape="poly" title=" " alt="" coords="459,72,425,81,424,76,454,73"/>
-<area shape="poly" title=" " alt="" coords="221,76,191,73,191,67,226,76"/>
+<area shape="rect" title="Stitches together outputs from left or right child based on threshold." alt="" coords="5,29,100,57"/>
+<area shape="poly" title=" " alt="" coords="66,14,62,10,52,8,44,10,39,14,37,20,40,29,35,28,32,20,34,11,41,5,53,3,64,5,72,14"/>
 </map>
 </div>
 
@@ -634,25 +698,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/dd1/namespaceSplit_af4db5ae1dea3133b0d28f43cae62e322_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_af4db5ae1dea3133b0d28f43cae62e322_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/dd1/namespaceSplit_af4db5ae1dea3133b0d28f43cae62e322_icgraph" id="ade/dd1/namespaceSplit_af4db5ae1dea3133b0d28f43cae62e322_icgraph">
-<area shape="rect" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="709,132,872,160"/>
-<area shape="poly" title=" " alt="" coords="827,117,815,113,790,111,767,113,755,118,752,123,757,133,752,131,746,124,751,114,766,108,791,106,817,108,832,118"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a8933966c6b11cefe6449cb08ec900b09" title=" " alt="" coords="492,90,646,118"/>
-<area shape="poly" title=" " alt="" coords="698,129,644,121,644,115,703,129"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#af103a8ad8b7580d3c3a82b5c997b26c0" title=" " alt="" coords="476,141,661,237"/>
-<area shape="poly" title=" " alt="" coords="703,163,662,174,661,169,698,164"/>
-<area shape="poly" title=" " alt="" coords="605,74,593,71,569,68,546,70,533,75,530,81,535,90,530,88,524,81,529,71,544,65,569,63,595,66,610,75"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="243,98,428,194"/>
-<area shape="poly" title=" " alt="" coords="474,121,429,132,428,127,479,120"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#aafc092b8203061cdffb0278bc56ac377" title=" " alt="" coords="244,29,426,74"/>
-<area shape="poly" title=" " alt="" coords="486,86,427,75,427,69,491,86"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="7,141,193,237"/>
-<area shape="poly" title=" " alt="" coords="225,167,194,175,192,170,230,165"/>
-<area shape="poly" title=" " alt="" coords="372,14,359,10,335,8,314,10,300,15,295,21,296,30,291,28,289,19,297,10,312,5,335,3,361,5,377,14"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a48dabad3e3171cc9169551e1e9f37cf3" title=" " alt="" coords="5,38,195,66"/>
-<area shape="poly" title=" " alt="" coords="226,53,196,54,194,49,231,51"/>
-<area shape="poly" title=" " alt="" coords="139,23,126,19,100,16,75,18,62,23,59,29,65,37,59,38,53,29,58,19,74,13,100,11,128,14,144,22"/>
-<area shape="poly" title=" " alt="" coords="458,169,428,166,429,161,463,169"/>
-<area shape="poly" title=" " alt="" coords="463,203,428,209,335,213,242,209,193,205,193,199,243,204,335,207,428,204,458,204"/>
+<area shape="rect" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="5,29,168,57"/>
+<area shape="poly" title=" " alt="" coords="112,14,104,10,86,8,70,10,61,15,59,20,63,29,58,28,53,20,57,11,68,5,87,3,106,5,118,14"/>
 </map>
 </div>
 
@@ -880,25 +927,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/dd1/namespaceSplit_a32d9e8db103f509738ced38619513853_icgraph.png" border="0" usemap="#ade/dd1/namespaceSplit_a32d9e8db103f509738ced38619513853_icgraph" loading="lazy" alt=""/></div>
 <map name="ade/dd1/namespaceSplit_a32d9e8db103f509738ced38619513853_icgraph" id="ade/dd1/namespaceSplit_a32d9e8db103f509738ced38619513853_icgraph">
-<area shape="rect" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="709,132,872,160"/>
-<area shape="poly" title=" " alt="" coords="827,117,815,113,790,111,767,113,755,118,752,123,757,133,752,131,746,124,751,114,766,108,791,106,817,108,832,118"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a8933966c6b11cefe6449cb08ec900b09" title=" " alt="" coords="492,90,646,118"/>
-<area shape="poly" title=" " alt="" coords="698,129,644,121,644,115,703,129"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#af103a8ad8b7580d3c3a82b5c997b26c0" title=" " alt="" coords="476,141,661,237"/>
-<area shape="poly" title=" " alt="" coords="703,163,662,174,661,169,698,164"/>
-<area shape="poly" title=" " alt="" coords="605,74,593,71,569,68,546,70,533,75,530,81,535,90,530,88,524,81,529,71,544,65,569,63,595,66,610,75"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#a771c7574933c9720bdb9fb2e51571bbd" title=" " alt="" coords="243,98,428,194"/>
-<area shape="poly" title=" " alt="" coords="474,121,429,132,428,127,479,120"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#aafc092b8203061cdffb0278bc56ac377" title=" " alt="" coords="244,29,426,74"/>
-<area shape="poly" title=" " alt="" coords="486,86,427,75,427,69,491,86"/>
-<area shape="rect" href="../../d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14.html#ac550bfa5df6d21bff327a8a74019e0a1" title=" " alt="" coords="7,141,193,237"/>
-<area shape="poly" title=" " alt="" coords="225,167,194,175,192,170,230,165"/>
-<area shape="poly" title=" " alt="" coords="372,14,359,10,335,8,314,10,300,15,295,21,296,30,291,28,289,19,297,10,312,5,335,3,361,5,377,14"/>
-<area shape="rect" href="../../de/dd1/namespaceSplit.html#a48dabad3e3171cc9169551e1e9f37cf3" title=" " alt="" coords="5,38,195,66"/>
-<area shape="poly" title=" " alt="" coords="226,53,196,54,194,49,231,51"/>
-<area shape="poly" title=" " alt="" coords="139,23,126,19,100,16,75,18,62,23,59,29,65,37,59,38,53,29,58,19,74,13,100,11,128,14,144,22"/>
-<area shape="poly" title=" " alt="" coords="458,169,428,166,429,161,463,169"/>
-<area shape="poly" title=" " alt="" coords="463,203,428,209,335,213,242,209,193,205,193,199,243,204,335,207,428,204,458,204"/>
+<area shape="rect" title="Applies a learned threshold to a feature, returning a mask." alt="" coords="5,29,168,57"/>
+<area shape="poly" title=" " alt="" coords="112,14,104,10,86,8,70,10,61,15,59,20,63,29,58,28,53,20,57,11,68,5,87,3,106,5,118,14"/>
 </map>
 </div>
 

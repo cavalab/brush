@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engine (and parameters) &mdash; Brush 0.1.dev1+gf57d5cc5c documentation</title>
+  <title>Engine (and parameters) &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/paint-brush-solid.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=ddbb19f9"></script>
+      <script src="../_static/documentation_options.js?v=89a8286e"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -197,9 +197,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine6EngineEv"><code class="docutils literal notranslate"><span class="pre">Engine()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine6EngineER10ParametersR11SearchSpace"><code class="docutils literal notranslate"><span class="pre">Engine()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6EngineD0Ev"><code class="docutils literal notranslate"><span class="pre">~Engine()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine14print_progressEf"><code class="docutils literal notranslate"><span class="pre">print_progress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine14print_progressEfRK6string"><code class="docutils literal notranslate"><span class="pre">print_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine15calculate_statsEv"><code class="docutils literal notranslate"><span class="pre">calculate_stats()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine11print_statsEf"><code class="docutils literal notranslate"><span class="pre">print_stats()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"><code class="docutils literal notranslate"><span class="pre">print_stats()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine10get_paramsEv"><code class="docutils literal notranslate"><span class="pre">get_params()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine10set_paramsER10Parameters"><code class="docutils literal notranslate"><span class="pre">set_params()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine16get_search_spaceEv"><code class="docutils literal notranslate"><span class="pre">get_search_space()</span></code></a></li>
@@ -207,6 +207,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine13get_is_fittedEv"><code class="docutils literal notranslate"><span class="pre">get_is_fitted()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine11update_bestEv"><code class="docutils literal notranslate"><span class="pre">update_best()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine12get_best_indEv"><code class="docutils literal notranslate"><span class="pre">get_best_ind()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine12set_best_indERK10IndividualI1TE"><code class="docutils literal notranslate"><span class="pre">set_best_ind()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine3fitER7Dataset"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfE"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine7predictERK7Dataset"><code class="docutils literal notranslate"><span class="pre">predict()</span></code></a></li>
@@ -220,6 +221,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine11get_archiveEv"><code class="docutils literal notranslate"><span class="pre">get_archive()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine14get_populationEv"><code class="docutils literal notranslate"><span class="pre">get_population()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine14set_populationE6vectorI10IndividualI1TEE"><code class="docutils literal notranslate"><span class="pre">set_population()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine25invalidate_population_fitEv"><code class="docutils literal notranslate"><span class="pre">invalidate_population_fit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine10lock_nodesEibb"><code class="docutils literal notranslate"><span class="pre">lock_nodes()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine3runER7Dataset"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine6paramsE"><code class="docutils literal notranslate"><span class="pre">params</span></code></a></li>
@@ -879,8 +881,8 @@
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine14print_progressEf">
-<span id="_CPPv3N5Brush6Engine14print_progressEf"></span><span id="_CPPv2N5Brush6Engine14print_progressEf"></span><span id="Brush::Engine::print_progress__float"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a33590e9eed9490be52dc2eedbb5b0feb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_progress</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">percentage</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine14print_progressEf" title="Link to this definition"></a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine14print_progressEfRK6string">
+<span id="_CPPv3N5Brush6Engine14print_progressEfRK6string"></span><span id="_CPPv2N5Brush6Engine14print_progressEfRK6string"></span><span id="Brush::Engine::print_progress__float.stringCR"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a0a0e4e088dbbecf8f1bff5a0c04ba4ad"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_progress</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">percentage</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch_label</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine14print_progressEfRK6string" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -889,8 +891,8 @@
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine11print_statsEf">
-<span id="_CPPv3N5Brush6Engine11print_statsEf"></span><span id="_CPPv2N5Brush6Engine11print_statsEf"></span><span id="Brush::Engine::print_stats__float"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a765ad559318acba8b195e6927e48b430"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_stats</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fraction</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine11print_statsEf" title="Link to this definition"></a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE">
+<span id="_CPPv3N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"></span><span id="_CPPv2N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"></span><span id="Brush::Engine::print_stats__float.stringCR.std::optional:double:"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1aec7d75a8630fc1ef7bbc62aa16cc562d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_stats</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fraction</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch_label</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">estimated_remaining</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -927,6 +929,11 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine12get_best_indEv">
 <span id="_CPPv3N5Brush6Engine12get_best_indEv"></span><span id="_CPPv2N5Brush6Engine12get_best_indEv"></span><span id="Brush::Engine::get_best_ind"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a7f2a508f9bd1860f0ab15dbbc1f306fc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">Individual</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_11ProgramTypeEN5Brush6EngineE" title="Brush::Engine::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_best_ind</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine12get_best_indEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine12set_best_indERK10IndividualI1TE">
+<span id="_CPPv3N5Brush6Engine12set_best_indERK10IndividualI1TE"></span><span id="_CPPv2N5Brush6Engine12set_best_indERK10IndividualI1TE"></span><span id="Brush::Engine::set_best_ind__Individual:T:CR"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a4e87b6a46bebb07ea00cbd8983a40bbc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_best_ind</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Individual</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_11ProgramTypeEN5Brush6EngineE" title="Brush::Engine::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">individual</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine12set_best_indERK10IndividualI1TE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -995,6 +1002,11 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine14set_populationE6vectorI10IndividualI1TEE">
 <span id="_CPPv3N5Brush6Engine14set_populationE6vectorI10IndividualI1TEE"></span><span id="_CPPv2N5Brush6Engine14set_populationE6vectorI10IndividualI1TEE"></span><span id="Brush::Engine::set_population__vector:Individual:T::"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a5f0c0926d9aa939e69833211d182e881"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_population</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">Individual</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_11ProgramTypeEN5Brush6EngineE" title="Brush::Engine::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pop_vector</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine14set_populationE6vectorI10IndividualI1TEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine25invalidate_population_fitEv">
+<span id="_CPPv3N5Brush6Engine25invalidate_population_fitEv"></span><span id="_CPPv2N5Brush6Engine25invalidate_population_fitEv"></span><span id="Brush::Engine::invalidate_population_fit"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a1a3c69dff73c0c5bd2ac94927f27591b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invalidate_population_fit</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine25invalidate_population_fitEv" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">

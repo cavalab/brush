@@ -3,7 +3,7 @@ var classtree__node___3_01Node_01_4 =
     [ "tree_node_", "dc/d90/classtree__node___3_01Node_01_4.html#abb8174df1cf1bcc656c4177226bfb354", null ],
     [ "tree_node_", "dc/d90/classtree__node___3_01Node_01_4.html#a593c13bec5f05c5f9d418240ef7db3cb", null ],
     [ "tree_node_", "dc/d90/classtree__node___3_01Node_01_4.html#aaf4dfc44e325680e2aaecc6f795944de", null ],
-    [ "fit", "dc/d90/classtree__node___3_01Node_01_4.html#a0dfec2ce7f43ba74641899bcd3e3ffed", null ],
+    [ "fit", "dc/d90/classtree__node___3_01Node_01_4.html#af336f65ecb0ffc63a2423f85305e5efe", null ],
     [ "get_complexity", "dc/d90/classtree__node___3_01Node_01_4.html#ade98b5591fd485a3bc81023e5d6221cb", null ],
     [ "get_linear_complexity", "dc/d90/classtree__node___3_01Node_01_4.html#a3aca05d75d4de81d7b75161ba92f3711", null ],
     [ "get_model", "dc/d90/classtree__node___3_01Node_01_4.html#a4419d3fd481991863578783f286eab93", null ],

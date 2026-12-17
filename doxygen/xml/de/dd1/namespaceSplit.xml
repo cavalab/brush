@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="de/dd1/namespaceSplit" kind="namespace" language="C++">
     <compoundname>Split</compoundname>
+    <innerclass refid="d6/dcd/structSplit_1_1Candidate" prot="public">Split::Candidate</innerclass>
     <sectiondef kind="func">
       <memberdef kind="function" id="de/dd1/namespaceSplit_1a32d9e8db103f509738ced38619513853" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -31,8 +32,6 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/split.h" line="12" column="13" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="15" bodyend="17" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="12" declcolumn="13"/>
         <references refid="de/dd1/namespaceSplit_1a32d9e8db103f509738ced38619513853" compoundref="d4/df2/split_8h" startline="15" endline="17">threshold_mask</references>
-        <referencedby refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</referencedby>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1af103a8ad8b7580d3c3a82b5c997b26c0" compoundref="d4/df2/split_8h" startline="276" endline="306">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::predict</referencedby>
         <referencedby refid="de/dd1/namespaceSplit_1a32d9e8db103f509738ced38619513853" compoundref="d4/df2/split_8h" startline="15" endline="17">threshold_mask</referencedby>
       </memberdef>
       <memberdef kind="function" id="de/dd1/namespaceSplit_1ae73fc4f202315cacaf7c7680a2cd4217" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -213,8 +212,6 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/split.h" line="44" column="13" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="44" bodyend="52"/>
         <references refid="de/dd1/namespaceSplit_1a32d9e8db103f509738ced38619513853" compoundref="d4/df2/split_8h" startline="15" endline="17">threshold_mask</references>
-        <referencedby refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</referencedby>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1af103a8ad8b7580d3c3a82b5c997b26c0" compoundref="d4/df2/split_8h" startline="276" endline="306">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::predict</referencedby>
         <referencedby refid="de/dd1/namespaceSplit_1a32d9e8db103f509738ced38619513853" compoundref="d4/df2/split_8h" startline="15" endline="17">threshold_mask</referencedby>
       </memberdef>
       <memberdef kind="function" id="de/dd1/namespaceSplit_1acd99d8ce752cff6548bd895f2a3e619f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -241,10 +238,10 @@
         <references refid="de/dd1/namespaceSplit_1acd99d8ce752cff6548bd895f2a3e619f">gini_impurity_index</references>
         <referencedby refid="de/dd1/namespaceSplit_1acd99d8ce752cff6548bd895f2a3e619f">gini_impurity_index</referencedby>
       </memberdef>
-      <memberdef kind="function" id="de/dd1/namespaceSplit_1a80c2d566bfead7fb604689467324b611" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1a772b290d6752772afa10f802706cfe58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
         <definition>float Split::gain</definition>
-        <argsstring>(const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, vector&lt; float &gt; unique_classes)</argsstring>
+        <argsstring>(const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, vector&lt; float &gt; unique_classes, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
         <name>gain</name>
         <qualifiedname>Split::gain</qualifiedname>
         <param>
@@ -263,6 +260,11 @@
           <type><ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt;</type>
           <declname>unique_classes</declname>
         </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -270,9 +272,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/split.h" line="54" column="11" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="54" declcolumn="11"/>
-        <references refid="de/dd1/namespaceSplit_1a80c2d566bfead7fb604689467324b611">gain</references>
-        <referencedby refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1a80c2d566bfead7fb604689467324b611">gain</referencedby>
+        <references refid="de/dd1/namespaceSplit_1a772b290d6752772afa10f802706cfe58">gain</references>
+        <referencedby refid="de/dd1/namespaceSplit_1a772b290d6752772afa10f802706cfe58">gain</referencedby>
       </memberdef>
       <memberdef kind="function" id="de/dd1/namespaceSplit_1a6b748bcbfac42c22bb32903ece27548c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -297,22 +298,30 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/split.h" line="57" column="23" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="57" declcolumn="23"/>
         <references refid="de/dd1/namespaceSplit_1a6b748bcbfac42c22bb32903ece27548c">get_thresholds</references>
-        <referencedby refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</referencedby>
         <referencedby refid="de/dd1/namespaceSplit_1a6b748bcbfac42c22bb32903ece27548c">get_thresholds</referencedby>
       </memberdef>
-      <memberdef kind="function" id="de/dd1/namespaceSplit_1aeeb954ceac763d5703017034b2d3191a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>tuple&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref>, float &gt;</type>
-        <definition>tuple&lt; string, float &gt; Split::get_best_variable_and_threshold</definition>
-        <argsstring>(const Dataset &amp;d, TreeNode &amp;tn)</argsstring>
-        <name>get_best_variable_and_threshold</name>
-        <qualifiedname>Split::get_best_variable_and_threshold</qualifiedname>
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1ac67efd752eeb72fecc96a32903c6dd08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="d6/dcd/structSplit_1_1Candidate" kindref="compound">Candidate</ref></type>
+        <definition>Candidate Split::best_category_split</definition>
+        <argsstring>(const ArrayXi &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
+        <name>best_category_split</name>
+        <qualifiedname>Split::best_category_split</qualifiedname>
         <param>
-          <type>const <ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref> &amp;</type>
-          <declname>d</declname>
+          <type>const ArrayXi &amp;</type>
+          <declname>x</declname>
         </param>
         <param>
-          <type><ref refid="df/d61/dispatch__table_8h_1a5d0d9e773ca46763fb1b1152cafc4179" kindref="member">TreeNode</ref> &amp;</type>
-          <declname>tn</declname>
+          <type>const ArrayXf &amp;</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>classification</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -320,12 +329,63 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="58" column="11" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="58" declcolumn="11"/>
-        <references refid="de/dd1/namespaceSplit_1aeeb954ceac763d5703017034b2d3191a">get_best_variable_and_threshold</references>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a771c7574933c9720bdb9fb2e51571bbd" compoundref="d4/df2/split_8h" startline="228" endline="274">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1aeeb954ceac763d5703017034b2d3191a">get_best_variable_and_threshold</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="64" column="15" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="64" declcolumn="15"/>
+        <references refid="de/dd1/namespaceSplit_1ac67efd752eeb72fecc96a32903c6dd08">best_category_split</references>
+        <referencedby refid="de/dd1/namespaceSplit_1ac67efd752eeb72fecc96a32903c6dd08">best_category_split</referencedby>
+        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" compoundref="d4/df2/split_8h" startline="250" endline="300">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
+        <referencedby refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">get_best_threshold_by_type</referencedby>
       </memberdef>
-      <memberdef kind="function" id="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1ae159012ca02db8ff0c8c13033b410443" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="d6/dcd/structSplit_1_1Candidate" kindref="compound">Candidate</ref></type>
+        <definition>Candidate Split::get_best_split</definition>
+        <argsstring>(const Dataset &amp;d, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
+        <name>get_best_split</name>
+        <qualifiedname>Split::get_best_split</qualifiedname>
+        <param>
+          <type>const <ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref> &amp;</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="66" column="15" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="66" declcolumn="15"/>
+        <references refid="de/dd1/namespaceSplit_1ae159012ca02db8ff0c8c13033b410443">get_best_split</references>
+        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" compoundref="d4/df2/split_8h" startline="250" endline="300">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
+        <referencedby refid="de/dd1/namespaceSplit_1ae159012ca02db8ff0c8c13033b410443">get_best_split</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1a4e63a010536d37a811366d3cd7c62908" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="d8/d5c/functions_8h_1a6a33354c51ab1e4986b2a222aac825a7" kindref="member">ArrayXb</ref></type>
+        <definition>ArrayXb Split::category_mask</definition>
+        <argsstring>(const ArrayXi &amp;x, const vector&lt; int &gt; &amp;categories)</argsstring>
+        <name>category_mask</name>
+        <qualifiedname>Split::category_mask</qualifiedname>
+        <param>
+          <type>const ArrayXi &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; int &gt; &amp;</type>
+          <declname>categories</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="67" column="13" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="67" declcolumn="13"/>
+        <references refid="de/dd1/namespaceSplit_1a4e63a010536d37a811366d3cd7c62908">category_mask</references>
+        <referencedby refid="de/dd1/namespaceSplit_1a4e63a010536d37a811366d3cd7c62908">category_mask</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1ae9a12ff741ce0defbbaa20f83312f3ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -333,7 +393,7 @@
         </templateparamlist>
         <type>tuple&lt; float, float &gt;</type>
         <definition>tuple&lt; float, float &gt; Split::best_threshold</definition>
-        <argsstring>(const T &amp;x, const ArrayXf &amp;y, bool classification)</argsstring>
+        <argsstring>(const T &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
         <name>best_threshold</name>
         <qualifiedname>Split::best_threshold</qualifiedname>
         <param>
@@ -348,22 +408,24 @@
           <type>bool</type>
           <declname>classification</declname>
         </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="61" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="61" bodyend="115"/>
-        <references refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</references>
-        <references refid="de/dd1/namespaceSplit_1a80c2d566bfead7fb604689467324b611">gain</references>
-        <references refid="de/dd1/namespaceSplit_1a6b748bcbfac42c22bb32903ece27548c">get_thresholds</references>
-        <references refid="de/dd1/namespaceSplit_1a32d9e8db103f509738ced38619513853" compoundref="d4/df2/split_8h" startline="15" endline="17">threshold_mask</references>
-        <referencedby refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</referencedby>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a771c7574933c9720bdb9fb2e51571bbd" compoundref="d4/df2/split_8h" startline="228" endline="274">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">get_best_threshold_by_type</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="70" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="70" bodyend="123"/>
+        <references refid="de/dd1/namespaceSplit_1ae9a12ff741ce0defbbaa20f83312f3ba" compoundref="d4/df2/split_8h" startline="70" endline="123">best_threshold</references>
+        <referencedby refid="de/dd1/namespaceSplit_1ae9a12ff741ce0defbbaa20f83312f3ba" compoundref="d4/df2/split_8h" startline="70" endline="123">best_threshold</referencedby>
+        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" compoundref="d4/df2/split_8h" startline="250" endline="300">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::fit</referencedby>
+        <referencedby refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">get_best_threshold_by_type</referencedby>
       </memberdef>
-      <memberdef kind="function" id="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -371,7 +433,7 @@
         </templateparamlist>
         <type>void</type>
         <definition>void Split::get_best_threshold_by_type</definition>
-        <argsstring>(const Dataset &amp;d, auto &amp;results)</argsstring>
+        <argsstring>(const Dataset &amp;d, auto &amp;results, const vector&lt; float &gt; &amp;class_weights)</argsstring>
         <name>get_best_threshold_by_type</name>
         <qualifiedname>Split::get_best_threshold_by_type</qualifiedname>
         <param>
@@ -382,22 +444,30 @@
           <type>auto &amp;</type>
           <declname>results</declname>
         </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="118" column="10" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="118" bodyend="153"/>
-        <references refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" compoundref="d4/df2/split_8h" startline="61" endline="115">best_threshold</references>
-        <references refid="d7/da5/classDataset_1a1a8a1e77afdecb032696bdf38e5c424c" compoundref="d2/dbd/data_8h" startline="93">Dataset::classification</references>
-        <references refid="d7/da5/classDataset_1a652aba735323fddf7bf79407e7e4fc83" compoundref="d2/dbd/data_8h" startline="81">Dataset::features_of_type</references>
-        <references refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">get_best_threshold_by_type</references>
-        <references refid="d7/da5/classDataset_1ade105f069d4f745d44374b7b8a3a9b0d" compoundref="d2/dbd/data_8h" startline="90">Dataset::y</references>
-        <referencedby refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">get_best_threshold_by_type</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1a48dabad3e3171cc9169551e1e9f37cf3" compoundref="d4/df2/split_8h" startline="156" endline="171">get_best_thresholds</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="126" column="10" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="126" bodyend="147"/>
+        <references refid="de/dd1/namespaceSplit_1ac67efd752eeb72fecc96a32903c6dd08">best_category_split</references>
+        <references refid="de/dd1/namespaceSplit_1ae9a12ff741ce0defbbaa20f83312f3ba" compoundref="d4/df2/split_8h" startline="70" endline="123">best_threshold</references>
+        <references refid="d7/da5/classDataset_1a1a8a1e77afdecb032696bdf38e5c424c" compoundref="d2/dbd/data_8h" startline="100">Dataset::classification</references>
+        <references refid="d6/dcd/structSplit_1_1Candidate_1add3b0764b02eb62a24dd3fc08c6cc3ba" compoundref="d4/df2/split_8h" startline="59">Split::Candidate::feature</references>
+        <references refid="d7/da5/classDataset_1a652aba735323fddf7bf79407e7e4fc83" compoundref="d2/dbd/data_8h" startline="88">Dataset::features_of_type</references>
+        <references refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">get_best_threshold_by_type</references>
+        <references refid="d6/dcd/structSplit_1_1Candidate_1a6677cd6920c763089ad41058dceabbd6" compoundref="d4/df2/split_8h" startline="61">Split::Candidate::score</references>
+        <references refid="d6/dcd/structSplit_1_1Candidate_1affba82403435c1e7b4bf7f232ddc4056" compoundref="d4/df2/split_8h" startline="60">Split::Candidate::threshold</references>
+        <references refid="d7/da5/classDataset_1ade105f069d4f745d44374b7b8a3a9b0d" compoundref="d2/dbd/data_8h" startline="97">Dataset::y</references>
+        <referencedby refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">get_best_threshold_by_type</referencedby>
+        <referencedby refid="de/dd1/namespaceSplit_1a9716791d8adaa9351770e35a489610ad" compoundref="d4/df2/split_8h" startline="150" endline="174">get_best_thresholds</referencedby>
       </memberdef>
-      <memberdef kind="function" id="de/dd1/namespaceSplit_1a48dabad3e3171cc9169551e1e9f37cf3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="de/dd1/namespaceSplit_1a9716791d8adaa9351770e35a489610ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Ts</type>
@@ -410,12 +480,16 @@
         </templateparamlist>
         <type>auto</type>
         <definition>auto Split::get_best_thresholds</definition>
-        <argsstring>(const Dataset &amp;d, std::index_sequence&lt; Is... &gt;)</argsstring>
+        <argsstring>(const Dataset &amp;d, const vector&lt; float &gt; &amp;class_weights, std::index_sequence&lt; Is... &gt;)</argsstring>
         <name>get_best_thresholds</name>
         <qualifiedname>Split::get_best_thresholds</qualifiedname>
         <param>
           <type>const <ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref> &amp;</type>
           <declname>d</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
         </param>
         <param>
           <type>std::index_sequence&lt; Is... &gt;</type>
@@ -426,10 +500,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="156" column="10" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="156" bodyend="171"/>
-        <references refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" compoundref="d4/df2/split_8h" startline="118" endline="153">get_best_threshold_by_type</references>
-        <references refid="de/dd1/namespaceSplit_1a48dabad3e3171cc9169551e1e9f37cf3" compoundref="d4/df2/split_8h" startline="156" endline="171">get_best_thresholds</references>
-        <referencedby refid="de/dd1/namespaceSplit_1a48dabad3e3171cc9169551e1e9f37cf3" compoundref="d4/df2/split_8h" startline="156" endline="171">get_best_thresholds</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="150" column="10" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="150" bodyend="174"/>
+        <references refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" compoundref="d4/df2/split_8h" startline="126" endline="147">get_best_threshold_by_type</references>
+        <references refid="de/dd1/namespaceSplit_1a9716791d8adaa9351770e35a489610ad" compoundref="d4/df2/split_8h" startline="150" endline="174">get_best_thresholds</references>
+        <references refid="d6/dcd/structSplit_1_1Candidate_1a6677cd6920c763089ad41058dceabbd6" compoundref="d4/df2/split_8h" startline="61">Split::Candidate::score</references>
+        <referencedby refid="de/dd1/namespaceSplit_1a9716791d8adaa9351770e35a489610ad" compoundref="d4/df2/split_8h" startline="150" endline="174">get_best_thresholds</referencedby>
       </memberdef>
       <memberdef kind="function" id="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -457,10 +532,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="175" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="175" bodyend="185"/>
-        <references refid="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" compoundref="d4/df2/split_8h" startline="175" endline="185">stitch</references>
-        <referencedby refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1af103a8ad8b7580d3c3a82b5c997b26c0" compoundref="d4/df2/split_8h" startline="276" endline="306">Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::predict</referencedby>
-        <referencedby refid="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" compoundref="d4/df2/split_8h" startline="175" endline="185">stitch</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="178" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.h" bodystart="178" bodyend="188"/>
+        <references refid="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" compoundref="d4/df2/split_8h" startline="178" endline="188">stitch</references>
+        <referencedby refid="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" compoundref="d4/df2/split_8h" startline="178" endline="188">stitch</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -57,6 +57,28 @@
     <member refid="df/dde/classBrush_1_1MAB_1_1BanditOperator_1a9422ddb2a936a30f184747659cfc3ec2" kind="function"><name>choose</name></member>
     <member refid="df/dde/classBrush_1_1MAB_1_1BanditOperator_1a7330ef49ededf6ea721324756580a6aa" kind="function"><name>update</name></member>
   </compound>
+  <compound refid="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress" kind="struct"><name>Brush::Data::Dataset::BatchProgress</name>
+    <member refid="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress_1a8ff1a7ee467505535a97610f73a67e61" kind="variable"><name>epoch</name></member>
+    <member refid="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress_1afa162ec1a964d233d53f6c5d5a6b6270" kind="variable"><name>batch</name></member>
+    <member refid="d2/d84/structBrush_1_1Data_1_1Dataset_1_1BatchProgress_1af6cb7f9d154dbcdb1c8f417a776e4d03" kind="variable"><name>batches</name></member>
+  </compound>
+  <compound refid="dc/d7f/structDataset_1_1BatchProgress" kind="struct"><name>Dataset::BatchProgress</name>
+    <member refid="dc/d7f/structDataset_1_1BatchProgress_1a8ff1a7ee467505535a97610f73a67e61" kind="variable"><name>epoch</name></member>
+    <member refid="dc/d7f/structDataset_1_1BatchProgress_1afa162ec1a964d233d53f6c5d5a6b6270" kind="variable"><name>batch</name></member>
+    <member refid="dc/d7f/structDataset_1_1BatchProgress_1af6cb7f9d154dbcdb1c8f417a776e4d03" kind="variable"><name>batches</name></member>
+  </compound>
+  <compound refid="d3/db3/structBrush_1_1Split_1_1Candidate" kind="struct"><name>Brush::Split::Candidate</name>
+    <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a93bcec0654ed394a87c03bc2bc8c510f" kind="variable"><name>feature</name></member>
+    <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1aeaf7a764ac819f1c285042d609e45ff6" kind="variable"><name>threshold</name></member>
+    <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a7472a75edb3a9f52f0f215bebc8d156f" kind="variable"><name>score</name></member>
+    <member refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a984ca2353b217a83707d8a6c882be7a8" kind="variable"><name>categories</name></member>
+  </compound>
+  <compound refid="d6/dcd/structSplit_1_1Candidate" kind="struct"><name>Split::Candidate</name>
+    <member refid="d6/dcd/structSplit_1_1Candidate_1add3b0764b02eb62a24dd3fc08c6cc3ba" kind="variable"><name>feature</name></member>
+    <member refid="d6/dcd/structSplit_1_1Candidate_1affba82403435c1e7b4bf7f232ddc4056" kind="variable"><name>threshold</name></member>
+    <member refid="d6/dcd/structSplit_1_1Candidate_1a6677cd6920c763089ad41058dceabbd6" kind="variable"><name>score</name></member>
+    <member refid="d6/dcd/structSplit_1_1Candidate_1a41946370f3c7c064003782a7168936b7" kind="variable"><name>categories</name></member>
+  </compound>
   <compound refid="dd/dc3/structBrush_1_1Sel_1_1NSGA2_1_1comparator__obj" kind="struct"><name>Brush::Sel::NSGA2::comparator_obj</name>
     <member refid="dd/dc3/structBrush_1_1Sel_1_1NSGA2_1_1comparator__obj_1a685032b3b1c9d9cf8d1ae775a6374883" kind="variable"><name>pop</name></member>
     <member refid="dd/dc3/structBrush_1_1Sel_1_1NSGA2_1_1comparator__obj_1a650d27227ffd3b334e6012624864e5b4" kind="variable"><name>m</name></member>
@@ -155,6 +177,7 @@
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aeecd5f654d8e3cdd3db0a4052171e09f" kind="variable"><name>batch_cycle_sizes</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1afd6922bed58b07c8f18c56c44f5889f5" kind="variable"><name>batch_cycle_cursor</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a3a627573e3e5cc6acb479e2563b6433f" kind="variable"><name>batch_cycle_batch_cursor</name></member>
+    <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a8322f4e275b3ce77fc8bdddf962e9b61" kind="variable"><name>batch_epoch</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a1c3dbde303375f3ad0586ad855bcd1bf" kind="variable"><name>feature_name_order_</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a96fc30b35f152f425377e1ae34398779" kind="variable"><name>unique_data_types</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a52d591cce797480e80f8cf1f1482702e" kind="variable"><name>feature_types</name></member>
@@ -185,6 +208,7 @@
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a2b7b42b1b16630554b2e49102098a170" kind="function"><name>get_n_samples</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a6edc04702aee605a766f4a79c375d0c6" kind="function"><name>get_n_features</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a5020e43def6267598be0ba3d2b46e616" kind="function"><name>get_batch</name></member>
+    <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1af7ac7c60b5238c1793b88dc6287108ab" kind="function"><name>get_batch_progress</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1ade358be2a762f2a6df738a41fe1095b5" kind="function"><name>get_batch_size</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1afa07fa8dff0f8e01293509d6b7cc0dc3" kind="function"><name>set_batch_size</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a2923e87bfc5d20fc3b45b9f72ca71de2" kind="function"><name>get_feature_type</name></member>
@@ -198,6 +222,7 @@
     <member refid="d7/da5/classDataset_1aeecd5f654d8e3cdd3db0a4052171e09f" kind="variable"><name>batch_cycle_sizes</name></member>
     <member refid="d7/da5/classDataset_1afd6922bed58b07c8f18c56c44f5889f5" kind="variable"><name>batch_cycle_cursor</name></member>
     <member refid="d7/da5/classDataset_1a3a627573e3e5cc6acb479e2563b6433f" kind="variable"><name>batch_cycle_batch_cursor</name></member>
+    <member refid="d7/da5/classDataset_1a8322f4e275b3ce77fc8bdddf962e9b61" kind="variable"><name>batch_epoch</name></member>
     <member refid="d7/da5/classDataset_1a1c3dbde303375f3ad0586ad855bcd1bf" kind="variable"><name>feature_name_order_</name></member>
     <member refid="d7/da5/classDataset_1a96fc30b35f152f425377e1ae34398779" kind="variable"><name>unique_data_types</name></member>
     <member refid="d7/da5/classDataset_1a52d591cce797480e80f8cf1f1482702e" kind="variable"><name>feature_types</name></member>
@@ -228,6 +253,7 @@
     <member refid="d7/da5/classDataset_1a2b7b42b1b16630554b2e49102098a170" kind="function"><name>get_n_samples</name></member>
     <member refid="d7/da5/classDataset_1a6edc04702aee605a766f4a79c375d0c6" kind="function"><name>get_n_features</name></member>
     <member refid="d7/da5/classDataset_1a5020e43def6267598be0ba3d2b46e616" kind="function"><name>get_batch</name></member>
+    <member refid="d7/da5/classDataset_1af7ac7c60b5238c1793b88dc6287108ab" kind="function"><name>get_batch_progress</name></member>
     <member refid="d7/da5/classDataset_1ade358be2a762f2a6df738a41fe1095b5" kind="function"><name>get_batch_size</name></member>
     <member refid="d7/da5/classDataset_1afa07fa8dff0f8e01293509d6b7cc0dc3" kind="function"><name>set_batch_size</name></member>
     <member refid="d7/da5/classDataset_1a2923e87bfc5d20fc3b45b9f72ca71de2" kind="function"><name>get_feature_type</name></member>
@@ -292,10 +318,10 @@
   </compound>
   <compound refid="d0/d6d/classBrush_1_1Var_1_1DeleteMutation" kind="class"><name>Brush::Var::DeleteMutation</name>
     <member refid="d0/d6d/classBrush_1_1Var_1_1DeleteMutation_1ad139a8497a21cedd5947d37220aca604" kind="function"><name>find_spots</name></member>
-    <member refid="d0/d6d/classBrush_1_1Var_1_1DeleteMutation_1a12cc0fe6c3a857aff9073187f053bb72" kind="function"><name>mutate</name></member>
+    <member refid="d0/d6d/classBrush_1_1Var_1_1DeleteMutation_1a9269310dd666a5370bb642f6dcde4106" kind="function"><name>mutate</name></member>
   </compound>
   <compound refid="d3/da8/structBrush_1_1DispatchTable" kind="struct"><name>Brush::DispatchTable</name>
-    <member refid="d3/da8/structBrush_1_1DispatchTable_1a8e9fbd47bd468d463c9c1142d64ea6da" kind="typedef"><name>Callable</name></member>
+    <member refid="d3/da8/structBrush_1_1DispatchTable_1a9404c5231c715afaec7ac4b3ded9be7c" kind="typedef"><name>Callable</name></member>
     <member refid="d3/da8/structBrush_1_1DispatchTable_1af672230a6553f5eac042ab28f70f0bc0" kind="typedef"><name>CallVariant</name></member>
     <member refid="d3/da8/structBrush_1_1DispatchTable_1a3a5bb6d03d597889c147bf0fb4d0f732" kind="typedef"><name>SigMap</name></member>
     <member refid="d3/da8/structBrush_1_1DispatchTable_1a7f205306356c4feb6cb2fdc9509db02e" kind="typedef"><name>DTMap</name></member>
@@ -340,9 +366,9 @@
     <member refid="d0/d75/classBrush_1_1Engine_1ab1eff1b88ccdae24b480972bd5b0131d" kind="function"><name>Engine</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a4fbbbdda545c6dda1a55ef8644c008b8" kind="function"><name>Engine</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a426bf144e6990e58cb1b1347c4a5795d" kind="function"><name>~Engine</name></member>
-    <member refid="d0/d75/classBrush_1_1Engine_1a33590e9eed9490be52dc2eedbb5b0feb" kind="function"><name>print_progress</name></member>
+    <member refid="d0/d75/classBrush_1_1Engine_1a0a0e4e088dbbecf8f1bff5a0c04ba4ad" kind="function"><name>print_progress</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a215399033d10c86535f344e54937ea01" kind="function"><name>calculate_stats</name></member>
-    <member refid="d0/d75/classBrush_1_1Engine_1a765ad559318acba8b195e6927e48b430" kind="function"><name>print_stats</name></member>
+    <member refid="d0/d75/classBrush_1_1Engine_1aec7d75a8630fc1ef7bbc62aa16cc562d" kind="function"><name>print_stats</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a7c02eca29f421b7242a346ceaefd622b" kind="function"><name>get_params</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a7fdb1ff2afedbde73b8cf91d667f98b6" kind="function"><name>set_params</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a25c352fff846ce0a5ce45bfe65cab739" kind="function"><name>get_search_space</name></member>
@@ -350,6 +376,7 @@
     <member refid="d0/d75/classBrush_1_1Engine_1aab1caca99728e672a5c78142546aa497" kind="function"><name>get_is_fitted</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1ad1d21bed892c8d2132d58ec34372ec41" kind="function"><name>update_best</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a7f2a508f9bd1860f0ab15dbbc1f306fc" kind="function"><name>get_best_ind</name></member>
+    <member refid="d0/d75/classBrush_1_1Engine_1a4e87b6a46bebb07ea00cbd8983a40bbc" kind="function"><name>set_best_ind</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a55f5d4ccc161d1674c1ca63a917abd9f" kind="function"><name>fit</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1aad11ac5c3f0adc14cabf465eeb7d3e91" kind="function"><name>fit</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a1b6447ad9d2eb1f0fc1252be14729e0f" kind="function"><name>predict</name></member>
@@ -363,11 +390,13 @@
     <member refid="d0/d75/classBrush_1_1Engine_1ac582cdce97ca54b2194ba994f92a322d" kind="function"><name>get_archive</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1abd4a0fd0676dd209a201049c6bbf63ef" kind="function"><name>get_population</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a5f0c0926d9aa939e69833211d182e881" kind="function"><name>set_population</name></member>
+    <member refid="d0/d75/classBrush_1_1Engine_1a1a3c69dff73c0c5bd2ac94927f27591b" kind="function"><name>invalidate_population_fit</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a99c0766456fae1affc3632e1d051bfea" kind="function"><name>lock_nodes</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a4248c80ebcd035a70953065045e04705" kind="function"><name>run</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a8464aa864da59723428f43faed5ff996" kind="function"><name>summarize</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1ab40fa0432f57b3d319db34aad8cec0d0" kind="function"><name>open_logs</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a779b5b22e364b2bbe8b7d00fd7c49884" kind="function"><name>log_stats</name></member>
+    <member refid="d0/d75/classBrush_1_1Engine_1a1922abe88e0f958e8d99b97810bd6703" kind="function"><name>log_simplification_records</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a55af9b8033473647aaf3be7fb4f37062" kind="function"><name>close_logs</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1abf9f9f0eec7c0c6d4cf9985d993e6018" kind="function"><name>init</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a82422a2bb8061934c4be271ee7eef810" kind="function"><name>set_is_fitted</name></member>
@@ -513,7 +542,8 @@
     <member refid="d5/d32/structBrush_1_1Function_3_01NodeType_1_1Count_01_4_1ac3e0dc3887d06d753b86f23acdfbf487" kind="function"><name>operator()</name></member>
   </compound>
   <compound refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4" kind="struct"><name>Brush::Function&lt; NodeType::Div &gt;</name>
-    <member refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1a658716df7b04f9fb8f48afc4a5221971" kind="function"><name>operator()</name></member>
+    <member refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1ab0ab7f0fc599754f657e2b17f3c132f0" kind="function"><name>operator()</name></member>
+    <member refid="d3/d6e/structBrush_1_1Function_3_01NodeType_1_1Div_01_4_1ae4a69650ce474716e8bceac9b51befce" kind="function"><name>operator()</name></member>
   </compound>
   <compound refid="de/da7/structBrush_1_1Function_3_01NodeType_1_1During_01_4" kind="struct"><name>Brush::Function&lt; NodeType::During &gt;</name>
     <member refid="de/da7/structBrush_1_1Function_3_01NodeType_1_1During_01_4_1a5e9c46f253c0244d4b65a551c0d33909" kind="function"><name>operator()</name></member>
@@ -650,6 +680,7 @@
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1acca3bba8a620c4498bf51dc1ddc9aea3" kind="function"><name>Individual</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1af679e70e78c8b0622ebd205bb91c5ffd" kind="function"><name>init</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a4fbf8d65d5cfe6e28c655d6c2a543902" kind="function"><name>fit</name></member>
+    <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a218a35f9e8ce6f508f54f2d6d17bc671" kind="function"><name>fit</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a96d05b4f293705a35f00f5f60db18a11" kind="function"><name>fit</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a15dc7faff44f161a16c3919d2659bd7f" kind="function"><name>replace_program</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1aebc1dd241fc84ad8fd0a9fb0bdb562e7" kind="function"><name>replace_program</name></member>
@@ -691,13 +722,15 @@
     <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a8b53abd24e3b1b8018379befdce0059a" kind="function"><name>~Inexact_simplifier</name></member>
     <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a7c78cf61e853e40d9729e4b31cb1ca59" kind="function"><name>index</name></member>
     <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a010f9ed4245c2703f6b37208e08d1b1c" kind="function"><name>log_simplification_table</name></member>
+    <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1aaac4fd0814361750bfa37b9fce83ef9f" kind="function"><name>can_replace_subtree</name></member>
+    <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1af01a5487306d85a6ae3bd19c5ec9c346" kind="function"><name>supports_subtree</name></member>
     <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a5f837106982ddf27cb2fcd8d492cc677" kind="function"><name>hash</name></member>
     <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a32dabddbcfac94f89741db0c4fd6ffa3" kind="function"><name>query</name></member>
     <member refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a1bee6d91769fb8c3bcefaf29e2b4f232" kind="function"><name>dt_to_string</name></member>
   </compound>
   <compound refid="dc/de3/classBrush_1_1Var_1_1InsertMutation" kind="class"><name>Brush::Var::InsertMutation</name>
     <member refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1a8b98cb676dbaeb976e61dd54c3bc4e5b" kind="function"><name>find_spots</name></member>
-    <member refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1a54f75a7d5b2583320d9d00d317f933ed" kind="function"><name>mutate</name></member>
+    <member refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1aaa101fe46df8956064964b7f464c2171" kind="function"><name>mutate</name></member>
   </compound>
   <compound refid="d2/d17/structis__any" kind="struct"><name>is_any</name>
     <member refid="d2/d17/structis__any_1a2d66f86beda83e667cb546607d88e05f" kind="variable"><name>value</name></member>
@@ -827,6 +860,7 @@
     <member refid="d1/d3a/structBrush_1_1Node_1a0971012cfb2ae944f4bea0ea0dc9e5a3" kind="variable"><name>center_op</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1ac5f37d638625468ed68de599a2a7d968" kind="variable"><name>feature</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1a2875e5aa77054658c071f7b0d7103e68" kind="variable"><name>feature_type</name></member>
+    <member refid="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3" kind="variable"><name>split_categories</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1abee9ab1ef7eb2e12dcf45db1bbddf25a" kind="variable"><name>keep_split_feature</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1adcd17b2d50bd124218a1ed472369d461" kind="function"><name>Node</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1a62f7ba79b38e86e54488e5dd9a6bdc93" kind="function"><name>Node</name></member>
@@ -873,6 +907,7 @@
     <member refid="d8/d49/structNode_1a0971012cfb2ae944f4bea0ea0dc9e5a3" kind="variable"><name>center_op</name></member>
     <member refid="d8/d49/structNode_1ac5f37d638625468ed68de599a2a7d968" kind="variable"><name>feature</name></member>
     <member refid="d8/d49/structNode_1a2875e5aa77054658c071f7b0d7103e68" kind="variable"><name>feature_type</name></member>
+    <member refid="d8/d49/structNode_1afbf234a5b9d72531c4546dac6e6b53b3" kind="variable"><name>split_categories</name></member>
     <member refid="d8/d49/structNode_1abee9ab1ef7eb2e12dcf45db1bbddf25a" kind="variable"><name>keep_split_feature</name></member>
     <member refid="d8/d49/structNode_1adcd17b2d50bd124218a1ed472369d461" kind="function"><name>Node</name></member>
     <member refid="d8/d49/structNode_1a62f7ba79b38e86e54488e5dd9a6bdc93" kind="function"><name>Node</name></member>
@@ -942,25 +977,25 @@
     <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1aa4adc47d9cddb762f26e38747773bba6" kind="function"><name>get_kids</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" kind="function"><name>get_kid</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" kind="function"><name>get_kids_seq</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a91d6de562fe5a54112e3c746b4281f7e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1ab2c65dd1f6dc192377dcb618502c2d90" kind="function"><name>get_kids</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1ab4b156eb563db21ac32223aabfb9b92c" kind="function"><name>apply</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a19c4d0c66ace631c3105e11bd75b4761" kind="function"><name>eval</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a2971efb3f05fd1ed22a5f805fe0720c7" kind="function"><name>eval</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aba9d2e5e3b7c017af6483cfc7eee02bb" kind="function"><name>eval</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a98f4c31280ea305a0e6b82b6d50c814d" kind="function"><name>eval</name></member>
   </compound>
   <compound refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4" kind="struct"><name>Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</name>
     <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1ae31c2ad26f952d7030c85024f68165f6" kind="typedef"><name>RetType</name></member>
     <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a9c73f02bcd42c10cd4094ab2f9fb06dd" kind="typedef"><name>W</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" kind="typedef"><name>ArgTypes</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
-    <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1a1309f7a7253c0899447c91ebfee84a3a" kind="function"><name>eval</name></member>
+    <member refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4_1aeb3c0dc0bf960f76d89836331d719e75" kind="function"><name>eval</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1aa4adc47d9cddb762f26e38747773bba6" kind="function"><name>get_kids</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" kind="function"><name>get_kid</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
@@ -972,11 +1007,11 @@
     <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
     <member refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4_1a0a729da1a61e625544c79406c1d38a8f" kind="function"><name>fit</name></member>
     <member refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4_1a56b67e05e4f1f89f7fd83f755d826d16" kind="function"><name>predict</name></member>
-    <member refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4_1aff062ebffea0b39f39b6252fbb07cc86" kind="function"><name>eval</name></member>
+    <member refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4_1aed46ead02df25973d7a8448f100670e7" kind="function"><name>eval</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1aa4adc47d9cddb762f26e38747773bba6" kind="function"><name>get_kids</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" kind="function"><name>get_kid</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
@@ -986,13 +1021,13 @@
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a5176127947597b2158c8cd5984cb276f" kind="typedef"><name>W</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" kind="typedef"><name>ArgTypes</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
-    <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1ac4f981989fbe362656ac8294fa0d4ef3" kind="function"><name>eval</name></member>
-    <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a84a585608a7ff8031adcd94c92b1541a" kind="function"><name>eval</name></member>
+    <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1abdd14cf2ac2304719c18f90743c254fd" kind="function"><name>eval</name></member>
+    <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a487a371e8cbc92c97354ddae4d0c0ff7" kind="function"><name>eval</name></member>
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a936cf115e4d95aed91817fcf1bb9c084" kind="function"><name>get</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1aa4adc47d9cddb762f26e38747773bba6" kind="function"><name>get_kids</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" kind="function"><name>get_kid</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
@@ -1005,13 +1040,14 @@
     <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a30052ad32c3a73558db6c97cc313d6ac" kind="typedef"><name>NthType</name></member>
     <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a44a7325acd05e13e1ec3a2b46fc8d407" kind="variable"><name>ArgCount</name></member>
     <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a26de9211c472622d1abd8b7965c94560" kind="variable"><name>F</name></member>
-    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a33368d5dc47fb6f63d227a3a3c804e63" kind="function"><name>get_kids</name></member>
-    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a11a0722c89daf802f2b49e7497aa1a9d" kind="function"><name>fit</name></member>
-    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1ae4852e75e91124556a838934d222fbc6" kind="function"><name>predict</name></member>
-    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1ae195a1f5837279cdad368eeb135bb9e1" kind="function"><name>eval</name></member>
+    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a503be6f5f3c275813531554fdbbea16b" kind="function"><name>count_weights</name></member>
+    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1ad61ae990da0e9022f1845bf29faee632" kind="function"><name>get_kids</name></member>
+    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a26821c915f15506f79527e62722887e6" kind="function"><name>fit</name></member>
+    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1aa993b6707700ea2448d7f96650c921df" kind="function"><name>predict</name></member>
+    <member refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1a1a6cd8b4067afe6ec4510babf7ca1b5d" kind="function"><name>eval</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a9088496bd47b051080700b53f3cddd80" kind="function"><name>get_kid</name></member>
-    <member refid="dc/d31/structBrush_1_1Operator_1a3494388e6927873c8ba8d296fbb30908" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
   </compound>
   <compound refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14" kind="struct"><name>Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;</name>
@@ -1022,10 +1058,11 @@
     <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1acaaa6eef17551a8fdd2a7ca6208da4a4" kind="typedef"><name>NthType</name></member>
     <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a8c96614169cd36203eb851b93d2c9288" kind="variable"><name>ArgCount</name></member>
     <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a30758756a9257da28a932a01c0ef291f" kind="variable"><name>F</name></member>
-    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a4372270a3defac29f84e841f56fbbdb8" kind="function"><name>get_kids</name></member>
-    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a771c7574933c9720bdb9fb2e51571bbd" kind="function"><name>fit</name></member>
-    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1af103a8ad8b7580d3c3a82b5c997b26c0" kind="function"><name>predict</name></member>
-    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1ac550bfa5df6d21bff327a8a74019e0a1" kind="function"><name>eval</name></member>
+    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a6d6d172474fd1a9b509042aef1ed2dcf" kind="function"><name>count_weights</name></member>
+    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a218e3f9a47ba86a1f6c2246f8659bb30" kind="function"><name>get_kids</name></member>
+    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a3a77298296216ccaaaf1fd42728c336b" kind="function"><name>fit</name></member>
+    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1acaff5a53ee3c2946d8b1ecf4a6982364" kind="function"><name>predict</name></member>
+    <member refid="d3/df2/structOperator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01NodeType_1_1Se4750a8ecc1d24ba81c8da2bd5c73a14_1a50ede775f82ae5eddaa06b8a7b2135ee" kind="function"><name>eval</name></member>
   </compound>
   <compound refid="dc/d91/structBrush_1_1OptimizerSummary" kind="struct"><name>Brush::OptimizerSummary</name>
     <member refid="dc/d91/structBrush_1_1OptimizerSummary_1a35d3cdbb636c352133ed40ed224bbb45" kind="variable"><name>InitialCost</name></member>
@@ -1153,7 +1190,7 @@
     <member refid="de/deb/structBrush_1_1Parameters_1aee62986fbd874d410a0d5d4ab81dce7b" kind="function"><name>get_functions</name></member>
   </compound>
   <compound refid="d4/d46/classBrush_1_1Var_1_1PointMutation" kind="class"><name>Brush::Var::PointMutation</name>
-    <member refid="d4/d46/classBrush_1_1Var_1_1PointMutation_1abed0c55509e074070bd1068a62a1ca0a" kind="function"><name>mutate</name></member>
+    <member refid="d4/d46/classBrush_1_1Var_1_1PointMutation_1a7b7a8dbc76f494d511f4a7be9fa7ebe4" kind="function"><name>mutate</name></member>
   </compound>
   <compound refid="dd/daf/structBrush_1_1Engine_1_1PopSummary" kind="struct"><name>Brush::Engine::PopSummary</name>
     <member refid="dd/daf/structBrush_1_1Engine_1_1PopSummary_1a3948dd2c1f6fe68c678aa03aa72cb6d4" kind="variable"><name>n_individuals</name></member>
@@ -1229,6 +1266,12 @@
     <member refid="db/d88/structBrush_1_1Program_1ac87e13742552236e1dc9fd9b62078331" kind="function"><name>get_model</name></member>
     <member refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" kind="function"><name>get_dot_model</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a9db890cb3b1bd9f07764bb3bc7f75d64" kind="function"><name>linearize</name></member>
+  </compound>
+  <compound refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes" kind="class"><name>Brush::Util::RecentGenerationTimes</name>
+    <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a673f42de7e90aba49895e8fb6d182045" kind="variable"><name>window_size</name></member>
+    <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a84c75f9815185d4a7776f0bcfa1df569" kind="variable"><name>durations</name></member>
+    <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a9e431a28f034527d80b88422c63ecd3a" kind="function"><name>record</name></member>
+    <member refid="d4/d01/classBrush_1_1Util_1_1RecentGenerationTimes_1a74f560fa2afa6ffad0dcf96e21a6a13d" kind="function"><name>remaining</name></member>
   </compound>
   <compound refid="d4/d70/structBrush_1_1ResidualEvaluator" kind="struct"><name>Brush::ResidualEvaluator</name>
     <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1aa5c8420cf3ed7735a715a962003015b1" kind="typedef"><name>Scalar</name></member>
@@ -1525,7 +1568,7 @@
   </compound>
   <compound refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4" kind="struct"><name>Brush::Signatures&lt; NodeType::Softmax &gt;</name>
     <member refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4_1a9d9f0bb56d44130476e0c6f3c510d043" kind="typedef"><name>unaryTuple</name></member>
-    <member refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4_1aa3dca49ea49a595cf72d565fb1578fe2" kind="typedef"><name>naryTuple</name></member>
+    <member refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4_1aed581434d2c333f39f2f13e33afbdaa1" kind="typedef"><name>naryTuple</name></member>
     <member refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4_1ac2739d5b9532e5370264dcff1aca5047" kind="typedef"><name>type</name></member>
   </compound>
   <compound refid="dd/d50/structBrush_1_1Signatures_3_01NodeType_1_1SplitOn_01_4" kind="struct"><name>Brush::Signatures&lt; NodeType::SplitOn &gt;</name>
@@ -1740,7 +1783,7 @@
     <member refid="dc/d90/classtree__node___3_01Node_01_4_1abb8174df1cf1bcc656c4177226bfb354" kind="function"><name>tree_node_</name></member>
     <member refid="dc/d90/classtree__node___3_01Node_01_4_1a593c13bec5f05c5f9d418240ef7db3cb" kind="function"><name>tree_node_</name></member>
     <member refid="dc/d90/classtree__node___3_01Node_01_4_1aaf4dfc44e325680e2aaecc6f795944de" kind="function"><name>tree_node_</name></member>
-    <member refid="dc/d90/classtree__node___3_01Node_01_4_1a0dfec2ce7f43ba74641899bcd3e3ffed" kind="function"><name>fit</name></member>
+    <member refid="dc/d90/classtree__node___3_01Node_01_4_1af336f65ecb0ffc63a2423f85305e5efe" kind="function"><name>fit</name></member>
     <member refid="dc/d90/classtree__node___3_01Node_01_4_1a461ca791befcd51a9c3d6edb1fe5a620" kind="function"><name>predict</name></member>
     <member refid="dc/d90/classtree__node___3_01Node_01_4_1a66eee7995ee557a45519f6e8e6f830ca" kind="function"><name>predict</name></member>
     <member refid="dc/d90/classtree__node___3_01Node_01_4_1a4419d3fd481991863578783f286eab93" kind="function"><name>get_model</name></member>
@@ -1796,6 +1839,7 @@
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a21485a94fc3b448451983abe5ea6507b" kind="variable"><name>op_bandits</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a81a91c3a62473615877e1dcb7a1efda6" kind="variable"><name>constants_simplifier</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a52754389aa9f09ae9916376eed681588" kind="variable"><name>inexact_simplifier</name></member>
+    <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a384de9e949d7c59f068489a2fd542c20" kind="variable"><name>simplification_data</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1aef3cb07f9593b79b3441cf104d33da17" kind="variable"><name>simplification_records</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a3df7d1814f29d5073fccce5a4c59311c" kind="function"><name>Variation</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1ab37851161965ba93a7f93668d07075cd" kind="function"><name>Variation</name></member>
@@ -1805,6 +1849,8 @@
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" kind="function"><name>mutate</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a344233ce053ca4b267539182fecbbc91" kind="function"><name>vary</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1ac3440610a9989704a29120584ab8e123" kind="function"><name>update_ss</name></member>
+    <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a6ee1e059191263a9ebcfdea02c8d623c" kind="function"><name>reward_variation</name></member>
+    <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1aa6049ac7bbeb11849210e7959ef5c5ee" kind="function"><name>simplify_individual</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1aa92b9a932da6fbd3b019ab00551a806f" kind="function"><name>vary_and_update</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad72e239059728afbec698af129abec25" kind="function"><name>bandit_sample_terminal</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1aee4d051cf57caab64e694bdb70622913" kind="function"><name>bandit_get_node_like</name></member>
@@ -1812,6 +1858,7 @@
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a0abca6376ae18e18765501f36a87136a" kind="function"><name>bandit_sample_op</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1a5278c88ba4e962848a994787a68ce4a6" kind="function"><name>log_simplification_table</name></member>
     <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1aab2118da11bb18c19bda7a882ed191df" kind="function"><name>pop_simplification_records</name></member>
+    <member refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad4038e403c29e3823739d52ea9f15add" kind="function"><name>terminal_arm</name></member>
   </compound>
   <compound refid="d7/dfc/classvector" kind="class"><name>vector</name>
     <member refid="d7/dfc/classvector_1a2396209900e8f592db1f0b2467f7d899" kind="variable"><name>elements</name></member>
@@ -1970,7 +2017,7 @@
     <member refid="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" kind="function"><name>from_json</name></member>
     <member refid="dc/d5c/namespaceBrush_1a47214a87c664b933f4f44f7b7e783716" kind="function"><name>NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</name></member>
     <member refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" kind="function"><name>DispatchOp</name></member>
-    <member refid="dc/d5c/namespaceBrush_1a835c559533dfd1b02fb7c2ded01c2442" kind="function"><name>DispatchOp</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a02bcd61ef8c59e49c6e62f6893ba981c" kind="function"><name>DispatchOp</name></member>
     <member refid="dc/d5c/namespaceBrush_1a613f142cf27eb135a3eb1ba07bbfaffc" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="dc/d5c/namespaceBrush_1a9f9e092d833b2604cd38086f8b344a10" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="dc/d5c/namespaceBrush_1a2277345e299e6d41c9573c59b32ad0aa" kind="function"><name>to_json</name></member>
@@ -1986,6 +2033,7 @@
     <member refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" kind="function"><name>IsDifferentiable</name></member>
     <member refid="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" kind="function"><name>IsWeighable</name></member>
     <member refid="dc/d5c/namespaceBrush_1a8dc5b7550111d2207dd36c94e4cb17cb" kind="function"><name>IsWeighable</name></member>
+    <member refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" kind="function"><name>HasOptimizableWeight</name></member>
     <member refid="dc/d5c/namespaceBrush_1a6a72a3ce2992ed58a0637f86c798c9df" kind="function"><name>operator&amp;</name></member>
     <member refid="dc/d5c/namespaceBrush_1a04631eb64d85384617d3dbfc3da1485a" kind="function"><name>operator|</name></member>
     <member refid="dc/d5c/namespaceBrush_1a3e8e66ec36fcc9bf5bb3e4d656bea219" kind="function"><name>operator^</name></member>
@@ -2075,12 +2123,14 @@
     <member refid="d7/da9/namespaceBrush_1_1Split_1af04abf98b358d36e56f13fe41110f9c3" kind="function"><name>threshold_mask</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a6271c8c5797d64f510a2af77f22e92a8" kind="function"><name>threshold_mask</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" kind="function"><name>gini_impurity_index</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1a34b904a04926a4b4280fb922618cfe19" kind="function"><name>gain</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1aebbc8cf8fbcfa5f4116f513947eff7a4" kind="function"><name>gain</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a001740e0281a7ba6e86bb1107751126c" kind="function"><name>get_thresholds</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1a24c9cbb45621f1a04737674db9e224e2" kind="function"><name>get_best_variable_and_threshold</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1af6b5bdffd15b23bf2116c7732b3364f7" kind="function"><name>best_threshold</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1ae36bf5405bc3681fef1f97bb36c2af36" kind="function"><name>get_best_threshold_by_type</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1acd04486b86f474e72160c903df755c7d" kind="function"><name>get_best_thresholds</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" kind="function"><name>best_category_split</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" kind="function"><name>get_best_split</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" kind="function"><name>category_mask</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1a1a529e8eb8f73d66274875fa7ac3ab6e" kind="function"><name>best_threshold</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1a98df1add5558010566f66dd425d8e7f3" kind="function"><name>get_best_threshold_by_type</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1af8a4ba5a5244dc49523252f600a1ef80" kind="function"><name>get_best_thresholds</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a95a1d89dbcce9a23948e284b31bdea96" kind="function"><name>stitch</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a2458c3bb89a9a2245899c6ab26ecf515" kind="function"><name>get_thresholds&lt; ArrayXb &gt;</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1afedcaa3cd4c8945a45cf2ffd09b069cb" kind="function"><name>get_thresholds&lt; ArrayXbJet &gt;</name></member>
@@ -2100,6 +2150,7 @@
     <member refid="d6/d2e/namespaceBrush_1_1Util_1a739956e96c77117c32f45cdb30472652" kind="variable"><name>type_names</name></member>
     <member refid="d6/d2e/namespaceBrush_1_1Util_1a3d3d6ff93c25e47eb7534665d7393c8d" kind="function"><name>HandleErrorThrow</name></member>
     <member refid="d6/d2e/namespaceBrush_1_1Util_1a34871e8de1fd6eabc81121b1af030b5a" kind="function"><name>HandleErrorNoThrow</name></member>
+    <member refid="d6/d2e/namespaceBrush_1_1Util_1aa7ec6b66e04fa32169fa76b9259592be" kind="function"><name>format_duration</name></member>
     <member refid="d6/d2e/namespaceBrush_1_1Util_1a61817392e38bfbd623504cd8def55b3f" kind="function"><name>clean</name></member>
     <member refid="d6/d2e/namespaceBrush_1_1Util_1a3837fbd31ac81e3f8db8aaa399fda345" kind="function"><name>ltrim</name></member>
     <member refid="d6/d2e/namespaceBrush_1_1Util_1a7ee435e912b43d1efe927860141fdafa" kind="function"><name>rtrim</name></member>
@@ -2175,12 +2226,14 @@
     <member refid="de/dd1/namespaceSplit_1a410b9c37ae273abf00f0697c82e90107" kind="function"><name>threshold_mask</name></member>
     <member refid="de/dd1/namespaceSplit_1af4db5ae1dea3133b0d28f43cae62e322" kind="function"><name>threshold_mask</name></member>
     <member refid="de/dd1/namespaceSplit_1acd99d8ce752cff6548bd895f2a3e619f" kind="function"><name>gini_impurity_index</name></member>
-    <member refid="de/dd1/namespaceSplit_1a80c2d566bfead7fb604689467324b611" kind="function"><name>gain</name></member>
+    <member refid="de/dd1/namespaceSplit_1a772b290d6752772afa10f802706cfe58" kind="function"><name>gain</name></member>
     <member refid="de/dd1/namespaceSplit_1a6b748bcbfac42c22bb32903ece27548c" kind="function"><name>get_thresholds</name></member>
-    <member refid="de/dd1/namespaceSplit_1aeeb954ceac763d5703017034b2d3191a" kind="function"><name>get_best_variable_and_threshold</name></member>
-    <member refid="de/dd1/namespaceSplit_1a8933966c6b11cefe6449cb08ec900b09" kind="function"><name>best_threshold</name></member>
-    <member refid="de/dd1/namespaceSplit_1aafc092b8203061cdffb0278bc56ac377" kind="function"><name>get_best_threshold_by_type</name></member>
-    <member refid="de/dd1/namespaceSplit_1a48dabad3e3171cc9169551e1e9f37cf3" kind="function"><name>get_best_thresholds</name></member>
+    <member refid="de/dd1/namespaceSplit_1ac67efd752eeb72fecc96a32903c6dd08" kind="function"><name>best_category_split</name></member>
+    <member refid="de/dd1/namespaceSplit_1ae159012ca02db8ff0c8c13033b410443" kind="function"><name>get_best_split</name></member>
+    <member refid="de/dd1/namespaceSplit_1a4e63a010536d37a811366d3cd7c62908" kind="function"><name>category_mask</name></member>
+    <member refid="de/dd1/namespaceSplit_1ae9a12ff741ce0defbbaa20f83312f3ba" kind="function"><name>best_threshold</name></member>
+    <member refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" kind="function"><name>get_best_threshold_by_type</name></member>
+    <member refid="de/dd1/namespaceSplit_1a9716791d8adaa9351770e35a489610ad" kind="function"><name>get_best_thresholds</name></member>
     <member refid="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" kind="function"><name>stitch</name></member>
   </compound>
   <compound refid="d8/dcc/namespacestd" kind="namespace"><name>std</name>
@@ -2443,6 +2496,8 @@
   <compound refid="d3/d30/logger_8cpp" kind="file"><name>logger.cpp</name>
   </compound>
   <compound refid="d1/d8c/logger_8h" kind="file"><name>logger.h</name>
+  </compound>
+  <compound refid="d2/d6a/progress_8h" kind="file"><name>progress.h</name>
   </compound>
   <compound refid="de/d67/rnd_8cpp" kind="file"><name>rnd.cpp</name>
   </compound>
