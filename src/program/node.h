@@ -186,6 +186,25 @@ struct Node {
         // set_node_hash();
     }
 
+    void set_boolean_group_arity(size_t arity)
+    {
+        if (node_type != NodeType::Any && node_type != NodeType::All)
+            HANDLE_ERROR_THROW("Only Any and All have Boolean group arity");
+        switch (arity) {
+            case 2: set_signature<NarySignature_t<ArrayXb, ArrayXb, 2>>(); break;
+            case 3: set_signature<NarySignature_t<ArrayXb, ArrayXb, 3>>(); break;
+            case 4: set_signature<NarySignature_t<ArrayXb, ArrayXb, 4>>(); break;
+            case 5: set_signature<NarySignature_t<ArrayXb, ArrayXb, 5>>(); break;
+            default:
+                if (arity < 2 || arity > MAX_BOOLEAN_GROUP_ARGS)
+                    HANDLE_ERROR_THROW("Any and All require between 2 and 64 arguments");
+                ret_type = DataType::ArrayB;
+                arg_types.assign(arity, DataType::ArrayB);
+                sig_hash = boolean_group_signature_hash(arity, false);
+                sig_dual_hash = boolean_group_signature_hash(arity, true);
+        }
+    }
+
     void init(){
         center_op = false;
 
@@ -352,7 +371,9 @@ inline auto IsCommutative(NodeType nt) noexcept -> bool {
               NodeType::Min,
               NodeType::Max,
               NodeType::And, 
-              NodeType::Or
+              NodeType::Or,
+              NodeType::Any,
+              NodeType::All
               >(nt); 
 }
 
@@ -366,6 +387,8 @@ inline auto IsDifferentiable(NodeType nt) noexcept -> bool {
                 NodeType::Count,
                 NodeType::And, 
                 NodeType::Or,
+                NodeType::Any,
+                NodeType::All,
                 NodeType::Not // TODO: should I include OffsetSum here? If I do so, then I should change the logic in the optimizer to not optimize the weight of OffsetSum nodes.
                 >(nt);                
 }
@@ -382,6 +405,8 @@ inline auto IsWeighable() noexcept -> bool {
                     NodeType::SplitBest,
                     NodeType::And, 
                     NodeType::Or,
+                    NodeType::Any,
+                    NodeType::All,
                     NodeType::Not,
                     NodeType::MeanLabel
                     >(NT);                
@@ -398,6 +423,8 @@ inline auto IsWeighable(NodeType nt) noexcept -> bool {
                     NodeType::SplitBest,
                     NodeType::And, 
                     NodeType::Or,
+                    NodeType::Any,
+                    NodeType::All,
                     NodeType::Not,
                     NodeType::MeanLabel
                     >(nt);                

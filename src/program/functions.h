@@ -469,6 +469,60 @@ https://eigen.tuxfamily.org/dox/group__QuickRefPage.html#arrayonly
        }
     };
 
+    template<>
+    struct Function<NodeType::Ordimax>
+    {
+       template<typename T>
+       inline auto operator()(const ArrayBase<T>& logits) const
+       {
+          using Scalar = typename T::Scalar;
+          Array<Scalar, Dynamic, Dynamic> q =
+              (Scalar(1) / (Scalar(1) + (-logits.max(Scalar(-80))
+                                            .min(Scalar(80))).exp())).eval();
+          Array<Scalar, Dynamic, Dynamic> probabilities(logits.rows(), logits.cols() + 1);
+          probabilities.col(0) = Scalar(1) - q.col(0);
+          for (int i = 1; i < q.cols(); ++i)
+              probabilities.col(i) = q.col(i - 1) * (Scalar(1) - q.col(i));
+          probabilities.col(q.cols()) = q.col(q.cols() - 1);
+          // The paper's product scores need not sum to one. Normalization
+          // preserves their ranking while yielding valid class probabilities.
+          return (probabilities.colwise() / probabilities.rowwise().sum()).eval();
+       }
+    };
+
+    // Reduce Boolean child outputs across columns, independently for each row.
+    // Jets carry hard Boolean values and have zero derivatives.
+    template<NodeType N> requires is_in_v<N, NodeType::Any, NodeType::All>
+    struct Function<N>
+    {
+        template<typename T>
+        inline auto operator()(const ArrayBase<T>& inputs) const {
+            using Scalar = typename T::Scalar;
+            Array<Scalar, Dynamic, 1> result(inputs.rows());
+            for (Eigen::Index row = 0; row < inputs.rows(); ++row) {
+                bool value = N == NodeType::All;
+                for (Eigen::Index col = 0; col < inputs.cols(); ++col) {
+                    bool input;
+                    if constexpr (same_as<Scalar, bJet>)
+                        input = inputs(row, col).a;
+                    else
+                        input = inputs(row, col);
+                    if constexpr (N == NodeType::Any)
+                        value = value || input;
+                    else
+                        value = value && input;
+                }
+                if constexpr (same_as<Scalar, bJet>) {
+                    result(row).a = value;
+                    result(row).v.setZero();
+                } else {
+                    result(row) = value;
+                }
+            }
+            return result;
+        }
+    };
+
     /* logical and -- boolean AND operation */
     template<>
     struct Function<NodeType::And>

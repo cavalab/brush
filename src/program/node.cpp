@@ -199,6 +199,16 @@ void init_node_with_default_signature(Node& node)
     {
         node.set_signature<Signature<ArrayXb(ArrayXb,ArrayXb)>>();
     }  
+    else if (Is<NT::Any, NT::All>(n))
+    {
+        // A bare node defaults to two children. JSON may supply arg_types to
+        // select a larger arity without needing the internal signature hashes.
+        const auto args = node.arg_types;
+        if (!args.empty() && !std::all_of(args.begin(), args.end(),
+                                          [](DataType t) { return t == DataType::ArrayB; }))
+            HANDLE_ERROR_THROW("Any and All require Boolean arguments");
+        node.set_boolean_group_arity(args.empty() ? 2 : args.size());
+    }
     else if (Is<
         NT::Not
         >(n))
@@ -246,6 +256,7 @@ void init_node_with_default_signature(Node& node)
         // NT::OffsetSum,
         NT::Prod,
         NT::Softmax,
+        NT::Ordimax,
         // NT::SplitOn,
         NT::SplitBest
         >(n))
@@ -361,7 +372,11 @@ void from_json(const json &j, Node& p)
         make_signature=true;
 
     if (make_signature){
-        p.is_weighted = false; // TODO: remove this line
+        p.is_weighted = false; // TODO: remove this line and check if still works
+
+        if (Is<NT::Any, NT::All>(p.node_type) && j.contains("arg_types") && p.arg_types.empty())
+            HANDLE_ERROR_THROW("Any and All require between 2 and 64 arguments");
+        
         init_node_with_default_signature(p);
     }
 

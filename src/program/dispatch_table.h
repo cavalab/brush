@@ -77,6 +77,10 @@ private:
         //TODO: nt(Is) should be a hash, if want to register other functions
         auto nt = [](auto i) { return static_cast<NodeType>(1UL << i); };
         (map_.insert({ nt(Is), MakeOperators<nt(Is)>() }), ...);
+        
+        map_.insert({NodeType::Ordimax, MakeOperators<NodeType::Ordimax>()});
+        map_.insert({NodeType::Any, MakeOperators<NodeType::Any>()});
+        map_.insert({NodeType::All, MakeOperators<NodeType::All>()});
     }
 
     template<NodeType NT>
@@ -159,6 +163,15 @@ public:
     template<typename T>
     inline auto Get(NodeType n, std::size_t sig_hash) const -> Callable<T> const&
     {
+        // Any/All dispatch by scalar type; their actual arity is stored on the
+        // node and can change through mutation without a new template instance.
+        if (n == NodeType::Any || n == NodeType::All) {
+            using Binary = Signature<ArrayXb(ArrayXb, ArrayXb)>;
+            if constexpr (std::is_same_v<T, ArrayXb>)
+                sig_hash = Binary::hash();
+            else if constexpr (std::is_same_v<T, ArrayXbJet>)
+                sig_hash = Binary::Dual::hash();
+        }
         // fmt::print("get<Callable<{}>> for {} with hash {}\n",
         //     DataTypeEnum<T>::value, n, sig_hash
         // );
