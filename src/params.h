@@ -27,6 +27,9 @@ public:
     // Evolutionary algorithm settings
     string mode="regression"; 
     string multiclf_root = "softmax";
+    string regression_root = "standard";
+    int point_sum_terms = 4;
+    int point_sum_max_abs = 5;
     int optimizer_max_iterations = DEFAULT_OPTIMIZER_MAX_ITERATIONS;
 
     unsigned int current_gen = 1;
@@ -119,6 +122,25 @@ public:
         multiclf_root = root;
     }
     string get_multiclf_root() const { return multiclf_root; }
+
+    void set_regression_root(const string& root) {
+        if (root != "standard" && root != "point_sum")
+            HANDLE_ERROR_THROW("regression_root must be 'standard' or 'point_sum'");
+        regression_root = root;
+    }
+    string get_regression_root() const { return regression_root; }
+    void set_point_sum_terms(int terms) {
+        if (terms < 1 || terms > 64)
+            HANDLE_ERROR_THROW("point_sum_terms must be between 1 and 64");
+        point_sum_terms = terms;
+    }
+    int get_point_sum_terms() const { return point_sum_terms; }
+    void set_point_sum_max_abs(int value) {
+        if (value < 1 || value > 1000)
+            HANDLE_ERROR_THROW("point_sum_max_abs must be between 1 and 1000");
+        point_sum_max_abs = value;
+    }
+    int get_point_sum_max_abs() const { return point_sum_max_abs; }
 
     void set_optimizer_max_iterations(int iterations) {
         if (iterations < 0)
@@ -330,12 +352,18 @@ inline void to_json(nlohmann::json& nlohmann_json_j, const Parameters& nlohmann_
 {
     NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_TO, BRUSH_PARAMETER_FIELDS))
     nlohmann_json_j["multiclf_root"] = nlohmann_json_t.multiclf_root;
+    nlohmann_json_j["regression_root"] = nlohmann_json_t.regression_root;
+    nlohmann_json_j["point_sum_terms"] = nlohmann_json_t.point_sum_terms;
+    nlohmann_json_j["point_sum_max_abs"] = nlohmann_json_t.point_sum_max_abs;
     nlohmann_json_j["optimizer_max_iterations"] = nlohmann_json_t.optimizer_max_iterations;
 }
 inline void from_json(const nlohmann::json& nlohmann_json_j, Parameters& nlohmann_json_t)
 {
     NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_FROM, BRUSH_PARAMETER_FIELDS))
     nlohmann_json_t.set_multiclf_root(nlohmann_json_j.value("multiclf_root", std::string("softmax")));
+    nlohmann_json_t.set_regression_root(nlohmann_json_j.value("regression_root", std::string("standard")));
+    nlohmann_json_t.set_point_sum_terms(nlohmann_json_j.value("point_sum_terms", 4));
+    nlohmann_json_t.set_point_sum_max_abs(nlohmann_json_j.value("point_sum_max_abs", 5));
     nlohmann_json_t.set_optimizer_max_iterations(nlohmann_json_j.value(
         "optimizer_max_iterations", Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS));
 }
