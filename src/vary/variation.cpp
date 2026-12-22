@@ -9,6 +9,19 @@ using namespace Pop;
 using namespace MAB;
 
 namespace {
+// Return the root child containing a node (the class or threshold branch).
+int multiclass_branch(const TreeNode* root, const TreeNode* node)
+{
+    if (node == root)
+        return -1;
+    while (node && node->parent != root)
+        node = node->parent;
+    int index = 0;
+    for (auto* child = root->first_child; child; child = child->next_sibling, ++index)
+        if (child == node)
+            return index;
+    return -1;
+}
 // A successful operator can still reproduce its parent exactly. Compare the
 // complete node state, including unrounded weights and split thresholds, so an
 // unchanged copy keeps its fitted parameters.
@@ -35,7 +48,9 @@ bool same_fitted_expression(const Individual<T>& parent, const Program<T>& child
             || a.prob_change != b.prob_change || a.W != b.W || a.center_op != b.center_op
             || a.get_feature() != b.get_feature() || a.get_feature_type() != b.get_feature_type()
             || a.get_keep_split_feature() != b.get_keep_split_feature()
-            || a.split_categories != b.split_categories)
+            || a.split_categories != b.split_categories
+            || a.point_coefficients != b.point_coefficients || a.point_bias != b.point_bias
+            || a.point_max_abs != b.point_max_abs)
             return false;
     }
     return true;
@@ -178,6 +193,41 @@ public:
     static auto mutate(Program<T>& program, Iter spot, Variation<T>& variator,
                     const Parameters& params, vector<Node>& sampled)
     {
+        if (Is<NodeType::Any, NodeType::All>(spot->node_type)
+            && spot->get_arg_count() < MAX_BOOLEAN_GROUP_ARGS) {
+            if (program.size() >= params.max_size)
+                return false;
+            const size_t capacity = std::min<size_t>({4, MAX_BOOLEAN_GROUP_ARGS - spot->get_arg_count(),
+                                                      params.max_size - program.size()});
+            const size_t count = r.rnd_int(1, static_cast<int>(capacity));
+            size_t added = 0;
+            for (size_t attempt = 0; attempt < count * 12 && added < count; ++attempt) {
+                auto terminal = variator.bandit_sample_terminal(DataType::ArrayB);
+                if (!terminal)
+                    break;
+                bool duplicate = false;
+                for (auto* child = spot.node->first_child; child; child = child->next_sibling) {
+                    if (child->first_child || child->data.node_type != terminal->node_type)
+                        continue;
+                    if ((terminal->node_type == NodeType::Terminal
+                         && child->data.get_feature() == terminal->get_feature())
+                        || (terminal->node_type == NodeType::Constant
+                            && bool(child->data.W) == bool(terminal->W))) {
+                        duplicate = true;
+                        break;
+                    }
+                }
+                if (duplicate)
+                    continue;
+                sampled.push_back(*terminal);
+                program.Tree.append_child(spot, *terminal);
+                ++added;
+            }
+            if (!added)
+                return false;
+            spot->set_boolean_group_arity(spot->get_arg_count() + added);
+            return true;
+        }
         auto spot_type = spot.node->data.ret_type;
         
         // pick a random compatible node to insert (with probabilities given by
@@ -286,6 +336,33 @@ public:
     static auto mutate(Program<T>& program, Iter spot, Variation<T>& variator,
                     const Parameters& params, vector<Node>& sampled)
     {
+        if (Is<NodeType::Any, NodeType::All>(spot->node_type)) {
+            auto removable = [&](auto&& self, const TreeNode* node) -> bool {
+                if (node->data.get_prob_change() <= 0 || node->data.weight_is_fixed)
+                    return false;
+                for (auto* child = node->first_child; child; child = child->next_sibling)
+                    if (!self(self, child))
+                        return false;
+                return true;
+            };
+            vector<TreeNode*> children;
+            bool has_locked_child = false;
+            for (auto* child = spot.node->first_child; child; child = child->next_sibling)
+                if (removable(removable, child))
+                    children.push_back(child);
+                else
+                    has_locked_child = true;
+            if (spot->get_arg_count() > 2) {
+                if (children.empty())
+                    return false;
+                auto* selected = *r.select_randomly(children.begin(), children.end());
+                program.Tree.erase(Iter(selected));
+                spot->set_boolean_group_arity(spot->get_arg_count() - 1);
+                return true;
+            }
+            if (has_locked_child)
+                return false;
+        }
         // sample_terminal will sample based on terminal_weights. If it succeeds, 
         // then the new terminal will be in `opt.value()`
 
@@ -557,6 +634,11 @@ std::optional<Individual<T>> Variation<T>::cross(
 
     // pick a subtree to insert. Selection is based on other_weights
     Program<T> other(dad.program);
+    if constexpr (T == ProgramType::MulticlassClassifier) {
+        if (child.Tree.begin()->node_type != other.Tree.begin()->node_type
+            || child.Tree.begin()->arg_types.size() != other.Tree.begin()->arg_types.size())
+            return std::nullopt;
+    }
 
     int attempts = 0;
     while (++attempts <= 3)
@@ -568,6 +650,9 @@ std::optional<Individual<T>> Variation<T>::cross(
                                         );
 
         auto child_ret_type = child_spot.node->data.ret_type;
+        int selected_branch = -1;
+        if constexpr (T == ProgramType::MulticlassClassifier)
+            selected_branch = multiclass_branch(child.Tree.begin().node, child_spot.node);
 
         auto allowed_size  = parameters.max_size -
                             ( child.size() - child.size_at(child_spot) );
@@ -579,9 +664,11 @@ std::optional<Individual<T>> Variation<T>::cross(
         // Iterator to traverse the tree during transformation
         auto other_iter = other.Tree.begin();
         std::transform(other.Tree.begin(), other.Tree.end(), other_weights.begin(),
-            [&other, &other_iter, allowed_size, allowed_depth, child_ret_type](const auto& n) mutable {
+            [&other, &other_iter, allowed_size, allowed_depth, child_ret_type, selected_branch](const auto& n) mutable {
                 int s = other.size_at(other_iter);
                 int d = other.depth_at(other_iter);
+                const bool same_branch = T != ProgramType::MulticlassClassifier
+                    || (selected_branch >= 0 && multiclass_branch(other.Tree.begin().node, other_iter.node) == selected_branch);
 
                 std::advance(other_iter, 1);
 
@@ -589,6 +676,7 @@ std::optional<Individual<T>> Variation<T>::cross(
                 if ( (s <= allowed_size)
                 &&   (d <= allowed_depth)
                 &&   (n.ret_type == child_ret_type) // this condition helps making sure the crossover will succeed, and also that we can keep fixed weights
+                &&   same_branch
                 ) {
                     return n.get_prob_change();
                 }

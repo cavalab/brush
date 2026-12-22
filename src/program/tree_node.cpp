@@ -141,6 +141,8 @@ unordered_map<NodeType, int> operator_complexities = {
 
     // Transformers 
     {NodeType::Softmax, 5}, // This is used only in multiclassification. Change here to allow brush to work with more classes
+    {NodeType::Ordimax, 5},
+    {NodeType::PointSum, 4},
 
     // Binary
     {NodeType::Add, 3},
@@ -156,6 +158,8 @@ unordered_map<NodeType, int> operator_complexities = {
     // boolean
     {NodeType::And, 3},
     {NodeType::Or , 3},
+    {NodeType::Any, 4},
+    {NodeType::All, 4},
     {NodeType::Not, 3},
     {NodeType::Geq, 3},
     {NodeType::Equals, 3},

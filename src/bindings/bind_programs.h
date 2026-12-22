@@ -25,14 +25,14 @@ void bind_program(py::module& m, string name)
             [](const json& j){ T p = j; return p; })
         )
         .def("fit",
-            static_cast<T &(T::*)(const Dataset &d)>(&T::fit),
-            "fit from Dataset object")
+            static_cast<T &(T::*)(const Dataset &, const vector<float>&, int)>(&T::fit),
+            py::arg("data"), py::arg("class_weights") = vector<float>{},
+            py::arg("optimizer_max_iterations") = br::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS,
+            "fit from a Dataset with optional class weights and optimizer iteration limit")
         .def("fit",
-            static_cast<T &(T::*)(const Dataset &, const vector<float>&)>(&T::fit),
-            py::arg("data"), py::arg("class_weights"),
-            "fit from Dataset object with per-class weights")
-        .def("fit",
-            static_cast<T &(T::*)(const Ref<const ArrayXXf> &X, const Ref<const ArrayXf> &y)>(&T::fit),
+            static_cast<T &(T::*)(const Ref<const ArrayXXf> &, const Ref<const ArrayXf> &, int)>(&T::fit),
+            py::arg("X"), py::arg("y"),
+            py::arg("optimizer_max_iterations") = br::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS,
             "fit from X,y data")
         .def("replace_program",
             static_cast<T &(T::*)(const T&)>(&T::replace_program),
@@ -100,5 +100,10 @@ void bind_program(py::module& m, string name)
                 "predict from X data")
             ;
     }
+
+    if constexpr (std::is_same_v<T, MCls>)
+        prog.def("predict_ordinal_logits",
+                 [](T& p, const Dataset& data) { return p.predict_ordinal_logits(data); },
+                 py::arg("data"), "Return the raw logits of an Ordimax model");
 
 }

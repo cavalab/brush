@@ -7,6 +7,7 @@
 #include "../../src/data/io.h"
 #include <fstream>
 #include "../../src/engine.h"
+#include "../../src/util/progress.h"
 #include "../../src/selection/selection.h"
 #include "../../src/selection/selection_operator.h"
 #include "../../src/selection/nsga2.h"
@@ -21,6 +22,60 @@
 // TODO: rename it to test_engine 
 // TODO: test serialization of archive (get archive and save to json)
 // TODO: test logger, verbose, print stats, etc.
+
+TEST(Progress, FormatsElapsedAndRemainingDurations)
+{
+    EXPECT_EQ(Brush::Util::format_duration(0), "00:00:00");
+    EXPECT_EQ(Brush::Util::format_duration(59.6), "00:01:00");
+    EXPECT_EQ(Brush::Util::format_duration(3661), "01:01:01");
+    EXPECT_EQ(Brush::Util::format_duration(360001), "100:00:01");
+}
+
+TEST(Progress, EstimatesFromRecentGenerationsAndStopLimits)
+{
+    Brush::Util::RecentGenerationTimes times;
+    EXPECT_FALSE(times.remaining(3).has_value());
+    ASSERT_TRUE(times.remaining(0).has_value());
+    EXPECT_DOUBLE_EQ(*times.remaining(0), 0.0);
+
+    times.record(1.0);
+    times.record(3.0);
+    EXPECT_DOUBLE_EQ(*times.remaining(3), 6.0);
+    EXPECT_DOUBLE_EQ(*times.remaining(3, 3.0), 4.0);
+    EXPECT_DOUBLE_EQ(*times.remaining(3, 0.0), 0.0);
+
+    Brush::Util::RecentGenerationTimes window;
+    for (int i = 1; i <= 11; ++i)
+        window.record(i);
+    EXPECT_DOUBLE_EQ(*window.remaining(2), 13.0); // average of 2 through 11
+}
+
+TEST(Engine, RejectsTooManyClassesBeforePopulationInitialization)
+{
+    for (bool too_many_in_data : {false, true}) {
+        const int observed = too_many_in_data ? 6 : 5;
+        ArrayXXf X(observed, 1);
+        ArrayXf y(observed);
+        for (int i = 0; i < observed; ++i) {
+            X(i, 0) = static_cast<float>(i);
+            y(i) = static_cast<float>(i);
+        }
+        Dataset data(X, y, {}, {}, {"ArrayF"}, true);
+        Parameters params;
+        params.classification = true;
+        params.n_classes = too_many_in_data ? 3 : 6;
+        SearchSpace search_space;
+        Engine<PT::MulticlassClassifier> engine(params, search_space);
+        try {
+            engine.fit(data);
+            FAIL() << "Expected unsupported class count to be rejected";
+        } catch (const std::runtime_error& error) {
+            EXPECT_NE(string(error.what()).find("at most 5 classes; received 6 classes"), string::npos);
+        }
+        EXPECT_TRUE(engine.pop.individuals.empty());
+        EXPECT_FALSE(engine.get_is_fitted());
+    }
+}
 
 TEST(Engine, EngineWorks)
 {

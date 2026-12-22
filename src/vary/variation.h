@@ -245,7 +245,13 @@ public:
             } else {
                 auto ret = op_bandits.find(node.get_ret_type());
                 if (ret != op_bandits.end()) {
-                    auto args = ret->second.find(node.args_type());
+                    size_t signature = node.args_type();
+                    
+                    if (Is<NodeType::Any, NodeType::All>(node.node_type) && node.get_arg_count() > 5)
+                        signature = Signature<ArrayXb(ArrayXb, ArrayXb)>::hash();
+
+                    auto args = ret->second.find(signature);
+
                     if (args != ret->second.end())
                         args->second.update(node.name, reward);
                 }
@@ -413,7 +419,8 @@ public:
             assert(ind.fitness.valid() == false);
 
             if (!ind.get_is_fitted() || !ind.program.is_fitted_) {
-                ind.program.fit(data.get_training_data(), parameters.class_weights);
+                ind.program.fit(data.get_training_data(), parameters.class_weights,
+                                parameters.optimizer_max_iterations);
                 ind.set_is_fitted(true);
             }
 
@@ -533,23 +540,38 @@ public:
             return bandit_sample_terminal(node.ret_type);
         }
 
+        const bool large_group = Is<NodeType::Any, NodeType::All>(node.node_type)
+                              && node.get_arg_count() > 5;
+
+        const size_t signature = large_group
+            ? Signature<ArrayXb(ArrayXb, ArrayXb)>::hash() : node.args_type();
+
         if (op_bandits.find(node.ret_type) == op_bandits.end()) {
 
             return std::nullopt;
         }
-        if (op_bandits.at(node.ret_type).find(node.args_type()) == op_bandits.at(node.ret_type).end()) {
+        if (op_bandits.at(node.ret_type).find(signature) == op_bandits.at(node.ret_type).end()) {
 
             return std::nullopt;
         }
 
-        auto& bandit = op_bandits[node.ret_type][node.args_type()];
+        auto& bandit = op_bandits[node.ret_type][signature];
         string node_name = bandit.choose();
 
-        auto entries = search_space.node_map[node.ret_type][node.args_type()];
+        auto entries = search_space.node_map[node.ret_type][signature];
 
         for (const auto& [node_type, node_value]: entries)
         {
             if (node_value.name == node_name) {
+                if (large_group) {
+                    if (!Is<NodeType::Any, NodeType::All>(node_value.node_type))
+                        return std::nullopt;
+
+                    Node replacement = node_value;
+                    replacement.set_boolean_group_arity(node.get_arg_count());
+
+                    return replacement;
+                }
                 return node_value;
             }
         }

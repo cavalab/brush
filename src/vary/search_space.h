@@ -694,6 +694,9 @@ struct SearchSpace
                 node_map[n.ret_type][n.args_type()][n.node_type] = n;
                 // sampling probability map
                 float w = use_all? 1.0 : user_ops.at(name);
+                // Ordimax is a fixed multiclass root, not a general operator.
+                if constexpr (NT == NodeType::Ordimax)
+                    w = 0.0f;
                 node_map_weights[n.ret_type][n.args_type()][n.node_type] = w;
             }
         }
@@ -738,6 +741,9 @@ struct SearchSpace
         {
             auto nt = [](auto i) { return static_cast<NodeType>(1UL << i); };
             (MakeNodes<nt(Is)>(user_ops, unique_data_types), ...);
+            MakeNodes<NodeType::Ordimax>(user_ops, unique_data_types);
+            MakeNodes<NodeType::Any>(user_ops, unique_data_types);
+            MakeNodes<NodeType::All>(user_ops, unique_data_types);
         }
 }; // SearchSpace
 
@@ -768,7 +774,24 @@ P SearchSpace::make_program(const Parameters& params, int max_d, int max_size)
     auto Tree = tree<Node>();
     tree<Node>::iterator spot;
 
-    if (P::program_type == ProgramType::BinaryClassifier)
+    if (P::program_type == ProgramType::Regressor && params.regression_root == "point_sum")
+    {
+        if (params.point_sum_terms < 1 || params.point_sum_terms > MAX_POINT_SUM_ARGS
+            || params.point_sum_max_abs < 1 || params.point_sum_max_abs > 1000)
+            HANDLE_ERROR_THROW("Invalid PointSum term count or coefficient bound");
+        if (params.max_depth < 2 || params.max_size < unsigned(params.point_sum_terms + 1))
+            HANDLE_ERROR_THROW("PointSum requires max_depth >= 2 and max_size >= point_sum_terms + 1");
+        Node root(NodeType::PointSum, Signature<ArrayXf(ArrayXb, ArrayXb)>{});
+        root.set_point_sum_arity(params.point_sum_terms);
+        root.point_max_abs = params.point_sum_max_abs;
+        root.set_is_weighted(false);
+        root.set_prob_change(0.0f);
+        root.node_is_fixed = true;
+        spot = Tree.insert(Tree.begin(), root);
+        max_d = std::max(max_d, 2);
+        max_size = std::max(max_size, params.point_sum_terms + 1);
+    }
+    else if (P::program_type == ProgramType::BinaryClassifier)
     {
         // sample_op should never return the empty value of optional
         Node node_logit = sample_op(NodeType::Logistic, DataType::ArrayF, true).value();
@@ -797,13 +820,17 @@ P SearchSpace::make_program(const Parameters& params, int max_d, int max_size)
     }
     else if (P::program_type == ProgramType::MulticlassClassifier)
     {
-        auto softmax = sample_op(NodeType::Softmax, DataType::MatrixF,
-                                 params.n_classes, true);
+        if (params.multiclf_root != "softmax" && params.multiclf_root != "ordimax")
+            HANDLE_ERROR_THROW("multiclf_root must be 'softmax' or 'ordimax'");
+        const bool ordinal = params.multiclf_root == "ordimax";
+        auto softmax = sample_op(ordinal ? NodeType::Ordimax : NodeType::Softmax,
+                                 DataType::MatrixF,
+                                 params.n_classes - (ordinal ? 1 : 0), true);
 
         if (!softmax) // should never happen. Let's keep this here just so we can catch if it ever happens
             HANDLE_ERROR_THROW(fmt::format(
-                "Multiclass Softmax supports between 2 and {} classes; got {}.\n",
-                MAX_ARGS, params.n_classes));
+                "Unsupported multiclass root or class count: {} with {} classes.\n",
+                params.multiclf_root, params.n_classes));
 
                 Node node_softmax = softmax.value();
 

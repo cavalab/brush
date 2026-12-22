@@ -52,7 +52,8 @@ namespace Split{
     }
     float gini_impurity_index(const ArrayXf& classes, const vector<float>& uc);
     float gain(const ArrayXf& lsplit, const ArrayXf& rsplit, bool classification,
-            vector<float> unique_classes, const vector<float>& class_weights = {});
+            vector<float> unique_classes, const vector<float>& class_weights = {},
+            const ArrayXf& left_weight_labels = {}, const ArrayXf& right_weight_labels = {});
 
     template<typename T> vector<float> get_thresholds(const T& x); 
     struct Candidate {
@@ -62,13 +63,21 @@ namespace Split{
         vector<int> categories;
     };
     Candidate best_category_split(const ArrayXi& x, const ArrayXf& y, bool classification,
-                                  const vector<float>& class_weights = {});
+                                  const vector<float>& class_weights = {},
+                                  const ArrayXf& weight_labels = {});
     Candidate get_best_split(const Dataset& d, const vector<float>& class_weights = {});
     ArrayXb category_mask(const ArrayXi& x, const vector<int>& categories);
+    
+    // Exact search over observed float thresholds using sorted prefix statistics.
+    tuple<float, float> best_float_threshold(const ArrayXf& x, const ArrayXf& y,
+                                            bool classification,
+                                            const vector<float>& class_weights = {},
+                                            const ArrayXf& weight_labels = {});
 
     template<typename T>
     tuple<float,float> best_threshold(const T& x, const ArrayXf& y, bool classification,
-                                     const vector<float>& class_weights = {})
+                                     const vector<float>& class_weights = {},
+                                     const ArrayXf& weight_labels = {})
     {
         /* for each unique value in x, calculate the reduction in the 
         * heuristic brought about by
@@ -105,7 +114,10 @@ namespace Split{
                 continue;
 
             //TODO: templatize gain for classification/regression
-            float score = gain(lhs, rhs, classification, unique_classes, class_weights);
+            const ArrayXf left_labels = weight_labels.size() ? ArrayXf(weight_labels(L_idx)) : ArrayXf();
+            const ArrayXf right_labels = weight_labels.size() ? ArrayXf(weight_labels(R_idx)) : ArrayXf();
+            float score = gain(lhs, rhs, classification, unique_classes, class_weights,
+                               left_labels, right_labels);
             /* fmt::print("threshold={}; lhs={};rhs={}; score = {}\n",thresh,lhs,rhs,score); */
             if (std::isfinite(score) && score < best_score)
             {
@@ -136,10 +148,13 @@ namespace Split{
         {
             Candidate candidate;
             if constexpr (std::is_same_v<T, ArrayXi>)
-                candidate = best_category_split(std::get<T>(d[key]), d.y, d.classification, class_weights);
+                candidate = best_category_split(std::get<T>(d[key]), d.y, d.classification, class_weights, d.weight_labels);
+            else if constexpr (std::is_same_v<T, ArrayXf>)
+                tie(candidate.threshold, candidate.score) =
+                    best_float_threshold(std::get<T>(d[key]), d.y, d.classification, class_weights, d.weight_labels);
             else
                 tie(candidate.threshold, candidate.score) =
-                    best_threshold(std::get<T>(d[key]), d.y, d.classification, class_weights);
+                    best_threshold(std::get<T>(d[key]), d.y, d.classification, class_weights, d.weight_labels);
             candidate.feature = key;
             if (std::isfinite(candidate.score) && candidate.score < MAX_FLT)
                 results.push_back(std::move(candidate));
@@ -257,8 +272,12 @@ struct Operator<NT, S, Fit, enable_if_t<is_in_v<NT, NodeType::SplitOn, NodeType:
             FirstArg split_feature = tn.first_child->fit<FirstArg>(d, class_weights);
 
             // get the best splitting threshold
-            if (!tn.data.weight_is_fixed) // avoid changing fixed weights
-                tie(threshold, ignore) = Split::best_threshold(split_feature, d.y, d.classification, class_weights);
+            if (!tn.data.weight_is_fixed) { // avoid changing fixed weights
+                const auto [candidate, score] = Split::best_threshold(
+                    split_feature, d.y, d.classification, class_weights, d.weight_labels);
+                if (std::isfinite(score) && score < MAX_FLT)
+                    threshold = candidate;
+            }
         }
         else // splitbest
         {
@@ -271,15 +290,23 @@ struct Operator<NT, S, Fit, enable_if_t<is_in_v<NT, NodeType::SplitOn, NodeType:
 
                 if (!tn.data.weight_is_fixed){
                     // Threshold will be optimized regardless.
+                    float candidate = threshold, score = MAX_FLT;
                     if (std::holds_alternative<ArrayXf>(values))
-                        tie(threshold, ignore) = Split::best_threshold(std::get<ArrayXf>(values), d.y, d.classification, class_weights);
+                        tie(candidate, score) = Split::best_float_threshold(std::get<ArrayXf>(values), d.y, d.classification, class_weights, d.weight_labels);
                     else if (std::holds_alternative<ArrayXi>(values)) {
-                        auto best = Split::best_category_split(std::get<ArrayXi>(values), d.y, d.classification, class_weights);
-                        threshold = best.threshold;
-                        tn.data.split_categories = std::move(best.categories);
+                        auto best = Split::best_category_split(std::get<ArrayXi>(values), d.y, d.classification, class_weights, d.weight_labels);
+                        candidate = best.threshold;
+                        score = best.score;
+                        if (std::isfinite(score) && score < MAX_FLT)
+                            tn.data.split_categories = std::move(best.categories);
                     }
                     else if (std::holds_alternative<ArrayXb>(values))
-                        tie(threshold, ignore) = Split::best_threshold(std::get<ArrayXb>(values), d.y, d.classification, class_weights);
+                        tie(candidate, score) = Split::best_threshold(std::get<ArrayXb>(values), d.y, d.classification, class_weights, d.weight_labels);
+                    // A routed branch may have only one sample or constant
+                    // features. Preserve the existing split if no candidate
+                    // can actually divide the rows.
+                    if (std::isfinite(score) && score < MAX_FLT)
+                        threshold = candidate;
                 }
                 
             }
@@ -287,11 +314,12 @@ struct Operator<NT, S, Fit, enable_if_t<is_in_v<NT, NodeType::SplitOn, NodeType:
             {
                 if (!tn.data.weight_is_fixed){
                     auto best = Split::get_best_split(d, class_weights);
-                    threshold = best.threshold;
-                    tn.data.set_feature(best.feature);
-                    tn.data.split_categories = std::move(best.categories);
-                    if (!best.feature.empty())
+                    if (!best.feature.empty() && std::isfinite(best.score) && best.score < MAX_FLT) {
+                        threshold = best.threshold;
+                        tn.data.set_feature(best.feature);
+                        tn.data.split_categories = std::move(best.categories);
                         tn.data.set_feature_type(d.get_feature_type(best.feature));
+                    }
                 }
             }
         }

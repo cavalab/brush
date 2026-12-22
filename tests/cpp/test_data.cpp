@@ -252,8 +252,14 @@ TEST(Data, ClassificationBatchesCycleTrainingRowsAndPreserveTypes)
     const vector<int> expected_class_zero_counts{2, 2, 2, 2, 1};
     const vector<int> expected_batch_sizes{3, 3, 3, 3, 2};
 
+    EXPECT_FALSE(training.get_batch_progress().has_value());
     for (int batch_number = 0; batch_number < 5; ++batch_number) {
         Dataset batch = training.get_batch();
+        const auto progress = training.get_batch_progress();
+        ASSERT_TRUE(progress.has_value());
+        EXPECT_EQ(progress->epoch, 1U);
+        EXPECT_EQ(progress->batch, static_cast<size_t>(batch_number + 1));
+        EXPECT_EQ(progress->batches, 5U);
 
         EXPECT_EQ(batch.feature_names, (vector<string>{"id", "flag", "category"}));
         ASSERT_EQ(batch.feature_types.size(), 3U);
@@ -282,6 +288,24 @@ TEST(Data, ClassificationBatchesCycleTrainingRowsAndPreserveTypes)
 
     for (int id : batch_ids)
         EXPECT_EQ(validation_ids.count(id), 0U);
+
+    training.get_batch();
+    auto progress = training.get_batch_progress();
+    ASSERT_TRUE(progress.has_value());
+    EXPECT_EQ(progress->epoch, 2U);
+    EXPECT_EQ(progress->batch, 1U);
+    EXPECT_EQ(progress->batches, 5U);
+
+    training.set_batch_size(0.25f);
+    EXPECT_FALSE(training.get_batch_progress().has_value());
+    training.get_batch();
+    progress = training.get_batch_progress();
+    ASSERT_TRUE(progress.has_value());
+    EXPECT_EQ(progress->epoch, 1U);
+    training.set_batch_size(1.0f);
+    EXPECT_FALSE(training.get_batch_progress().has_value());
+    training.get_batch();
+    EXPECT_FALSE(training.get_batch_progress().has_value());
 }
 
 TEST(Data, RegressionBatchesContainEveryTargetQuartile)

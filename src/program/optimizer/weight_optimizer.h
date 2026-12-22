@@ -27,6 +27,31 @@ struct OptimizerSummary {
     bool Success;
 };
 
+// TinySolver minimizes squared residuals; their squares are the weighted
+// binary log losses. weight_labels retains the original class for an ordinal
+// threshold whose target has been converted to zero or one.
+template<typename T>
+void BinaryLogLossResiduals(const Array<T, Dynamic, 1>& probabilities,
+                            const ArrayXf& targets, const ArrayXf& weight_labels,
+                            const vector<float>& class_weights, T* residuals)
+{
+    constexpr float eps = 1e-6f;
+    for (Eigen::Index i = 0; i < probabilities.size(); ++i)
+    {
+        const float weight = class_weights.empty() ? 1.0f
+            : class_weights.at(static_cast<int>(weight_labels(i)));
+        // sqrt(0) has an undefined derivative for Jet values.
+        if (weight == 0.0f) {
+            residuals[i] = T(0);
+            continue;
+        }
+        const T p = std::min(T(1.0f - eps), std::max(T(eps), probabilities(i)));
+        const T target = T(targets(i));
+        const T loss = -(target * log(p) + (T(1) - target) * log(T(1) - p));
+        residuals[i] = sqrt(T(weight) * loss);
+    }
+}
+
 template<typename PT>
 struct ResidualEvaluator {
     typedef float Scalar; 
@@ -34,7 +59,7 @@ struct ResidualEvaluator {
                       const vector<float>& class_weights = {})
         : program_(program)
         , dataset_(dataset)
-        , numParameters_(program.get_weights().size())
+        , numParameters_(program.get_n_weights())
         , y_true_(dataset.y)
         , class_weights_(class_weights)
     {}
@@ -76,34 +101,10 @@ struct ResidualEvaluator {
 
             if (GetDataset().classification)
             {
-            // tolerance to avoid numeric errors.
-
-            // Using an eps with 7 significant digits to avoid weird behavior.
-            // From some experiments, I noticed that using very small values (previous
-            // was pow(10,-10) caused the optimizer to evaluate to nans), probably because
-            // we were calculating log(0) due to cpp ignoring more than 7 significant digits
-            // for floats. using -6. As a reference, tensorflow uses -7.
-            // We need to remember that we dont want to have eps too big, otherwise
-            // we are biasing the predictions away from 0 and 1
-            float eps = 1e-6f;
-
-            auto y = GetTarget();
-
-            // cout << T(1.0) << ", " << T(eps) << endl;
-
-            // clamp values and avoid log(0)
-            y_pred = y_pred.min(T(1.0) - T(eps)).max(T(eps));
-            
-                for (int i = 0; i < y_pred.size(); ++i)
-                {
-                    const float weight = class_weights_.empty() ? 1.0f
-                        : class_weights_.at(static_cast<int>(y(i)));
-                    const T log_loss = -(T(y(i)) * log(y_pred(i))
-                        + (T(1.0f) - T(y(i))) * log(T(1.0f) - y_pred(i)));
-                    // See multiclass branch above: this makes the least-squares
-                    // objective equal weighted binary log loss.
-                    residualMap(i) = sqrt(T(weight) * log_loss);
-                }
+                const auto& weight_labels = GetDataset().weight_labels.size()
+                    ? GetDataset().weight_labels : GetTarget();
+                BinaryLogLossResiduals(y_pred, GetTarget(), weight_labels,
+                                       class_weights_, residuals);
             }
             else
             {
@@ -116,9 +117,9 @@ struct ResidualEvaluator {
 
     [[nodiscard]] auto NumParameters() const -> size_t { return numParameters_; }
     [[nodiscard]] auto NumResiduals() const -> size_t { return y_true_.get().size(); }
-    inline auto GetProgram() const { return program_.get();};
-    inline auto GetDataset() const { return dataset_.get();};
-    inline auto GetTarget() const { return y_true_.get();};
+    inline PT& GetProgram() const { return program_.get(); };
+    inline const Dataset& GetDataset() const { return dataset_.get(); };
+    inline const ArrayXf& GetTarget() const { return y_true_.get(); };
 
 private:
     std::reference_wrapper<PT> program_;
@@ -128,28 +129,132 @@ private:
     size_t numParameters_; // cache the number of parameters in the tree
 };
 
+// Each ordinal branch is a binary problem on the rows routed to it. Its
+// optimization changes only that branch's weights.
+struct OrdinalResidualEvaluator {
+    typedef float Scalar;
+    TreeNode* branch;
+    const Dataset& dataset;
+    const ArrayXf& targets;
+    const vector<float>& class_weights;
+    size_t num_parameters;
+
+    template<typename T>
+    bool operator()(const T* parameters, T* residuals) const
+    {
+        const T* cursor = parameters;
+        Array<T, Dynamic, 1> logits = branch->template predict<Array<T, Dynamic, 1>>(dataset, &cursor);
+        const Array<T, Dynamic, 1> probabilities =
+            (T(1) / (T(1) + (-logits.max(T(-80)).min(T(80))).exp())).eval();
+        BinaryLogLossResiduals(probabilities, targets, dataset.y, class_weights, residuals);
+        return true;
+    }
+    size_t NumParameters() const { return num_parameters; }
+    size_t NumResiduals() const { return dataset.get_n_samples(); }
+};
+
 // TODO: see this struct and try to understand how to make non-templated classes
 struct WeightOptimizer
 {
+    // Fitting an ordinal model must interleave node fitting, weight fitting,
+    // and routing: later split thresholds depend on the earlier decisions.
+    void update_ordinal(TreeNode* root, const Dataset& dataset,
+                        const vector<float>& class_weights,
+                        int optimizer_max_iterations, bool fit_nodes)
+    {
+        const size_t branch_count = root->data.arg_types.size();
+        auto* child = root->first_child;
+        for (size_t i = 0; i < branch_count; ++i) {
+            if (!child)
+                HANDLE_ERROR_THROW("Ordimax is missing a threshold branch");
+            child = child->next_sibling;
+        }
+        std::optional<Dataset> routed_dataset;
+        const Dataset* current_dataset = &dataset;
+        size_t threshold = 0;
+        for (auto* branch = root->first_child;
+             threshold < branch_count; branch = branch->next_sibling, ++threshold) {
+            if (fit_nodes) {
+                Dataset binary(*current_dataset);
+                binary.weight_labels = current_dataset->y;
+                binary.y = (current_dataset->y > float(threshold)).cast<float>();
+                binary.classification = true;
+                branch->template fit<ArrayXf>(binary, class_weights);
+            }
+
+            if (optimizer_max_iterations > 0) {
+                vector<Node*> nodes;
+                auto collect = [&](auto&& self, TreeNode* node) -> void {
+                    for (auto* child = node->first_child; child; child = child->next_sibling)
+                        self(self, child);
+                    if (HasOptimizableWeight(node->data))
+                        nodes.push_back(&node->data);
+                };
+                collect(collect, branch);
+                if (!nodes.empty()) {
+                    const ArrayXf targets = (current_dataset->y > float(threshold)).cast<float>();
+                    OrdinalResidualEvaluator evaluator{branch, *current_dataset, targets, class_weights, nodes.size()};
+                    using CFType = Brush::TinyCostFunction<OrdinalResidualEvaluator>;
+                    CFType cost_function(evaluator);
+                    ceres::TinySolver<CFType> solver;
+                    typename decltype(solver)::Parameters parameters(nodes.size());
+                    for (size_t i = 0; i < nodes.size(); ++i)
+                        parameters(i) = nodes[i]->W;
+                    solver.options.max_num_iterations = optimizer_max_iterations;
+                    solver.Solve(cost_function, &parameters);
+                    if (parameters.allFinite() && std::isfinite(solver.summary.initial_cost)
+                        && std::isfinite(solver.summary.final_cost)
+                        && solver.summary.final_cost < solver.summary.initial_cost)
+                        for (size_t i = 0; i < nodes.size(); ++i)
+                            nodes[i]->W = parameters(i);
+                }
+            }
+
+            if (threshold + 1 < branch_count) {
+                ArrayXf logits = branch->template predict<ArrayXf>(*current_dataset);
+                logits = logits.max(-80.0f).min(80.0f);
+                const ArrayXf probabilities = Function<NodeType::Logistic>{}(logits);
+                const ArrayXb higher = probabilities > 0.5f;
+                if (!higher.any())
+                    break;
+                if (!higher.all()) {
+                    const auto rows = Util::mask_to_index(higher);
+                    routed_dataset = (*current_dataset)(rows);
+                    current_dataset = &*routed_dataset;
+                }
+            }
+        }
+    }
+
     /// @brief Update program weights using non-linear least squares.
     /// @tparam PT the program type 
     /// @param program the program 
     /// @param dataset the dataset 
     template<typename PT>
     void update(PT& program, const Dataset& dataset,
-                const vector<float>& class_weights = {})
+                const vector<float>& class_weights = {},
+                int optimizer_max_iterations = Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS)
     {
+        if (optimizer_max_iterations < 0)
+            HANDLE_ERROR_THROW("optimizer_max_iterations must be non-negative");
+        if (optimizer_max_iterations == 0)
+            return;
+        if constexpr (PT::program_type == ProgramType::MulticlassClassifier) {
+            if (program.Tree.begin()->node_type == NodeType::Ordimax) {
+                update_ordinal(program.Tree.begin().node, dataset, class_weights,
+                               optimizer_max_iterations, false);
+                return;
+            }
+        }
         if (program.get_n_weights() == 0)
             return;
             
         // fmt::print("number of weights: {}\n",program.get_n_weights());
-        auto init_weights = program.get_weights();
-
         using CFType = Brush::TinyCostFunction<ResidualEvaluator<PT>> ; 
         ResidualEvaluator<PT> evaluator(program, dataset, class_weights);
         CFType cost_function(evaluator);
         ceres::TinySolver<CFType> solver;
-        solver.options.max_num_iterations = 10;
+        solver.options.max_num_iterations = optimizer_max_iterations;
 
         typename decltype(solver)::Parameters parameters = program.get_weights(); 
         solver.Solve(cost_function, &parameters);
@@ -159,11 +264,6 @@ struct WeightOptimizer
         //     solver.summary.final_cost,
         //     solver.summary.iterations
         // );
-        // fmt::print("Initial weights: {}\nFinal weights: {}\n", 
-        //     init_weights, 
-        //     parameters
-        // );
-        
         // Validate optimizer results before applying
         bool costs_valid = !std::isnan(solver.summary.final_cost) && 
                           !std::isinf(solver.summary.final_cost) &&

@@ -35,6 +35,8 @@ std::map<std::string, NodeType> NodeNameType = {
     {"And", NodeType::And},
     {"Or", NodeType::Or},
     {"Not", NodeType::Not},
+    {"Any", NodeType::Any},
+    {"All", NodeType::All},
     // {"Xor", NodeType::Xor},
 
     // decision (same)
@@ -57,6 +59,8 @@ std::map<std::string, NodeType> NodeNameType = {
 
     // transforms
     {"Softmax", NodeType::Softmax},
+    {"Ordimax", NodeType::Ordimax},
+    {"PointSum", NodeType::PointSum},
 
     // timing masks
     {"Before", NodeType::Before},

@@ -5,6 +5,96 @@ using Brush::Data::State;
 
 namespace Brush::Split{
 
+tuple<float, float> best_float_threshold(const ArrayXf& x, const ArrayXf& y,
+                                        bool classification,
+                                        const vector<float>& class_weights,
+                                        const ArrayXf& weight_labels)
+{
+    if (x.size() != y.size() || x.size() < 2)
+        return {0.0f, MAX_FLT};
+    if (!x.isFinite().all() || !y.isFinite().all())
+        return best_threshold(x, y, classification, class_weights, weight_labels);
+
+    vector<Eigen::Index> order(x.size());
+    std::iota(order.begin(), order.end(), 0);
+    std::stable_sort(order.begin(), order.end(), [&](auto a, auto b) { return x(a) < x(b); });
+
+    float best_threshold_value = 0.0f, best_score = MAX_FLT;
+    if (classification) {
+        const auto classes = unique(y);
+        std::map<float, size_t> indices;
+        for (size_t i = 0; i < classes.size(); ++i)
+            indices.emplace(classes[i], i);
+        vector<double> before(classes.size(), 0.0), after(classes.size(), 0.0);
+        vector<double> weights(x.size(), 1.0);
+        double before_mass = 0.0, after_mass = 0.0;
+        size_t before_positive = 0, after_positive = 0;
+        for (Eigen::Index i = 0; i < x.size(); ++i) {
+            if (!class_weights.empty())
+                weights[i] = class_weights.at(static_cast<size_t>(
+                    weight_labels.size() ? weight_labels(i) : y(i)));
+            if (!std::isfinite(weights[i]) || weights[i] < 0.0)
+                return best_threshold(x, y, classification, class_weights, weight_labels);
+            after[indices.at(y(i))] += weights[i];
+            after_mass += weights[i];
+            after_positive += weights[i] > 0.0;
+        }
+        double before_sq = 0.0, after_sq = 0.0;
+        for (double count : after) after_sq += count * count;
+        const double total_mass = after_mass;
+        for (size_t i = 0; i + 1 < order.size(); ++i) {
+            const auto row = order[i];
+            const size_t cls = indices.at(y(row));
+            const double weight = weights[row];
+            before_sq += 2 * before[cls] * weight + weight * weight;
+            after_sq += -2 * after[cls] * weight + weight * weight;
+            before[cls] += weight;
+            after[cls] -= weight;
+            before_mass += weight;
+            after_mass -= weight;
+            if (weight > 0.0) { ++before_positive; --after_positive; }
+            if (x(row) == x(order[i + 1]) || !before_positive || !after_positive
+                || before_mass <= 0.0 || after_mass <= 0.0)
+                continue;
+            const float score = static_cast<float>(std::max(0.0, 1.0 -
+                (before_sq / before_mass + after_sq / after_mass) / total_mass));
+            if (std::isfinite(score) && score < best_score) {
+                best_score = score;
+                best_threshold_value = x(order[i + 1]);
+            }
+        }
+    } else {
+        double center = 0.0;
+        for (float value : y) center += value;
+        center /= y.size();
+        double total_sum = 0.0, total_sq = 0.0;
+        for (float raw_value : y) {
+            const double value = double(raw_value) - center;
+            total_sum += value;
+            total_sq += value * value;
+        }
+        double before_sum = 0.0, before_sq = 0.0;
+        for (size_t i = 0; i + 1 < order.size(); ++i) {
+            const double value = double(y(order[i])) - center;
+            before_sum += value;
+            before_sq += value * value;
+            if (x(order[i]) == x(order[i + 1]))
+                continue;
+            const double before_count = double(i + 1);
+            const double after_count = double(order.size() - i - 1);
+            const double after_sum = total_sum - before_sum;
+            const double before_error = std::max(0.0, before_sq - before_sum * before_sum / before_count);
+            const double after_error = std::max(0.0, total_sq - before_sq - after_sum * after_sum / after_count);
+            const float score = static_cast<float>((before_error + after_error) / order.size());
+            if (std::isfinite(score) && score < best_score) {
+                best_score = score;
+                best_threshold_value = x(order[i + 1]);
+            }
+        }
+    }
+    return {best_threshold_value, best_score};
+}
+
 Candidate get_best_split(const Dataset& d, const vector<float>& class_weights)
 {
     // Compare candidate splits from float, integer, and boolean features.
@@ -26,7 +116,7 @@ ArrayXb category_mask(const ArrayXi& x, const vector<int>& categories)
 }
 
 Candidate best_category_split(const ArrayXi& x, const ArrayXf& y, bool classification,
-                              const vector<float>& class_weights)
+                              const vector<float>& class_weights, const ArrayXf& weight_labels)
 {
     // Integer features represent categories: search for a group of values
     // (for example, {0, 2}) versus all remaining values.
@@ -67,7 +157,7 @@ Candidate best_category_split(const ArrayXi& x, const ArrayXf& y, bool classific
         // Classification labels are encoded as indices into class_weights.
         // Regression and unweighted classification give each row weight 1.
         const double weight = classification && !class_weights.empty()
-            ? class_weights.at(static_cast<size_t>(y(i))) : 1.0;
+            ? class_weights.at(static_cast<size_t>(weight_labels.size() ? weight_labels(i) : y(i))) : 1.0;
         auto& category = stats[category_index.at(x(i))];
         category.mass += weight;
         category.sum += weight * y(i);
@@ -229,17 +319,19 @@ ArrayXb threshold_mask<State>(const State& x, const float& threshold) {
     );
 }
 float gain(const ArrayXf& lsplit, const ArrayXf& rsplit, bool classification,
-           vector<float> unique_classes, const vector<float>& class_weights)
+           vector<float> unique_classes, const vector<float>& class_weights,
+           const ArrayXf& left_weight_labels, const ArrayXf& right_weight_labels)
 {
     if (classification) {
         // Accumulate weighted counts for every class in each branch. With no
         // class weights, each row counts once, as in the original Gini score.
-        auto weighted_counts = [&](const ArrayXf& labels) {
+        auto weighted_counts = [&](const ArrayXf& labels, const ArrayXf& weight_labels) {
             vector<double> counts(unique_classes.size(), 0.0);
             double mass = 0.0;
-            for (float label : labels) {
+            for (int i = 0; i < labels.size(); ++i) {
+                const float label = labels(i);
                 const double weight = class_weights.empty()
-                    ? 1.0 : class_weights.at(static_cast<size_t>(label));
+                    ? 1.0 : class_weights.at(static_cast<size_t>(weight_labels.size() ? weight_labels(i) : label));
                 const auto it = std::find(unique_classes.begin(), unique_classes.end(), label);
                 counts.at(std::distance(unique_classes.begin(), it)) += weight;
                 mass += weight;
@@ -247,8 +339,8 @@ float gain(const ArrayXf& lsplit, const ArrayXf& rsplit, bool classification,
             return std::make_pair(counts, mass);
         };
 
-        const auto [left, left_mass] = weighted_counts(lsplit);
-        const auto [right, right_mass] = weighted_counts(rsplit);
+        const auto [left, left_mass] = weighted_counts(lsplit, left_weight_labels);
+        const auto [right, right_mass] = weighted_counts(rsplit, right_weight_labels);
 
         // Reject a branch containing no effective sample weight.
         if (left_mass <= 0.0 || right_mass <= 0.0)

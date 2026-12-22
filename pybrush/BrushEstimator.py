@@ -20,7 +20,7 @@ from sklearn.metrics import precision_score, recall_score, roc_auc_score
 
 from pybrush import Parameters, Dataset, SearchSpace, brush_rng, individual
 from pybrush._brush import set_random_state as set_brush_random_state
-from pybrush.EstimatorInterface import EstimatorInterface
+from pybrush.EstimatorInterface import EstimatorInterface, OrdinalClassifierMixin
 from pybrush import RegressorEngine, ClassifierEngine, MultiClassifierEngine
 
 def _ovr_macro(binary_metric):
@@ -394,7 +394,7 @@ class BrushEstimator(EstimatorInterface, BaseEstimator):
             self.best_estimator_ = candidate
 
 
-class BrushClassifier(BrushEstimator, ClassifierMixin):
+class BrushClassifier(OrdinalClassifierMixin, BrushEstimator, ClassifierMixin):
     """Brush with c++ engine for classification.
 
     Supports two to five classes. Original class labels are preserved.
@@ -473,3 +473,28 @@ class BrushRegressor(BrushEstimator, RegressorMixin):
     def __init__(self, **kwargs):
         kwargs.pop('mode', None)
         super().__init__(mode='regression', **kwargs)
+
+
+class BrushScorer(RegressorMixin, BrushEstimator):
+    """Evolve integer point scores for numerical targets.
+
+    ``predict`` returns the integer-valued point total. Like a regressor,
+    ``score`` returns the coefficient of determination (R²).
+    ``point_sum_terms`` controls the number of Boolean rules and
+    ``point_sum_max_abs`` bounds each fitted rule coefficient.
+
+    Other parameters are documented in
+    :py:class:`EstimatorInterface <pybrush.EstimatorInterface.EstimatorInterface>`.
+    """
+
+    def __init__(self, **kwargs):
+        root = kwargs.setdefault("regression_root", "point_sum")
+        if root != "point_sum":
+            raise ValueError("BrushScorer requires regression_root='point_sum'")
+        kwargs.pop("mode", None)
+        super().__init__(mode="regression", **kwargs)
+
+    def _wrap_parameters(self, y, **extra_kwargs):
+        if self.regression_root != "point_sum":
+            raise ValueError("BrushScorer requires regression_root='point_sum'")
+        return super()._wrap_parameters(y, **extra_kwargs)

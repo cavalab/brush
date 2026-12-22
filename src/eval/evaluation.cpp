@@ -44,7 +44,8 @@ void Evaluation<T>::update_fitness(Population<T>& pop,
             // assign weights to individual
             if (fit && (force_fit || !ind.get_is_fitted() || !ind.program.is_fitted_))
             {
-                ind.program.fit(data.get_training_data(), params.class_weights);
+                ind.program.fit(data.get_training_data(), params.class_weights,
+                                params.optimizer_max_iterations);
                 ind.set_is_fitted(true);
             }
 

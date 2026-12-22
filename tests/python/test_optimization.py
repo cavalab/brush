@@ -284,7 +284,11 @@ def test_optimizer(optimization_problem, request):
 
     # fit model
     print( "fit")
-    prg.fit(data)
+
+    # These convergence examples uses ten-iteration budget; the
+    # public default is intentionally smaller
+
+    prg.fit(data, optimizer_max_iterations=10)
     print( "predict")
     y_pred = prg.predict(data)
 

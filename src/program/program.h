@@ -156,9 +156,30 @@ template<PT PType> struct Program
     Program<PType>& fit(const Dataset& d,
                         const vector<float>& class_weights)
     {
-        TreeType out =  Tree.begin().node->fit<TreeType>(d, class_weights);
+        return fit(d, class_weights, Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS);
+    }
+
+    Program<PType>& fit(const Dataset& d, const vector<float>& class_weights,
+                        int optimizer_max_iterations)
+    {
+        if (optimizer_max_iterations < 0)
+            HANDLE_ERROR_THROW("optimizer_max_iterations must be non-negative");
+
+        if constexpr (PType == PT::MulticlassClassifier) {
+            if (Tree.begin()->node_type == NodeType::Ordimax) {
+                fit_ordinal(d, class_weights, optimizer_max_iterations);
+                this->is_fitted_ = true;
+
+                return *this;
+            }
+        }
+
+        TreeType out =  Tree.begin().node->template fit<TreeType>(d, class_weights);
+
         this->is_fitted_ = true;
-        update_weights(d, class_weights);
+
+        update_weights(d, class_weights, optimizer_max_iterations);
+
         // this->valid = true;
         return *this;
     };
@@ -200,7 +221,7 @@ template<PT PType> struct Program
         if (!is_fitted_)
             HANDLE_ERROR_THROW("Program is not fitted. Call 'fit' first.\n");
 
-        return Tree.begin().node->predict<R>(d, weights);
+        return Tree.begin().node->template predict<R>(d, weights);
     };
 
     auto predict_with_weights(const Dataset &d, const ArrayXf& weights)
@@ -223,7 +244,7 @@ template<PT PType> struct Program
         if (!is_fitted_)
             HANDLE_ERROR_THROW("Program is not fitted. Call 'fit' first.\n");
 
-        return Tree.begin().node->predict<TreeType>(d);
+        return Tree.begin().node->template predict<TreeType>(d);
     };
 
     /// @brief Specialized predict function for binary classification. 
@@ -236,7 +257,7 @@ template<PT PType> struct Program
         if (!is_fitted_)
             HANDLE_ERROR_THROW("Program is not fitted. Call 'fit' first.\n");
             
-        return (Tree.begin().node->predict<TreeType>(d) > 0.5);
+        return (Tree.begin().node->template predict<TreeType>(d) > 0.5);
     };
 
     /// @brief Specialized predict function for multiclass classification. 
@@ -249,7 +270,7 @@ template<PT PType> struct Program
         if (!is_fitted_)
             HANDLE_ERROR_THROW("Program is not fitted. Call 'fit' first.\n");
 
-        TreeType out = Tree.begin().node->predict<TreeType>(d);
+        TreeType out = Tree.begin().node->template predict<TreeType>(d);
         auto argmax = Function<NodeType::ArgMax>{};
         return argmax(out);
     };
@@ -262,14 +283,42 @@ template<PT PType> struct Program
         return predict<TreeType>(d); 
     };
 
+    /// Raw Ordimax threshold logits, before sigmoid or class-probability
+    /// accumulation. Column i corresponds to the transition above class i.
+    template <PT P = PType>
+        requires(P == PT::MulticlassClassifier)
+    ArrayXXf predict_ordinal_logits(const Dataset& d)
+    {
+        if (!is_fitted_)
+            HANDLE_ERROR_THROW("Program is not fitted. Call 'fit' first.");
+        if (Tree.empty() || Tree.begin()->node_type != NodeType::Ordimax)
+            HANDLE_ERROR_THROW("Ordinal logits require an Ordimax multiclass root");
+        const size_t count = Tree.begin()->arg_types.size();
+        ArrayXXf logits(d.get_n_samples(), count);
+        auto* child = Tree.begin().node->first_child;
+        for (size_t i = 0; i < count; ++i) {
+            if (!child)
+                HANDLE_ERROR_THROW("Ordimax is missing a threshold branch");
+            logits.col(i) = child->template predict<ArrayXf>(d);
+            child = child->next_sibling;
+        }
+        return logits;
+    }
+
     /// @brief Convenience function to call fit directly from X,y data.
     /// @param X : Input features
     /// @param y : Labels
     /// @return : reference to program 
     Program<PType>& fit(const Ref<const ArrayXXf>& X, const Ref<const ArrayXf>& y)
     {
+        return fit(X, y, Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS);
+    };
+
+    Program<PType>& fit(const Ref<const ArrayXXf>& X, const Ref<const ArrayXf>& y,
+                        int optimizer_max_iterations)
+    {
         Dataset d(X,y);
-        return fit(d);
+        return fit(d, {}, optimizer_max_iterations);
     };
 
     /// @brief Convenience function to call predict directly from X data.
@@ -302,7 +351,12 @@ template<PT PType> struct Program
      * @param d the dataset
      */
     void update_weights(const Dataset& d,
-                        const vector<float>& class_weights);
+                        const vector<float>& class_weights,
+                        int optimizer_max_iterations = Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS);
+
+    /// Fit ordinal branches and their weights in routing order.
+    void fit_ordinal(const Dataset& d, const vector<float>& class_weights,
+                     int optimizer_max_iterations);
 
     /// @brief returns the number of weights in the program.
     int get_n_weights() const
@@ -406,7 +460,7 @@ template<PT PType> struct Program
                 std::advance(tree_iter, 1);
 
                 // weights (this will work for all nodes)
-                if (n.get_is_weighted() && d<end_depth) // this will lock and unlock weights!
+                if ((n.get_is_weighted() || n.node_type == NodeType::PointSum) && d<end_depth)
                     n.weight_is_fixed = keep_current_weights;
                 else{
                     n.weight_is_fixed = false;
@@ -556,7 +610,9 @@ template<PT PType> struct Program
                 node_label = fmt::format("Add"); 
             }
             
-            string node_style = parent->data.get_prob_change() >0.0 ? "" : ", style=filled, fillcolor=lightcoral";
+            const bool is_geq = Is<NodeType::Geq>(parent->data.node_type);
+            string node_style = parent->data.get_prob_change() > 0.0 || is_geq
+                ? "" : ", style=filled, fillcolor=lightcoral";
             out += fmt::format("\"{}\" [label=\"{}\"{}];\n", parent_id, node_label, node_style);
 
             // add edges to the node's children
@@ -578,6 +634,11 @@ template<PT PType> struct Program
                 {
                     edge_label = fmt::format("{:.2f}",kid->data.W);
                 }
+                // Keep any existing child weight visible alongside the role.
+                auto label_with_weight = [&](const string& role) {
+                    return edge_label.empty() ? role
+                        : fmt::format("{} (weight {})", role, edge_label);
+                };
 
                 if (Is<NodeType::SplitOn>(parent->data.node_type)){
                     use_head_tail_labels=true;
@@ -602,12 +663,38 @@ template<PT PType> struct Program
                 }
                 else if (Is<NodeType::Softmax>(parent->data.node_type)){
                     // Each child supplies logits for one output class.
-                    edge_label = fmt::format("class {}", j);
+                    edge_label = label_with_weight(fmt::format("class {}", j));
+                }
+                else if (Is<NodeType::Ordimax>(parent->data.node_type)){
+                    edge_label = label_with_weight(fmt::format("y > class {}", j));
+                }
+                else if (Is<NodeType::PointSum>(parent->data.node_type)){
+                    edge_label = fmt::format("{} points", parent->data.point_coefficients.at(j));
+                }
+                else if (is_geq) {
+                    // Use compact, uncolored comparison roles. A weighted
+                    // operand keeps its weight as a separate edge label.
+                    head_label = edge_label;
+                    edge_label = j == 0 ? "L" : "R";
+                }
+                else if (iter.number_of_children() > 1
+                         && Isnt<NodeType::Add, NodeType::Mul, NodeType::And,
+                                 NodeType::Or, NodeType::Any, NodeType::All,
+                                 NodeType::Equals, NodeType::Min, NodeType::Max,
+                                 NodeType::Mean, NodeType::Median, NodeType::Prod,
+                                 NodeType::Sum>(parent->data.node_type)) {
+                    // Graph layout can reorder children. Label operand roles
+                    // for every operator whose argument order may matter.
+                    const string role = iter.number_of_children() == 2
+                        ? (j == 0 ? "left" : "right")
+                        : fmt::format("arg {}", j + 1);
+                    edge_label = label_with_weight(role);
                 }
 
                 // drawing the edges
                 string font_color = "";
-                if (kid->data.weight_is_fixed) {
+                if (kid->data.weight_is_fixed && !is_geq
+                    && Isnt<NodeType::Geq>(kid->data.node_type)) {
                     font_color = ", fontcolor=lightcoral";
                 }
 
@@ -619,6 +706,10 @@ template<PT PType> struct Program
                             tail_label,
                             font_color
                             );
+                }
+                else if (is_geq && !head_label.empty()) {
+                    out += fmt::format("\"{}\" -> \"{}\" [label=\"{}\", headlabel=\"{}\"];\n",
+                            parent_id, kid_id, edge_label, head_label);
                 }
                 else{
                     out += fmt::format("\"{}\" -> \"{}\" [label=\"{}\"{}];\n", 
@@ -673,15 +764,25 @@ template<PT PType> struct Program
 // #include "../variation.h"
 namespace Brush{
 
+template<ProgramType PType>
+void Program<PType>::fit_ordinal(const Dataset& d,
+                                 const vector<float>& class_weights,
+                                 int optimizer_max_iterations)
+{
+    WeightOptimizer().update_ordinal(Tree.begin().node, d, class_weights,
+                                     optimizer_max_iterations, true);
+}
+
 template<ProgramType PType> 
 void Program<PType>::update_weights(const Dataset& d,
-                                    const vector<float>& class_weights)
+                                    const vector<float>& class_weights,
+                                    int optimizer_max_iterations)
 {
     // Updates the weights within a tree. 
     // make an optimizer
     auto WO = WeightOptimizer(); 
     // get new weights from optimization.
-    WO.update((*this), d, class_weights);
+    WO.update((*this), d, class_weights, optimizer_max_iterations);
 };
 
 

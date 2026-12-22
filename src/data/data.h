@@ -96,6 +96,10 @@ class Dataset
         /// @brief length N array, the target label
         ArrayXf y;
 
+        // Original labels for looking up class weights while fitting a
+        // transformed binary target. Empty for ordinary datasets.
+        ArrayXf weight_labels;
+
         /// @brief whether this is a classification problem
         bool classification;
         std::optional<std::reference_wrapper<const ArrayXXf>> Xref;

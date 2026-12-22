@@ -106,18 +106,20 @@ enum class NodeType : uint64_t { // Each node type must have a complexity
     // // custom
     CustomUnaryOp       = 1UL << 48UL,
     CustomBinaryOp      = 1UL << 49UL,
-    CustomSplit         = 1UL << 50UL
+    CustomSplit         = 1UL << 50UL,
+    // Registered explicitly: the contiguous operator range ends before leaves.
+    Ordimax             = 1UL << 51UL,
+    Any                 = 1UL << 52UL,
+    All                 = 1UL << 53UL,
+    PointSum            = 1UL << 54UL
 
 };
 
 
 using UnderlyingNodeType = std::underlying_type_t<NodeType>;
 struct NodeTypes {
-    // magic number keeping track of the number of different node types
-    
-    // index of last available node visible to search_space.
-    // It must match the highest bit used in the enum.
-    //notice that we will create the nodetypes until this count
+    // Number of contiguous node types through Terminal. Later types are
+    // registered explicitly in the dispatch table and search space.
     static constexpr size_t Count = 46;
 
     // subtracting leaves (leaving just the ops into this)
@@ -131,7 +133,7 @@ struct NodeTypes {
         size_t result = 0;
         while (utype >>= 1) ++result;
 
-        return utype ? result + 1 : 0;
+        return result;
     }
 };
 
@@ -196,6 +198,8 @@ NLOHMANN_JSON_SERIALIZE_ENUM( NodeType, {
     {NodeType::And,"And" },
     {NodeType::Or,"Or" },
     {NodeType::Not,"Not" },
+    {NodeType::Any,"Any" },
+    {NodeType::All,"All" },
     // {NodeType::Xor,"Xor" },
 
     // decision (same)
@@ -218,6 +222,8 @@ NLOHMANN_JSON_SERIALIZE_ENUM( NodeType, {
 
     // transforms
     {NodeType::Softmax,"Softmax" },
+    {NodeType::Ordimax,"Ordimax" },
+    {NodeType::PointSum,"PointSum" },
 
     // timing masks
     {NodeType::Before,"Before" },
@@ -325,7 +331,10 @@ static constexpr bool NaryOp = is_in_v<nt,
     NT::Sum,
     NT::OffsetSum,
     NT::Prod,
-    NT::Softmax
+    NT::Softmax,
+    NT::Ordimax,
+    NT::Any,
+    NT::All
 >;
 
 // // TODO: make this work 

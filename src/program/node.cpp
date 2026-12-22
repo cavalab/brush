@@ -39,6 +39,10 @@ auto Node::get_name(bool include_weight) const noexcept -> std::string
         // a meanLabel from a constant.
         return fmt::format("{:.2f}", W);
     }
+    else if (Is<NodeType::PointSum>(node_type))
+    {
+        return fmt::format("PointSum(bias={})", point_bias);
+    }
     else if (Is<NodeType::OffsetSum>(node_type))
     {
         if (is_weighted && !weight_is_one)
@@ -101,6 +105,12 @@ string Node::get_model(const vector<string>& children) const noexcept
 
         return fmt::format("Add({})", args);
     }
+    else if (Is<NodeType::PointSum>(node_type)) {
+        string result = fmt::format("PointSum({}", point_bias);
+        for (size_t i = 0; i < children.size(); ++i)
+            result += fmt::format(", {}*[{}]", point_coefficients.at(i), children[i]);
+        return result + ")";
+    }
     else{
         string args = "";
         for (int i = 0; i < children.size(); ++i){
@@ -140,6 +150,11 @@ void to_json(json& j, const Node& p)
         {"split_categories", p.split_categories}
         // {"node_hash", p.get_node_hash()} 
     };
+    if (p.node_type == NodeType::PointSum) {
+        j["point_coefficients"] = p.point_coefficients;
+        j["point_bias"] = p.point_bias;
+        j["point_max_abs"] = p.point_max_abs;
+    }
 }
 
 using NT = NodeType;
@@ -199,6 +214,24 @@ void init_node_with_default_signature(Node& node)
     {
         node.set_signature<Signature<ArrayXb(ArrayXb,ArrayXb)>>();
     }  
+    else if (Is<NT::PointSum>(n))
+    {
+        const auto args = node.arg_types;
+        if (!args.empty() && !std::all_of(args.begin(), args.end(),
+                                          [](DataType t) { return t == DataType::ArrayB; }))
+            HANDLE_ERROR_THROW("PointSum requires Boolean arguments");
+        node.set_point_sum_arity(args.empty() ? 2 : args.size());
+    }
+    else if (Is<NT::Any, NT::All>(n))
+    {
+        // A bare node defaults to two children. JSON may supply arg_types to
+        // select a larger arity without needing the internal signature hashes.
+        const auto args = node.arg_types;
+        if (!args.empty() && !std::all_of(args.begin(), args.end(),
+                                          [](DataType t) { return t == DataType::ArrayB; }))
+            HANDLE_ERROR_THROW("Any and All require Boolean arguments");
+        node.set_boolean_group_arity(args.empty() ? 2 : args.size());
+    }
     else if (Is<
         NT::Not
         >(n))
@@ -246,6 +279,7 @@ void init_node_with_default_signature(Node& node)
         // NT::OffsetSum,
         NT::Prod,
         NT::Softmax,
+        NT::Ordimax,
         // NT::SplitOn,
         NT::SplitBest
         >(n))
@@ -361,7 +395,11 @@ void from_json(const json &j, Node& p)
         make_signature=true;
 
     if (make_signature){
-        p.is_weighted = false; // TODO: remove this line
+        p.is_weighted = false; // TODO: remove this line and check if still works
+
+        if (Is<NT::Any, NT::All>(p.node_type) && j.contains("arg_types") && p.arg_types.empty())
+            HANDLE_ERROR_THROW("Any and All require between 2 and 64 arguments");
+        
         init_node_with_default_signature(p);
     }
 
@@ -394,6 +432,39 @@ void from_json(const json &j, Node& p)
     if (j.contains("W"))
     {
         j.at("W").get_to(p.W);
+    }
+
+    if (p.node_type == NodeType::PointSum) {
+        if (j.contains("arg_types") && (!j.at("arg_types").is_array()
+            || j.at("arg_types").empty() || p.arg_types.empty()
+            || !std::all_of(p.arg_types.begin(), p.arg_types.end(),
+                            [](DataType t) { return t == DataType::ArrayB; })))
+            HANDLE_ERROR_THROW("PointSum requires Boolean arguments");
+        const size_t arity = j.contains("arg_types") ? p.arg_types.size()
+            : (j.contains("point_coefficients") ? j.at("point_coefficients").size() : 2);
+        p.set_point_sum_arity(arity);
+        if (j.contains("point_coefficients")) {
+            const auto& coefficients = j.at("point_coefficients");
+            if (!coefficients.is_array() || coefficients.size() != arity)
+                HANDLE_ERROR_THROW("PointSum needs one integer coefficient per argument");
+            for (const auto& coefficient : coefficients)
+                if (!coefficient.is_number_integer())
+                    HANDLE_ERROR_THROW("PointSum coefficients must be integers");
+            p.point_coefficients = coefficients.get<vector<int>>();
+        }
+        if (j.contains("point_bias")) {
+            if (!j.at("point_bias").is_number_integer())
+                HANDLE_ERROR_THROW("PointSum bias must be an integer");
+            p.point_bias = j.at("point_bias").get<int>();
+        }
+        if (j.contains("point_max_abs")) {
+            if (!j.at("point_max_abs").is_number_integer())
+                HANDLE_ERROR_THROW("PointSum coefficient bound must be an integer");
+            p.point_max_abs = j.at("point_max_abs").get<int>();
+        }
+        if (p.point_max_abs < 1 || p.point_max_abs > 1000)
+            HANDLE_ERROR_THROW("PointSum coefficient bound must be between 1 and 1000");
+        p.is_weighted = false;
     }
 }
 
