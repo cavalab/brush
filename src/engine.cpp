@@ -629,6 +629,22 @@ void Engine<T>::run(Dataset &data)
         // Each continued fit has its own elapsed time and time limit.
         timer.Reset();
     }
+
+    if constexpr (T == ProgramType::Regressor) {
+        if (params.regression_root == "point_sum") {
+            for (const auto& individual : pop.individuals) {
+                if (!individual)
+                    continue;
+                auto& tree = individual->program.Tree;
+                if (tree.empty() || tree.begin()->node_type != NodeType::PointSum)
+                    HANDLE_ERROR_THROW("PointSum regression requires a population with PointSum roots");
+                // Loaded or continued populations must preserve the score root
+                // during variation, even if their JSON left it unlocked.
+                tree.begin()->node_is_fixed = true;
+                tree.begin()->set_prob_change(0.0f);
+            }
+        }
+    }
     
     // TODO: Should I refit them? or use the values at it is? (the fitness WILL BE recalculated regardless)
     // invalidating all individuals (so they are fitted with current data)
