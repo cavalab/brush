@@ -774,7 +774,24 @@ P SearchSpace::make_program(const Parameters& params, int max_d, int max_size)
     auto Tree = tree<Node>();
     tree<Node>::iterator spot;
 
-    if (P::program_type == ProgramType::BinaryClassifier)
+    if (P::program_type == ProgramType::Regressor && params.regression_root == "point_sum")
+    {
+        if (params.point_sum_terms < 1 || params.point_sum_terms > MAX_POINT_SUM_ARGS
+            || params.point_sum_max_abs < 1 || params.point_sum_max_abs > 1000)
+            HANDLE_ERROR_THROW("Invalid PointSum term count or coefficient bound");
+        if (params.max_depth < 2 || params.max_size < unsigned(params.point_sum_terms + 1))
+            HANDLE_ERROR_THROW("PointSum requires max_depth >= 2 and max_size >= point_sum_terms + 1");
+        Node root(NodeType::PointSum, Signature<ArrayXf(ArrayXb, ArrayXb)>{});
+        root.set_point_sum_arity(params.point_sum_terms);
+        root.point_max_abs = params.point_sum_max_abs;
+        root.set_is_weighted(false);
+        root.set_prob_change(0.0f);
+        root.node_is_fixed = true;
+        spot = Tree.insert(Tree.begin(), root);
+        max_d = std::max(max_d, 2);
+        max_size = std::max(max_size, params.point_sum_terms + 1);
+    }
+    else if (P::program_type == ProgramType::BinaryClassifier)
     {
         // sample_op should never return the empty value of optional
         Node node_logit = sample_op(NodeType::Logistic, DataType::ArrayF, true).value();
