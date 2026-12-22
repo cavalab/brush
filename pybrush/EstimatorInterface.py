@@ -7,10 +7,38 @@ provides documentation for the hyperparameters.
 
 import numpy as np
 import pandas as pd
+from scipy.special import expit
 from pandas.api.types import is_float_dtype, is_bool_dtype, is_integer_dtype, is_string_dtype
+from sklearn.utils.validation import check_is_fitted
 from pybrush import Parameters, Dataset
 from typing import Union, List, Dict
 from collections.abc import Callable
+
+class OrdinalClassifierMixin:
+    def predict_ordinal_logits(self, X):
+        """Return raw Ordimax threshold logits, one column per class except the last.
+
+        Column i is the branch for continuing above ``classes_[i]``, conditional
+        on reaching that branch. These uncalibrated logits retain information even
+        when the corresponding probabilities round to zero or one.
+        """
+        check_is_fitted(self, ["parameters_", "best_estimator_", "classes_"])
+        if self.parameters_.n_classes < 3 or self.parameters_.multiclf_root != "ordimax":
+            raise ValueError("Ordinal logits require a fitted multiclass Ordimax model")
+        data = self._make_data(X, feature_names=self.feature_names_,
+                               feature_types=self.feature_types_)
+        return np.asarray(self.best_estimator_.program.predict_ordinal_logits(data))
+
+    def predict_cumulative_proba(self, X):
+        """Return cumulative continuation probabilities above each ordered class.
+
+        Column i is the product of the first i+1 conditional branch
+        probabilities and corresponds to ``P(y > classes_[i])`` under the
+        continuation model. These estimates are not automatically calibrated.
+        """
+        logits = np.clip(self.predict_ordinal_logits(X).astype(np.float64), -80, 80)
+        return np.cumprod(expit(logits), axis=1)
+
 
 class EstimatorInterface():
     """
@@ -229,8 +257,18 @@ class EstimatorInterface():
     multiclf_root : {"softmax", "ordimax"}, default "softmax"
         Multiclass output root. "ordimax" treats the sorted class labels as
         ordered, fitting one binary classifier for each threshold y > class.
-        Its class scores use Frank and Hall's product formula and are
-        normalized to sum to one. Binary classifiers use their usual root.
+        Class probabilities accumulate the preceding continuation probabilities.
+        Binary classifiers use their usual root.
+    regression_root : {"standard", "point_sum"}, default "standard"
+        With "point_sum", regressors evolve Boolean rules under an integer
+        additive score root. Coefficients and an integer intercept are fitted
+        by discrete coordinate descent on squared error; this is a local search.
+        The fitted intercept is limited to ±1,000,000.
+    point_sum_terms : int, default 4
+        Number of Boolean rule slots in a point-sum regression model (1 to 64).
+        A zero coefficient allows a slot to contribute no points.
+    point_sum_max_abs : int, default 5
+        Maximum absolute value of fitted rule coefficients (1 to 1000).
     logfile: str, optional (default: "")
         If specified, writes CSV logs of the run. "" means don't log.
         Files are appended to (every call to `fit` has its own `run_id`):
@@ -286,6 +324,9 @@ class EstimatorInterface():
         feature_types: Union[List[str], Dict[str, str]] = None,
         multiclf_root: str = "softmax",
         optimizer_max_iterations: int = 7,
+        regression_root: str = "standard",
+        point_sum_terms: int = 4,
+        point_sum_max_abs: int = 5,
     ) -> None:
         self.pop_size = pop_size
         self.max_gens = max_gens
@@ -324,6 +365,9 @@ class EstimatorInterface():
         self.feature_types = feature_types
         self.multiclf_root = multiclf_root
         self.optimizer_max_iterations = optimizer_max_iterations
+        self.regression_root = regression_root
+        self.point_sum_terms = point_sum_terms
+        self.point_sum_max_abs = point_sum_max_abs
 
     def _prepare_feature_types(self, X):
         self.feature_names_ = []
@@ -405,6 +449,23 @@ class EstimatorInterface():
             raise ValueError("multiclf_root must be 'softmax' or 'ordimax'")
 
         params.multiclf_root = self.multiclf_root
+
+        if self.regression_root not in ("standard", "point_sum"):
+            raise ValueError("regression_root must be 'standard' or 'point_sum'")
+        if self.mode != "regression" and self.regression_root != "standard":
+            raise ValueError("point_sum is currently available for regression only")
+        for name, value, upper in (("point_sum_terms", self.point_sum_terms, 64),
+                                   ("point_sum_max_abs", self.point_sum_max_abs, 1000)):
+            if (isinstance(value, (bool, np.bool_))
+                    or not isinstance(value, (int, np.integer))
+                    or not 1 <= value <= upper):
+                raise ValueError(f"{name} must be an integer between 1 and {upper}")
+        if self.regression_root == "point_sum":
+            if self.max_depth < 2 or self.max_size < self.point_sum_terms + 1:
+                raise ValueError("PointSum requires max_depth >= 2 and max_size >= point_sum_terms + 1")
+        params.regression_root = self.regression_root
+        params.point_sum_terms = int(self.point_sum_terms)
+        params.point_sum_max_abs = int(self.point_sum_max_abs)
 
         # Setting up the classification or regression problem
         if self.mode == "classification":

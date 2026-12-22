@@ -18,7 +18,7 @@ from ._brush import RegressorEvaluator, ClassifierEvaluator, MultiClassifierEval
 from ._brush import RegressorSelector, ClassifierSelector, MultiClassifierSelector
 from ._brush import RegressorVariator, ClassifierVariator, MultiClassifierVariator
 
-from pybrush.BrushEstimator import BrushClassifier, BrushRegressor
+from pybrush.BrushEstimator import BrushClassifier, BrushRegressor, BrushScorer
 
 # deap api
 try:

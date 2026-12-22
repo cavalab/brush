@@ -19,7 +19,7 @@ from sklearn.utils.validation  import check_is_fitted
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin, \
                          TransformerMixin
 
-from pybrush.EstimatorInterface import EstimatorInterface
+from pybrush.EstimatorInterface import EstimatorInterface, OrdinalClassifierMixin
 from pybrush.deap_api.nsga2 import nsga2
 from pybrush import individual
 from pybrush import RegressorEvaluator, ClassifierEvaluator, MultiClassifierEvaluator
@@ -272,7 +272,7 @@ class DeapEstimator(EstimatorInterface, BaseEstimator):
         return out
     
 
-class DeapClassifier(DeapEstimator,ClassifierMixin):
+class DeapClassifier(OrdinalClassifierMixin, DeapEstimator,ClassifierMixin):
     """Deap-based Brush for classification.
 
     For options, see :py:class:`DeapEstimator <brush.estimator.DeapEstimator>`. 
