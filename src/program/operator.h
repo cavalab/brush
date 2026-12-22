@@ -303,6 +303,128 @@ struct Operator<NodeType::Ordimax, S, Fit>
     }
 };
 
+// An integer additive score over Boolean rules. During fitting, coordinate
+// descent minimizes squared error by changing only one integer at a time;
+// coefficients never enter the floating-point optimizer's weight array.
+template<typename S, bool Fit>
+struct Operator<NodeType::PointSum, S, Fit>
+{
+    using RetType = typename S::RetType;
+    using Scalar = typename RetType::Scalar;
+    using Arg = typename S::FirstArg;
+    using W = typename S::WeightType;
+
+    RetType eval(const Dataset& d, TreeNode& tn, const W** weights = nullptr,
+                 const vector<float>& class_weights = {}) const
+    {
+        const size_t count = tn.data.arg_types.size();
+
+        if (count < 1 || count > MAX_POINT_SUM_ARGS
+            || tn.data.point_coefficients.size() != count)
+            HANDLE_ERROR_THROW("PointSum needs one coefficient per Boolean child");
+
+        ArrayXXf rules(d.get_n_samples(), count);
+
+        auto* child = tn.first_child;
+        for (size_t j = 0; j < count; ++j) {
+
+            if (!child)
+                HANDLE_ERROR_THROW("PointSum is missing a Boolean child");
+
+            Arg values;
+            if constexpr (Fit)
+                values = child->template fit<Arg>(d, class_weights);
+            else
+                values = child->template predict<Arg>(d, weights);
+
+            for (Eigen::Index i = 0; i < values.size(); ++i) {
+                if constexpr (std::is_same_v<typename Arg::Scalar, bJet>)
+                    rules(i, j) = values(i).a ? 1.0f : 0.0f;
+                else
+                    rules(i, j) = values(i) ? 1.0f : 0.0f;
+            }
+            child = child->next_sibling;
+        }
+
+        if constexpr (Fit) {
+            if (!tn.data.weight_is_fixed && d.get_n_samples() > 0) {
+
+                if (d.classification)
+                    HANDLE_ERROR_THROW("Fitting PointSum coefficients currently requires regression targets");
+
+                    if (!d.y.isFinite().all())
+                    HANDLE_ERROR_THROW("PointSum targets must be finite");
+
+                const int limit = tn.data.point_max_abs;
+                auto optimize = [&](vector<int> coefficients, int bias) {
+
+                    for (auto& coefficient : coefficients)
+                        coefficient = std::clamp(coefficient, -limit, limit);
+
+                    ArrayXf predictions = ArrayXf::Constant(d.get_n_samples(), float(bias));
+                    for (size_t j = 0; j < count; ++j)
+                        predictions += float(coefficients[j]) * rules.col(j);
+
+                    // The result is a local discrete optimum, not a global guarantee.
+                    for (int pass = 0; pass < 32; ++pass) {
+
+                        bool changed = false;
+                        const double bias_target = double(bias) + double((d.y - predictions).mean());
+                        const int next_bias = int(std::round(std::clamp(bias_target, -1000000.0, 1000000.0)));
+
+                        if (next_bias != bias) {
+                            predictions += float(next_bias) - float(bias);
+                            bias = next_bias;
+                            changed = true;
+                        }
+
+                        for (size_t j = 0; j < count; ++j) {
+                            const float active = rules.col(j).sum();
+
+                            if (active == 0)
+                                continue;
+
+                            const float optimal = float(coefficients[j])
+                                + ((d.y - predictions) * rules.col(j)).sum() / active;
+
+                            const int next = int(std::round(std::clamp(optimal, float(-limit), float(limit))));
+                            if (next != coefficients[j]) {
+                                predictions += float(next - coefficients[j]) * rules.col(j);
+                                coefficients[j] = next;
+                                changed = true;
+                            }
+                        }
+                        if (!changed)
+                            break;
+                    }
+                    return std::make_tuple((d.y - predictions).square().sum(), bias, coefficients);
+                };
+                // Two deterministic starts reduce dependence on the initial
+                // point values without claiming a global optimum.
+                auto best = optimize(tn.data.point_coefficients, tn.data.point_bias);
+                auto zero = optimize(vector<int>(count, 0), 0);
+                if (std::get<0>(zero) < std::get<0>(best))
+                    best = std::move(zero);
+                tn.data.point_bias = std::get<1>(best);
+                tn.data.point_coefficients = std::move(std::get<2>(best));
+            }
+        }
+
+        RetType output(d.get_n_samples());
+
+        for (Eigen::Index i = 0; i < output.size(); ++i) {
+            float score = float(tn.data.point_bias);
+
+            for (size_t j = 0; j < count; ++j)
+                score += float(tn.data.point_coefficients[j]) * rules(i, j);
+
+            output(i) = Scalar(score);
+        }
+
+        return output;
+    }
+};
+
 //////////////////////////////////////////////////////////////////////////////////
 /// Terminal Overload
 template<typename S, bool Fit>
