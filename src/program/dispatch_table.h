@@ -81,6 +81,7 @@ private:
         map_.insert({NodeType::Ordimax, MakeOperators<NodeType::Ordimax>()});
         map_.insert({NodeType::Any, MakeOperators<NodeType::Any>()});
         map_.insert({NodeType::All, MakeOperators<NodeType::All>()});
+        map_.insert({NodeType::PointSum, MakeOperators<NodeType::PointSum>()});
     }
 
     template<NodeType NT>
@@ -171,6 +172,15 @@ public:
                 sig_hash = Binary::hash();
             else if constexpr (std::is_same_v<T, ArrayXbJet>)
                 sig_hash = Binary::Dual::hash();
+        }
+        if (n == NodeType::PointSum) {
+            // The registered normal and Jet callables have different return
+            // types. Resolve by that type: typeid-based hashes computed in a
+            // Python extension can differ from those in the shared library.
+            for (const auto& [key, callable] : map_.at(n))
+                if (std::holds_alternative<Callable<T>>(callable))
+                    return std::get<Callable<T>>(callable);
+            HANDLE_ERROR_THROW("PointSum does not support this return type");
         }
         // fmt::print("get<Callable<{}>> for {} with hash {}\n",
         //     DataTypeEnum<T>::value, n, sig_hash

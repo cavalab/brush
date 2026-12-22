@@ -31,6 +31,7 @@ static constexpr size_t MAX_ARGS = 5;
 // Boolean groups can grow without adding nesting. Ordinary operators keep
 // their existing compile-time arity limit.
 static constexpr size_t MAX_BOOLEAN_GROUP_ARGS = 64;
+static constexpr size_t MAX_POINT_SUM_ARGS = 64;
 
 template <typename T> struct Jetify { using type = T;};
 template<> struct Jetify<ArrayXf> { using type = ArrayXfJet;};
@@ -162,6 +163,13 @@ using NarySignature_t = typename NarySignature<R,Arg,ArgCount>::type;
 inline size_t boolean_group_signature_hash(size_t arity, bool dual)
 {
     using Binary = Signature<ArrayXb(ArrayXb, ArrayXb)>;
+    const size_t base = dual ? Binary::Dual::hash() : Binary::hash();
+    return base ^ (size_t(0x9e3779b97f4a7c15ULL) * arity);
+}
+
+inline size_t point_sum_signature_hash(size_t arity, bool dual)
+{
+    using Binary = Signature<ArrayXf(ArrayXb, ArrayXb)>;
     const size_t base = dual ? Binary::Dual::hash() : Binary::hash();
     return base ^ (size_t(0x9e3779b97f4a7c15ULL) * arity);
 }
@@ -452,6 +460,13 @@ struct Signatures<NodeType::Ordimax>
 {
     // Each child is a logit for one P(y > threshold).
     using type = NarySignatures_t<ArrayXXf, ArrayXf, MAX_ARGS+1>;
+};
+
+// Dispatch uses this signature for all runtime arities.
+template <>
+struct Signatures<NodeType::PointSum>
+{
+    using type = std::tuple<Signature<ArrayXf(ArrayXb, ArrayXb)>>;
 };
 
 } // namespace Brush

@@ -110,7 +110,8 @@ enum class NodeType : uint64_t { // Each node type must have a complexity
     // Registered explicitly: the contiguous operator range ends before leaves.
     Ordimax             = 1UL << 51UL,
     Any                 = 1UL << 52UL,
-    All                 = 1UL << 53UL
+    All                 = 1UL << 53UL,
+    PointSum            = 1UL << 54UL
 
 };
 
@@ -222,6 +223,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM( NodeType, {
     // transforms
     {NodeType::Softmax,"Softmax" },
     {NodeType::Ordimax,"Ordimax" },
+    {NodeType::PointSum,"PointSum" },
 
     // timing masks
     {NodeType::Before,"Before" },
