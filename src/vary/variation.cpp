@@ -48,7 +48,9 @@ bool same_fitted_expression(const Individual<T>& parent, const Program<T>& child
             || a.prob_change != b.prob_change || a.W != b.W || a.center_op != b.center_op
             || a.get_feature() != b.get_feature() || a.get_feature_type() != b.get_feature_type()
             || a.get_keep_split_feature() != b.get_keep_split_feature()
-            || a.split_categories != b.split_categories)
+            || a.split_categories != b.split_categories
+            || a.point_coefficients != b.point_coefficients || a.point_bias != b.point_bias
+            || a.point_max_abs != b.point_max_abs)
             return false;
     }
     return true;
