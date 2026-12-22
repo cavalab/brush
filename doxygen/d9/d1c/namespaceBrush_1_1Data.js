@@ -21,6 +21,7 @@ var namespaceBrush_1_1Data =
     ] ],
     [ "cast_type", "d9/d1c/namespaceBrush_1_1Data.html#a5e5f876d004717e85c08b7661e090e29", null ],
     [ "check_type", "d9/d1c/namespaceBrush_1_1Data.html#a82683b7af172813488ef4db81905de67", null ],
+    [ "checked_boolean_values", "d9/d1c/namespaceBrush_1_1Data.html#a3e03d8fbd2139c62e53d77a5cf7c5c20", null ],
     [ "operator<<", "d9/d1c/namespaceBrush_1_1Data.html#ad1be6b37dda8f94db59996bc060e5e2e", null ],
     [ "read_csv", "d9/d1c/namespaceBrush_1_1Data.html#ad4320ca3604e146155ccc7c55ea9006c", null ],
     [ "StateType", "d9/d1c/namespaceBrush_1_1Data.html#a6c00d36ba6aefd852544da96a089754a", null ],

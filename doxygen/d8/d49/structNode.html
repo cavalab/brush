@@ -155,6 +155,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a62f7ba79b38e86e54488e5dd9a6bdc93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor used by search space.  <br /></td></tr>
 <tr class="memitem:a24ab653c36833ab9cd301efe99b39d5f" id="r_a24ab653c36833ab9cd301efe99b39d5f"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; </td></tr>
 <tr class="memitem:a24ab653c36833ab9cd301efe99b39d5f template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a24ab653c36833ab9cd301efe99b39d5f">set_signature</a> ()</td></tr>
+<tr class="memitem:af15748c6e5bcd10c5aa39976d2c79d1b" id="r_af15748c6e5bcd10c5aa39976d2c79d1b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af15748c6e5bcd10c5aa39976d2c79d1b">set_boolean_group_arity</a> (size_t arity)</td></tr>
+<tr class="memitem:a92172763a5373d4d334558212e575cb9" id="r_a92172763a5373d4d334558212e575cb9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92172763a5373d4d334558212e575cb9">set_point_sum_arity</a> (size_t arity)</td></tr>
 <tr class="memitem:a99e9db58c89646c630fb9d54b41ff2ba" id="r_a99e9db58c89646c630fb9d54b41ff2ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a99e9db58c89646c630fb9d54b41ff2ba">init</a> ()</td></tr>
 <tr class="memitem:aaddaf7903795dfdcad487234d6dc380e" id="r_aaddaf7903795dfdcad487234d6dc380e"><td class="memItemLeft"><a class="el" href="../../d5/d92/classstring.html">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaddaf7903795dfdcad487234d6dc380e">get_name</a> (bool include_weight=true) const noexcept</td></tr>
 <tr class="memdesc:aaddaf7903795dfdcad487234d6dc380e"><td class="mdescLeft">&#160;</td><td class="mdescRight">gets a string version of the node for printing.  <br /></td></tr>
@@ -213,6 +215,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a2875e5aa77054658c071f7b0d7103e68" id="r_a2875e5aa77054658c071f7b0d7103e68"><td class="memItemLeft"><a class="el" href="../../dc/d5c/namespaceBrush.html#a3f2c9b744330ba4a561ac72f048a1a5f">DataType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2875e5aa77054658c071f7b0d7103e68">feature_type</a> = <a class="el" href="../../dc/d5c/namespaceBrush.html#a3f2c9b744330ba4a561ac72f048a1a5fa2edbf6aa916089ab4f236b106fe413f3">DataType::ArrayF</a></td></tr>
 <tr class="memdesc:a2875e5aa77054658c071f7b0d7103e68"><td class="mdescLeft">&#160;</td><td class="mdescRight">feature type for terminals or splitting nodes  <br /></td></tr>
 <tr class="memitem:afbf234a5b9d72531c4546dac6e6b53b3" id="r_afbf234a5b9d72531c4546dac6e6b53b3"><td class="memItemLeft"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afbf234a5b9d72531c4546dac6e6b53b3">split_categories</a></td></tr>
+<tr class="memitem:a6c6be2e46e6f2cef74579791d5362a4f" id="r_a6c6be2e46e6f2cef74579791d5362a4f"><td class="memItemLeft"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6c6be2e46e6f2cef74579791d5362a4f">point_coefficients</a></td></tr>
+<tr class="memitem:a1f6db314659bad055b65a37db409909d" id="r_a1f6db314659bad055b65a37db409909d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1f6db314659bad055b65a37db409909d">point_bias</a> = 0</td></tr>
+<tr class="memitem:ad14be2dd6522ca0f6992669c944ce611" id="r_ad14be2dd6522ca0f6992669c944ce611"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad14be2dd6522ca0f6992669c944ce611">point_max_abs</a> = 5</td></tr>
 <tr class="memitem:abee9ab1ef7eb2e12dcf45db1bbddf25a" id="r_abee9ab1ef7eb2e12dcf45db1bbddf25a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abee9ab1ef7eb2e12dcf45db1bbddf25a">keep_split_feature</a> = false</td></tr>
 <tr class="memdesc:abee9ab1ef7eb2e12dcf45db1bbddf25a"><td class="mdescLeft">&#160;</td><td class="mdescRight">fix the SplitBest feature when the node is fixed  <br /></td></tr>
 </table>
@@ -242,7 +247,7 @@ Public Attributes</h2></td></tr>
 <div class="line">       <span class="keywordtype">int</span>                     </div>
 <div class="line">       </div>
 <div class="line">   &gt;</div>
-<div class="ttc" id="anamespaceBrush_html_a03de66d0fd6edab4d8a8ab5281e74dc3"><div class="ttname"><a href="../../dc/d5c/namespaceBrush.html#a03de66d0fd6edab4d8a8ab5281e74dc3">Brush::UnderlyingNodeType</a></div><div class="ttdeci">std::underlying_type_t&lt; NodeType &gt; UnderlyingNodeType</div><div class="ttdef"><b>Definition</b> <a href="../../de/d26/nodetype_8h_source.html#l00114">nodetype.h:114</a></div></div>
+<div class="ttc" id="anamespaceBrush_html_a03de66d0fd6edab4d8a8ab5281e74dc3"><div class="ttname"><a href="../../dc/d5c/namespaceBrush.html#a03de66d0fd6edab4d8a8ab5281e74dc3">Brush::UnderlyingNodeType</a></div><div class="ttdeci">std::underlying_type_t&lt; NodeType &gt; UnderlyingNodeType</div><div class="ttdef"><b>Definition</b> <a href="../../de/d26/nodetype_8h_source.html#l00119">nodetype.h:119</a></div></div>
 </div><!-- fragment -->
 <p>tuple type for hashing </p>
 
@@ -359,7 +364,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00219">219</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00249">249</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -386,7 +391,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00221">221</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00251">251</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -413,7 +418,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00220">220</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00250">250</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -440,7 +445,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00302">302</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00339">339</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -467,7 +472,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00305">305</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00342">342</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -494,7 +499,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00312">312</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00349">349</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -521,7 +526,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00308">308</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00345">345</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -548,7 +553,7 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d70/node_8cpp_source.html#l00058">58</a> of file <a class="el" href="../../d7/d70/node_8cpp_source.html">node.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d70/node_8cpp_source.html#l00062">62</a> of file <a class="el" href="../../d7/d70/node_8cpp_source.html">node.cpp</a>.</p>
 
 </div>
 </div>
@@ -614,7 +619,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00235">235</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00265">265</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -641,7 +646,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00297">297</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00334">334</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -668,7 +673,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00299">299</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00336">336</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -695,7 +700,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00218">218</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00248">248</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -722,7 +727,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00189">189</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00219">219</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -749,7 +754,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00267">267</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00304">304</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -776,7 +781,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00272">272</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00309">309</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -803,7 +808,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00279">279</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00316">316</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -830,7 +835,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00256">256</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00293">293</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -857,7 +862,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00284">284</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00321">321</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -884,7 +889,34 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00289">289</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00326">326</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+
+</div>
+</div>
+<a id="af15748c6e5bcd10c5aa39976d2c79d1b" name="af15748c6e5bcd10c5aa39976d2c79d1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af15748c6e5bcd10c5aa39976d2c79d1b">&#9670;&#160;</a></span>set_boolean_group_arity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../d1/d3a/structBrush_1_1Node.html#af15748c6e5bcd10c5aa39976d2c79d1b">Brush::Node::set_boolean_group_arity</a> </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>arity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00189">189</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -911,7 +943,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00301">301</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00338">338</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -938,7 +970,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00304">304</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00341">341</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -965,7 +997,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00317">317</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00354">354</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -992,7 +1024,34 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00307">307</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00344">344</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+
+</div>
+</div>
+<a id="a92172763a5373d4d334558212e575cb9" name="a92172763a5373d4d334558212e575cb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92172763a5373d4d334558212e575cb9">&#9670;&#160;</a></span>set_point_sum_arity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../d1/d3a/structBrush_1_1Node.html#a92172763a5373d4d334558212e575cb9">Brush::Node::set_point_sum_arity</a> </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>arity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00208">208</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -1019,7 +1078,7 @@ name </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00298">298</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00335">335</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -1103,7 +1162,7 @@ template&lt;typename S&gt; </div>
 
 <p>feature name for terminals or splitting nodes </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00324">324</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00361">361</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -1121,7 +1180,7 @@ template&lt;typename S&gt; </div>
 
 <p>feature type for terminals or splitting nodes </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00327">327</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00364">364</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -1157,7 +1216,7 @@ template&lt;typename S&gt; </div>
 
 <p>fix the SplitBest feature when the node is fixed </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00334">334</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00377">377</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -1212,6 +1271,54 @@ template&lt;typename S&gt; </div>
 <p>the node type </p>
 
 <p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00108">108</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+
+</div>
+</div>
+<a id="a1f6db314659bad055b65a37db409909d" name="a1f6db314659bad055b65a37db409909d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f6db314659bad055b65a37db409909d">&#9670;&#160;</a></span>point_bias</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="../../d1/d3a/structBrush_1_1Node.html#a1f6db314659bad055b65a37db409909d">Brush::Node::point_bias</a> = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00373">373</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+
+</div>
+</div>
+<a id="a6c6be2e46e6f2cef74579791d5362a4f" name="a6c6be2e46e6f2cef74579791d5362a4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c6be2e46e6f2cef74579791d5362a4f">&#9670;&#160;</a></span>point_coefficients</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt;int&gt; <a class="el" href="../../d1/d3a/structBrush_1_1Node.html#a6c6be2e46e6f2cef74579791d5362a4f">Brush::Node::point_coefficients</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00372">372</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+
+</div>
+</div>
+<a id="ad14be2dd6522ca0f6992669c944ce611" name="ad14be2dd6522ca0f6992669c944ce611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad14be2dd6522ca0f6992669c944ce611">&#9670;&#160;</a></span>point_max_abs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="../../d1/d3a/structBrush_1_1Node.html#ad14be2dd6522ca0f6992669c944ce611">Brush::Node::point_max_abs</a> = 5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00374">374</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>
@@ -1299,7 +1406,7 @@ template&lt;typename S&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00331">331</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d77/node_8h_source.html#l00368">368</a> of file <a class="el" href="../../d1/d77/node_8h_source.html">node.h</a>.</p>
 
 </div>
 </div>

@@ -61,7 +61,11 @@ var nodetype_8h =
       [ "Brush::NodeType::Count", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8ae93f994f01c537c4e2f7d8528c3eb5e9", null ],
       [ "Brush::NodeType::CustomUnaryOp", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a5899c0d045d3a748ff08343f578992e4", null ],
       [ "Brush::NodeType::CustomBinaryOp", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8ab301448504f668a662d6cc14b2e62182", null ],
-      [ "Brush::NodeType::CustomSplit", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8ad7ef4eb5c359fda634e34511047fee18", null ]
+      [ "Brush::NodeType::CustomSplit", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8ad7ef4eb5c359fda634e34511047fee18", null ],
+      [ "Brush::NodeType::Ordimax", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a8959c8a2039bfe370961ba377cb2c431", null ],
+      [ "Brush::NodeType::Any", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad", null ],
+      [ "Brush::NodeType::All", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680", null ],
+      [ "Brush::NodeType::PointSum", "dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7", null ]
     ] ],
     [ "Brush::operator&", "dc/d5c/namespaceBrush.html#a6a72a3ce2992ed58a0637f86c798c9df", null ],
     [ "Brush::operator&=", "dc/d5c/namespaceBrush.html#a4313dfea75f348899b090fc4ff693355", null ],

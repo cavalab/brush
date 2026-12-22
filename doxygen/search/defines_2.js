@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['macro_5fstringify_0',['MACRO_STRINGIFY',['../dd/d30/module_8cpp.html#a04bd637263ccb57f7e038856e2a51531',1,'module.cpp']]]
+  ['handle_5ferror_5fthrow_0',['HANDLE_ERROR_THROW',['../da/d41/error_8h.html#aa4c550bcd71e4ec1c97b111e1360509a',1,'error.h']]],
+  ['handle_5fwarning_1',['HANDLE_WARNING',['../da/d41/error_8h.html#a9073619c75b9b8e7c28be65e9afbcf6d',1,'error.h']]]
 ];

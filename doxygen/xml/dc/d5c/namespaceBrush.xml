@@ -42,6 +42,7 @@
     <innerclass refid="d0/d75/classBrush_1_1Engine" prot="public">Brush::Engine</innerclass>
     <innerclass refid="d6/dd0/structBrush_1_1Fitness" prot="public">Brush::Fitness</innerclass>
     <innerclass refid="d9/d1b/structBrush_1_1Function" prot="public">Brush::Function</innerclass>
+    <innerclass refid="db/d81/structBrush_1_1Function_3_01N_01_4" prot="public">Brush::Function&lt; N &gt;</innerclass>
     <innerclass refid="d0/de7/structBrush_1_1Function_3_01NodeType_1_1Abs_01_4" prot="public">Brush::Function&lt; NodeType::Abs &gt;</innerclass>
     <innerclass refid="d3/d84/structBrush_1_1Function_3_01NodeType_1_1Acos_01_4" prot="public">Brush::Function&lt; NodeType::Acos &gt;</innerclass>
     <innerclass refid="de/d7a/structBrush_1_1Function_3_01NodeType_1_1Add_01_4" prot="public">Brush::Function&lt; NodeType::Add &gt;</innerclass>
@@ -73,6 +74,7 @@
     <innerclass refid="d4/d67/structBrush_1_1Function_3_01NodeType_1_1Not_01_4" prot="public">Brush::Function&lt; NodeType::Not &gt;</innerclass>
     <innerclass refid="dc/dcc/structBrush_1_1Function_3_01NodeType_1_1OffsetSum_01_4" prot="public">Brush::Function&lt; NodeType::OffsetSum &gt;</innerclass>
     <innerclass refid="d4/d1b/structBrush_1_1Function_3_01NodeType_1_1Or_01_4" prot="public">Brush::Function&lt; NodeType::Or &gt;</innerclass>
+    <innerclass refid="d1/dd7/structBrush_1_1Function_3_01NodeType_1_1Ordimax_01_4" prot="public">Brush::Function&lt; NodeType::Ordimax &gt;</innerclass>
     <innerclass refid="da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4" prot="public">Brush::Function&lt; NodeType::Pow &gt;</innerclass>
     <innerclass refid="d7/d7e/structBrush_1_1Function_3_01NodeType_1_1Prod_01_4" prot="public">Brush::Function&lt; NodeType::Prod &gt;</innerclass>
     <innerclass refid="d7/d76/structBrush_1_1Function_3_01NodeType_1_1Sin_01_4" prot="public">Brush::Function&lt; NodeType::Sin &gt;</innerclass>
@@ -107,10 +109,15 @@
     <innerclass refid="db/d53/structBrush_1_1NodeTypes" prot="public">Brush::NodeTypes</innerclass>
     <innerclass refid="dc/d31/structBrush_1_1Operator" prot="public">Brush::Operator</innerclass>
     <innerclass refid="df/dc1/structBrush_1_1Operator_3_01NodeType_1_1Constant_00_01S_00_01Fit_01_4" prot="public">Brush::Operator&lt; NodeType::Constant, S, Fit &gt;</innerclass>
+    <innerclass refid="d6/db7/structBrush_1_1Operator_3_01NodeType_1_1Geq_00_01S_00_01Fit_01_4" prot="public">Brush::Operator&lt; NodeType::Geq, S, Fit &gt;</innerclass>
     <innerclass refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4" prot="public">Brush::Operator&lt; NodeType::MeanLabel, S, Fit &gt;</innerclass>
+    <innerclass refid="dd/d90/structBrush_1_1Operator_3_01NodeType_1_1Ordimax_00_01S_00_01Fit_01_4" prot="public">Brush::Operator&lt; NodeType::Ordimax, S, Fit &gt;</innerclass>
+    <innerclass refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4" prot="public">Brush::Operator&lt; NodeType::PointSum, S, Fit &gt;</innerclass>
     <innerclass refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4" prot="public">Brush::Operator&lt; NodeType::Terminal, S, Fit &gt;</innerclass>
+    <innerclass refid="dd/dfc/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Nodeeda28f8a07addd321ba8ee0e6c808d70" prot="public">Brush::Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::Any, NodeType::All &gt; &gt; &gt;</innerclass>
     <innerclass refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86" prot="public">Brush::Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;</innerclass>
     <innerclass refid="dc/d91/structBrush_1_1OptimizerSummary" prot="public">Brush::OptimizerSummary</innerclass>
+    <innerclass refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator" prot="public">Brush::OrdinalResidualEvaluator</innerclass>
     <innerclass refid="de/deb/structBrush_1_1Parameters" prot="public">Brush::Parameters</innerclass>
     <innerclass refid="db/d88/structBrush_1_1Program" prot="public">Brush::Program</innerclass>
     <innerclass refid="d4/d70/structBrush_1_1ResidualEvaluator" prot="public">Brush::ResidualEvaluator</innerclass>
@@ -123,6 +130,7 @@
     <innerclass refid="d6/d13/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Abs_00_041c8b69233b6ea6ea1dff31c8b98dd13" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Abs, NodeType::Acos, NodeType::Asin, NodeType::Atan, NodeType::Cos, NodeType::Cosh, NodeType::Sin, NodeType::Sinh, NodeType::Tan, NodeType::Tanh, NodeType::Ceil, NodeType::Floor, NodeType::Exp, NodeType::Log, NodeType::Logabs, NodeType::Log1p, NodeType::Sqrt, NodeType::Sqrtabs, NodeType::Square, NodeType::Logistic &gt; &gt; &gt;</innerclass>
     <innerclass refid="d2/d82/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Add_00_02ae8c79e1c3eb458e9c5f6f94e9a9b11" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Add, NodeType::Sub, NodeType::Mul, NodeType::Div, NodeType::Pow &gt; &gt; &gt;</innerclass>
     <innerclass refid="d6/d2d/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1And_00_01NodeType_1_1Or_01_4_01_4_01_4" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::And, NodeType::Or &gt; &gt; &gt;</innerclass>
+    <innerclass refid="d5/df2/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Any_00_01NodeType_1_1All_01_4_01_4_01_4" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Any, NodeType::All &gt; &gt; &gt;</innerclass>
     <innerclass refid="dd/d56/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1ArgMax_01_4_01_4_01_4" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::ArgMax &gt; &gt; &gt;</innerclass>
     <innerclass refid="d8/de1/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Before_086362e8a3357214e4d1e7ae6488defd0" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Before, NodeType::After, NodeType::During &gt; &gt; &gt;</innerclass>
     <innerclass refid="d6/d46/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Constant596b719ae2fbdba032d4d7caf610588d" prot="public">Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Constant, NodeType::Terminal &gt; &gt; &gt;</innerclass>
@@ -134,6 +142,8 @@
     <innerclass refid="d9/d54/structBrush_1_1Signatures_3_01NodeType_1_1Geq_01_4" prot="public">Brush::Signatures&lt; NodeType::Geq &gt;</innerclass>
     <innerclass refid="da/dca/structBrush_1_1Signatures_3_01NodeType_1_1MeanLabel_01_4" prot="public">Brush::Signatures&lt; NodeType::MeanLabel &gt;</innerclass>
     <innerclass refid="d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4" prot="public">Brush::Signatures&lt; NodeType::Not &gt;</innerclass>
+    <innerclass refid="df/d5a/structBrush_1_1Signatures_3_01NodeType_1_1Ordimax_01_4" prot="public">Brush::Signatures&lt; NodeType::Ordimax &gt;</innerclass>
+    <innerclass refid="d4/d09/structBrush_1_1Signatures_3_01NodeType_1_1PointSum_01_4" prot="public">Brush::Signatures&lt; NodeType::PointSum &gt;</innerclass>
     <innerclass refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4" prot="public">Brush::Signatures&lt; NodeType::Softmax &gt;</innerclass>
     <innerclass refid="dd/d50/structBrush_1_1Signatures_3_01NodeType_1_1SplitOn_01_4" prot="public">Brush::Signatures&lt; NodeType::SplitOn &gt;</innerclass>
     <innerclass refid="df/d09/structBrush_1_1TinyCostFunction" prot="public">Brush::TinyCostFunction</innerclass>
@@ -575,13 +585,45 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a8959c8a2039bfe370961ba377cb2c431" prot="public">
+          <name>Ordimax</name>
+          <initializer>= 1UL &lt;&lt; 51UL</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" prot="public">
+          <name>Any</name>
+          <initializer>= 1UL &lt;&lt; 52UL</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" prot="public">
+          <name>All</name>
+          <initializer>= 1UL &lt;&lt; 53UL</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" prot="public">
+          <name>PointSum</name>
+          <initializer>= 1UL &lt;&lt; 54UL</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="31" column="1" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="31" bodyend="111"/>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="31" column="1" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="31" bodyend="116"/>
       </memberdef>
       <memberdef kind="enum" id="dc/d5c/namespaceBrush_1ae591329af27c88b714d0f92b86276366" prot="public" static="no" strong="yes">
         <type>uint32_t</type>
@@ -776,7 +818,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="145" column="1" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="145" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="160" column="1" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="160" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d5c/namespaceBrush_1a03de66d0fd6edab4d8a8ab5281e74dc3" prot="public" static="no">
         <type>std::underlying_type_t&lt; <ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref> &gt;</type>
@@ -790,7 +832,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="114" column="1" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="114" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="119" column="1" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d5c/namespaceBrush_1a5b9f71c99a1fe42d359ae45033b58620" prot="public" static="no">
         <type>float</type>
@@ -865,7 +907,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="43" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="43" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="47" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d5c/namespaceBrush_1a805656a0582c2089b72626de22177962" prot="public" static="no">
         <templateparamlist>
@@ -884,7 +926,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="56" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="56" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="60" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="60" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d5c/namespaceBrush_1a554cee03a084c9eff5d9fc51ca09138a" prot="public" static="no">
         <templateparamlist>
@@ -911,7 +953,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="157" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="157" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="161" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="161" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d5c/namespaceBrush_1aa7f62d6842debd5e9ff4afabeb46111a" prot="public" static="no">
         <templateparamlist>
@@ -938,7 +980,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="187" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="187" bodyend="-1"/>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="205" column="1" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="205" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="dc/d5c/namespaceBrush_1a1c0079df772d6e050857327591514810" prot="public" static="no">
         <type>Eigen::Array&lt; bool, Eigen::Dynamic, 1 &gt;</type>
@@ -1372,11 +1414,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/data/data.cpp" line="14" column="6" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="14" bodyend="33" declfile="/home/runner/work/brush/brush/src/data/data.h" declline="23" declcolumn="13"/>
-        <referencedby refid="de/d6b/structfmt_1_1formatter_3_01Brush_1_1DataType_01_4_1a6452cbf0c4b7b6e338b6cc06528fbb82" compoundref="d2/dbd/data_8h" startline="322" endline="324">fmt::formatter&lt; Brush::DataType &gt;::format</referencedby>
-        <referencedby refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a936cf115e4d95aed91817fcf1bb9c084" compoundref="d7/de0/operator_8h" startline="316" endline="328">Brush::Operator&lt; NodeType::Terminal, S, Fit &gt;::get</referencedby>
-        <referencedby refid="d9/d1c/namespaceBrush_1_1Data_1ad1be6b37dda8f94db59996bc060e5e2e" compoundref="da/dc9/data_8cpp" startline="686" endline="690">Brush::Data::operator&lt;&lt;</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="355" endline="511">Brush::SearchSpace::PTC2</referencedby>
-        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="108">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
+        <referencedby refid="de/d6b/structfmt_1_1formatter_3_01Brush_1_1DataType_01_4_1a6452cbf0c4b7b6e338b6cc06528fbb82" compoundref="d2/dbd/data_8h" startline="326" endline="328">fmt::formatter&lt; Brush::DataType &gt;::format</referencedby>
+        <referencedby refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a936cf115e4d95aed91817fcf1bb9c084" compoundref="d7/de0/operator_8h" startline="471" endline="483">Brush::Operator&lt; NodeType::Terminal, S, Fit &gt;::get</referencedby>
+        <referencedby refid="d9/d1c/namespaceBrush_1_1Data_1ad1be6b37dda8f94db59996bc060e5e2e" compoundref="da/dc9/data_8cpp" startline="698" endline="702">Brush::Data::operator&lt;&lt;</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="359" endline="515">Brush::SearchSpace::PTC2</referencedby>
+        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="143">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1ae8e6a6b88349644cf160c63559cddd9c" prot="public" static="no" mutable="no">
         <type><ref refid="d9/d28/classmap" kindref="compound">map</ref>&lt; <ref refid="d5/d92/classstring" kindref="compound">string</ref>, <ref refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5f" kindref="member">DataType</ref> &gt;</type>
@@ -1392,7 +1434,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/data/data.cpp" line="34" column="5" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="34" bodyend="-1" declfile="/home/runner/work/brush/brush/src/data/data.h" declline="24" declcolumn="13"/>
-        <referencedby refid="d9/d1c/namespaceBrush_1_1Data_1a82683b7af172813488ef4db81905de67" compoundref="da/dc9/data_8cpp" startline="71" endline="125">Brush::Data::check_type</referencedby>
+        <referencedby refid="d9/d1c/namespaceBrush_1_1Data_1a82683b7af172813488ef4db81905de67" compoundref="da/dc9/data_8cpp" startline="79" endline="133">Brush::Data::check_type</referencedby>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1ac3ce3882d87416154925fcc5031fc2bc" prot="public" static="no" mutable="no">
         <type>const <ref refid="d9/d28/classmap" kindref="compound">map</ref>&lt; <ref refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5f" kindref="member">DataType</ref>, std::type_index &gt;</type>
@@ -1417,7 +1459,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.cpp" line="36" column="12" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="36" bodyend="46" declfile="/home/runner/work/brush/brush/src/data/data.h" declline="314" declcolumn="19"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.cpp" line="36" column="12" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="36" bodyend="46" declfile="/home/runner/work/brush/brush/src/data/data.h" declline="318" declcolumn="19"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1ad90f755a36fec02b0be6867f5321e77e" prot="public" static="no" mutable="no">
         <type><ref refid="d9/d28/classmap" kindref="compound">map</ref>&lt; std::type_index, <ref refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5f" kindref="member">DataType</ref> &gt;</type>
@@ -1432,7 +1474,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/data/data.cpp" line="47" column="5" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="47" bodyend="-1" declfile="/home/runner/work/brush/brush/src/data/data.h" declline="315" declcolumn="13"/>
+        <location file="/home/runner/work/brush/brush/src/data/data.cpp" line="47" column="5" bodyfile="/home/runner/work/brush/brush/src/data/data.cpp" bodystart="47" bodyend="-1" declfile="/home/runner/work/brush/brush/src/data/data.h" declline="319" declcolumn="13"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1a6c9a5070ffbcf71c795073cbb2a88964" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -1453,7 +1495,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/init.h" line="72" column="33" bodyfile="/home/runner/work/brush/brush/src/init.h" bodystart="72" bodyend="-1"/>
-        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1afa676d96150281b2384a07e4a3fcc352" compoundref="da/dc9/data_8cpp" startline="139" endline="182">Brush::Data::Dataset::operator()</referencedby>
+        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1afa676d96150281b2384a07e4a3fcc352" compoundref="da/dc9/data_8cpp" startline="147" endline="194">Brush::Data::Dataset::operator()</referencedby>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1ab00cdf5cac845f372ec06d02f7a316b5" prot="public" static="no" mutable="no">
         <type><ref refid="d3/da8/structBrush_1_1DispatchTable" kindref="compound">DispatchTable</ref>&lt; true &gt;</type>
@@ -1467,7 +1509,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" line="5" column="19" bodyfile="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" bodystart="5" bodyend="-1" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="200" declcolumn="22"/>
+        <location file="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" line="5" column="19" bodyfile="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" bodystart="5" bodyend="-1" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="223" declcolumn="22"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1a175d0497be0c922c453075fed37ecec0" prot="public" static="no" mutable="no">
         <type><ref refid="d3/da8/structBrush_1_1DispatchTable" kindref="compound">DispatchTable</ref>&lt; false &gt;</type>
@@ -1481,7 +1523,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" line="6" column="19" bodyfile="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" bodystart="6" bodyend="-1" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="201" declcolumn="22"/>
+        <location file="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" line="6" column="19" bodyfile="/home/runner/work/brush/brush/src/program/dispatch_table.cpp" bodystart="6" bodyend="-1" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="224" declcolumn="22"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1a37e6a93b6978c3a875d719972ae1736a" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -1528,7 +1570,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.cpp" line="5" column="10" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.cpp" bodystart="5" bodyend="79" declfile="/home/runner/work/brush/brush/src/program/nodetype.h" declline="161" declcolumn="17"/>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.cpp" line="5" column="10" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.cpp" bodystart="5" bodyend="83" declfile="/home/runner/work/brush/brush/src/program/nodetype.h" declline="163" declcolumn="17"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1abfd0b15e0aacec494262585ad04fd79b" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref>, std::string &gt;</type>
@@ -1543,12 +1585,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.cpp" line="81" column="10" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.cpp" bodystart="81" bodyend="-1" declfile="/home/runner/work/brush/brush/src/program/nodetype.h" declline="162" declcolumn="17"/>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a4a255b2a600b65c33dc7dad6dd6a4614" compoundref="d9/d99/search__space_8h" startline="678" endline="699">Brush::SearchSpace::AddNode</referencedby>
-        <referencedby refid="d4/d42/structfmt_1_1formatter_3_01Brush_1_1NodeType_01_4_1a66499c22826759622fa847c796886088" compoundref="de/d26/nodetype_8h" startline="249" endline="251">fmt::formatter&lt; Brush::NodeType &gt;::format</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="308" endline="398">from_json</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="326">Brush::SearchSpace::init</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1af8165ac09c39eec3e5aa6e2d925b8104" compoundref="d9/d99/search__space_8h" startline="710" endline="731">Brush::SearchSpace::MakeNodes</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.cpp" line="85" column="10" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.cpp" bodystart="85" bodyend="-1" declfile="/home/runner/work/brush/brush/src/program/nodetype.h" declline="164" declcolumn="17"/>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a4a255b2a600b65c33dc7dad6dd6a4614" compoundref="d9/d99/search__space_8h" startline="678" endline="702">Brush::SearchSpace::AddNode</referencedby>
+        <referencedby refid="d4/d42/structfmt_1_1formatter_3_01Brush_1_1NodeType_01_4_1a66499c22826759622fa847c796886088" compoundref="de/d26/nodetype_8h" startline="255" endline="257">fmt::formatter&lt; Brush::NodeType &gt;::format</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="342" endline="469">from_json</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="330">Brush::SearchSpace::init</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1af8165ac09c39eec3e5aa6e2d925b8104" compoundref="d9/d99/search__space_8h" startline="713" endline="734">Brush::SearchSpace::MakeNodes</referencedby>
         <referencedby refid="d1/d3a/structBrush_1_1Node_1a62f7ba79b38e86e54488e5dd9a6bdc93" compoundref="d1/d77/node_8h" startline="166" endline="177">Brush::Node::Node</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a613f142cf27eb135a3eb1ba07bbfaffc" compoundref="d7/d70/node_8cpp" startline="5" endline="10">operator&lt;&lt;</referencedby>
         <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad4038e403c29e3823739d52ea9f15add" compoundref="d4/d1f/variation_8h" startline="70" endline="76">Brush::Var::Variation&lt; T &gt;::terminal_arm</referencedby>
@@ -1567,6 +1609,36 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="30" column="25" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="dc/d5c/namespaceBrush_1ac499202f74378a7a2725a8acc354d9d5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t Brush::MAX_BOOLEAN_GROUP_ARGS</definition>
+        <argsstring></argsstring>
+        <name>MAX_BOOLEAN_GROUP_ARGS</name>
+        <qualifiedname>Brush::MAX_BOOLEAN_GROUP_ARGS</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="33" column="25" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="dc/d5c/namespaceBrush_1ae005652b6946457e87f8246323cd6c5e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t Brush::MAX_POINT_SUM_ARGS</definition>
+        <argsstring></argsstring>
+        <name>MAX_POINT_SUM_ARGS</name>
+        <qualifiedname>Brush::MAX_POINT_SUM_ARGS</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="34" column="25" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="34" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="dc/d5c/namespaceBrush_1a96ba9dd2b16a0a3b8f63eeacf7f55a7c" prot="public" static="yes" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -1721,9 +1793,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/vary/search_space.h" line="856" column="20" declfile="/home/runner/work/brush/brush/src/vary/search_space.h" declline="856" declcolumn="20"/>
+        <location file="/home/runner/work/brush/brush/src/vary/search_space.h" line="883" column="20" declfile="/home/runner/work/brush/brush/src/vary/search_space.h" declline="883" declcolumn="20"/>
         <referencedby refid="d0/d94/bind__search__space_8cpp_1a5dd9aae5c3af6fab760233deca1956cd" compoundref="d0/d94/bind__search__space_8cpp" startline="10" endline="51">bind_search_space</referencedby>
-        <referencedby refid="d7/de7/structfmt_1_1formatter_3_01Brush_1_1SearchSpace_01_4_1a742f0a2c0d464dabc476bb1ccec27ddb" compoundref="d9/d99/search__space_8h" startline="864" endline="867">fmt::formatter&lt; Brush::SearchSpace &gt;::format</referencedby>
+        <referencedby refid="d7/de7/structfmt_1_1formatter_3_01Brush_1_1SearchSpace_01_4_1a742f0a2c0d464dabc476bb1ccec27ddb" compoundref="d9/d99/search__space_8h" startline="891" endline="894">fmt::formatter&lt; Brush::SearchSpace &gt;::format</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -1861,13 +1933,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/engine.h" line="191" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="191" declcolumn="1"/>
+        <location file="/home/runner/work/brush/brush/src/engine.h" line="192" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="192" declcolumn="1"/>
         <references refid="dc/d5c/namespaceBrush_1a2b2ffd06833f1e9ee57cfd689acfcc6d">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</references>
         <referencedby refid="dc/d5c/namespaceBrush_1a78f7f19a49bc1a818f29602b1773acc4">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1aec1262548f3c9b2aa988c8705575885c">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a2b2ffd06833f1e9ee57cfd689acfcc6d">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a58948e8e175aae197197ef454a3a9e13">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a47214a87c664b933f4f44f7b7e783716">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a78f7f19a49bc1a818f29602b1773acc4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -1902,7 +1973,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/engine.h" line="192" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="192" declcolumn="1"/>
+        <location file="/home/runner/work/brush/brush/src/engine.h" line="193" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="193" declcolumn="1"/>
         <references refid="dc/d5c/namespaceBrush_1a2b2ffd06833f1e9ee57cfd689acfcc6d">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1aec1262548f3c9b2aa988c8705575885c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -1938,7 +2009,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/engine.h" line="193" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="193" declcolumn="1"/>
+        <location file="/home/runner/work/brush/brush/src/engine.h" line="194" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="194" declcolumn="1"/>
         <references refid="dc/d5c/namespaceBrush_1a2b2ffd06833f1e9ee57cfd689acfcc6d">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a58948e8e175aae197197ef454a3a9e13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -1974,7 +2045,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/engine.h" line="194" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="194" declcolumn="1"/>
+        <location file="/home/runner/work/brush/brush/src/engine.h" line="195" column="1" declfile="/home/runner/work/brush/brush/src/engine.h" declline="195" declcolumn="1"/>
         <references refid="dc/d5c/namespaceBrush_1a2b2ffd06833f1e9ee57cfd689acfcc6d">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a8cfe33753dda03e1480fdcbe62e1885d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2018,11 +2089,12 @@
         <references refid="d6/dd0/structBrush_1_1Fitness_1a853380ca80adf2ab47bc8d2fc34b09b4" compoundref="dc/d7a/fitness_8h" startline="53">Brush::Fitness::values</references>
         <references refid="d6/dd0/structBrush_1_1Fitness_1a1207d03059fa2d786e983270388b1f16" compoundref="dc/d7a/fitness_8h" startline="54" endline="54">Brush::Fitness::weights</references>
         <references refid="d6/dd0/structBrush_1_1Fitness_1a972dd960fd7c2a68449827ec987d0671" compoundref="dc/d7a/fitness_8h" startline="57" endline="57">Brush::Fitness::wvalues</references>
-        <referencedby refid="d0/d75/classBrush_1_1Engine_1a8bb4aef355347af91f98f35a42fce5c9" compoundref="da/d5c/engine_8cpp" startline="381" endline="391">Brush::Engine&lt; T &gt;::get_archive_as_json</referencedby>
-        <referencedby refid="d0/d75/classBrush_1_1Engine_1ac1fb4a26cd18f8addacf93d4b0bea020" compoundref="da/d5c/engine_8cpp" startline="396" endline="415">Brush::Engine&lt; T &gt;::get_population_as_json</referencedby>
+        <referencedby refid="d0/d75/classBrush_1_1Engine_1a8bb4aef355347af91f98f35a42fce5c9" compoundref="da/d5c/engine_8cpp" startline="390" endline="400">Brush::Engine&lt; T &gt;::get_archive_as_json</referencedby>
+        <referencedby refid="d0/d75/classBrush_1_1Engine_1ac1fb4a26cd18f8addacf93d4b0bea020" compoundref="da/d5c/engine_8cpp" startline="405" endline="424">Brush::Engine&lt; T &gt;::get_population_as_json</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a8cfe33753dda03e1480fdcbe62e1885d" compoundref="dc/d5c/fitness_8cpp" startline="6" endline="29">to_json</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a2277345e299e6d41c9573c59b32ad0aa" compoundref="d7/d70/node_8cpp" startline="122" endline="143">to_json</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ab70b101224f05ee7cb285e1212137053" compoundref="d1/dea/program_8h" startline="692" endline="695">to_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a2277345e299e6d41c9573c59b32ad0aa" compoundref="d7/d70/node_8cpp" startline="132" endline="158">to_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ab70b101224f05ee7cb285e1212137053" compoundref="d1/dea/program_8h" startline="793" endline="796">to_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a5d631cda41e01f134b4f7f023d1f3c7c" compoundref="da/d33/params_8h" startline="351" endline="359">to_json</referencedby>
         <referencedby refid="dd/d06/tree__node_8cpp_1a4b537f5026a687f8a9c19df48f05cf79" compoundref="dd/d06/tree__node_8cpp" startline="72" endline="80">to_json</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2067,133 +2139,25 @@
         <references refid="d6/dd0/structBrush_1_1Fitness_1a1207d03059fa2d786e983270388b1f16" compoundref="dc/d7a/fitness_8h" startline="54" endline="54">Brush::Fitness::weights</references>
         <references refid="d6/dd0/structBrush_1_1Fitness_1a972dd960fd7c2a68449827ec987d0671" compoundref="dc/d7a/fitness_8h" startline="57" endline="57">Brush::Fitness::wvalues</references>
         <referencedby refid="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" compoundref="dc/d5c/fitness_8cpp" startline="31" endline="52">from_json</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="308" endline="398">from_json</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a2360e8e22462df83dc799c8096ce5938" compoundref="d1/dea/program_8h" startline="698" endline="702">from_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="342" endline="469">from_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a2360e8e22462df83dc799c8096ce5938" compoundref="d1/dea/program_8h" startline="799" endline="803">from_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a505d9c0e9d80e1b3f3bceaaad5ed13af" compoundref="da/d33/params_8h" startline="360" endline="369">from_json</referencedby>
         <referencedby refid="dd/d06/tree__node_8cpp_1a3fc3c974a33ae40a1182f771a9a4c7d1" compoundref="dd/d06/tree__node_8cpp" startline="85" endline="103">from_json</referencedby>
-        <referencedby refid="d0/d75/classBrush_1_1Engine_1ae8b79f5ffa6323af3e7287c0a6005bec" compoundref="da/d5c/engine_8cpp" startline="447" endline="470">Brush::Engine&lt; T &gt;::set_population_from_json</referencedby>
+        <referencedby refid="d0/d75/classBrush_1_1Engine_1ae8b79f5ffa6323af3e7287c0a6005bec" compoundref="da/d5c/engine_8cpp" startline="456" endline="479">Brush::Engine&lt; T &gt;::set_population_from_json</referencedby>
       </memberdef>
-      <memberdef kind="function" id="dc/d5c/namespaceBrush_1a47214a87c664b933f4f44f7b7e783716" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>Brush::NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</definition>
-        <argsstring>(Parameters, random_state, verbosity, mode, current_gen, pop_size, max_gens, max_stall, max_time, max_depth, max_size, objectives, bandit, sel, surv, functions, num_islands, constants_simplification, inexact_simplification, mutation_probs, cx_prob, mig_prob, scorer, classes, class_weights, sample_weights, classification, n_classes, start_from_decision_trees, shuffle_split, validation_size, feature_names, feature_types, batch_size, weights_init, load_population, save_population, logfile, n_jobs)</argsstring>
-        <name>NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</name>
-        <qualifiedname>Brush::NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</qualifiedname>
+      <memberdef kind="function" id="dc/d5c/namespaceBrush_1a5d631cda41e01f134b4f7f023d1f3c7c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Brush::to_json</definition>
+        <argsstring>(nlohmann::json &amp;nlohmann_json_j, const Parameters &amp;nlohmann_json_t)</argsstring>
+        <name>to_json</name>
+        <qualifiedname>Brush::to_json</qualifiedname>
         <param>
-          <type><ref refid="de/deb/structBrush_1_1Parameters" kindref="compound">Parameters</ref></type>
+          <type>nlohmann::json &amp;</type>
+          <declname>nlohmann_json_j</declname>
         </param>
         <param>
-          <type>random_state</type>
-        </param>
-        <param>
-          <type>verbosity</type>
-        </param>
-        <param>
-          <type>mode</type>
-        </param>
-        <param>
-          <type>current_gen</type>
-        </param>
-        <param>
-          <type>pop_size</type>
-        </param>
-        <param>
-          <type>max_gens</type>
-        </param>
-        <param>
-          <type>max_stall</type>
-        </param>
-        <param>
-          <type>max_time</type>
-        </param>
-        <param>
-          <type>max_depth</type>
-        </param>
-        <param>
-          <type>max_size</type>
-        </param>
-        <param>
-          <type>objectives</type>
-        </param>
-        <param>
-          <type>bandit</type>
-        </param>
-        <param>
-          <type>sel</type>
-        </param>
-        <param>
-          <type>surv</type>
-        </param>
-        <param>
-          <type>functions</type>
-        </param>
-        <param>
-          <type>num_islands</type>
-        </param>
-        <param>
-          <type>constants_simplification</type>
-        </param>
-        <param>
-          <type>inexact_simplification</type>
-        </param>
-        <param>
-          <type>mutation_probs</type>
-        </param>
-        <param>
-          <type>cx_prob</type>
-        </param>
-        <param>
-          <type>mig_prob</type>
-        </param>
-        <param>
-          <type>scorer</type>
-        </param>
-        <param>
-          <type>classes</type>
-        </param>
-        <param>
-          <type>class_weights</type>
-        </param>
-        <param>
-          <type>sample_weights</type>
-        </param>
-        <param>
-          <type>classification</type>
-        </param>
-        <param>
-          <type>n_classes</type>
-        </param>
-        <param>
-          <type>start_from_decision_trees</type>
-        </param>
-        <param>
-          <type>shuffle_split</type>
-        </param>
-        <param>
-          <type>validation_size</type>
-        </param>
-        <param>
-          <type>feature_names</type>
-        </param>
-        <param>
-          <type>feature_types</type>
-        </param>
-        <param>
-          <type>batch_size</type>
-        </param>
-        <param>
-          <type>weights_init</type>
-        </param>
-        <param>
-          <type>load_population</type>
-        </param>
-        <param>
-          <type>save_population</type>
-        </param>
-        <param>
-          <type>logfile</type>
-        </param>
-        <param>
-          <type>n_jobs</type>
+          <type>const <ref refid="de/deb/structBrush_1_1Parameters" kindref="compound">Parameters</ref> &amp;</type>
+          <declname>nlohmann_json_t</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -2201,8 +2165,44 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/params.h" line="272" column="1" declfile="/home/runner/work/brush/brush/src/params.h" declline="272" declcolumn="1"/>
-        <references refid="dc/d5c/namespaceBrush_1a2b2ffd06833f1e9ee57cfd689acfcc6d">NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</references>
+        <location file="/home/runner/work/brush/brush/src/params.h" line="351" column="13" bodyfile="/home/runner/work/brush/brush/src/params.h" bodystart="351" bodyend="359"/>
+        <references refid="da/d33/params_8h_1a2ceac54c2efe1c2e51e59150eb5162ca" compoundref="da/d33/params_8h" startline="311" endline="349">BRUSH_PARAMETER_FIELDS</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a59abfa66de5d17dcaf8dba17dc252a7f" compoundref="da/d33/params_8h" startline="29">Brush::Parameters::multiclf_root</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1aaffd16df2f31d244d3836a4f157f6383" compoundref="da/d33/params_8h" startline="33">Brush::Parameters::optimizer_max_iterations</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a10079dd6a687a8a88295910d10de3cda" compoundref="da/d33/params_8h" startline="32">Brush::Parameters::point_sum_max_abs</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a3df9dea774979197d43d0bc0415a7ac6" compoundref="da/d33/params_8h" startline="31">Brush::Parameters::point_sum_terms</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a1c85c6f1d90dcfea698a361e45a2d1d2" compoundref="da/d33/params_8h" startline="30">Brush::Parameters::regression_root</references>
+        <references refid="dc/d5c/namespaceBrush_1a8cfe33753dda03e1480fdcbe62e1885d" compoundref="dc/d5c/fitness_8cpp" startline="6" endline="29">to_json</references>
+      </memberdef>
+      <memberdef kind="function" id="dc/d5c/namespaceBrush_1a505d9c0e9d80e1b3f3bceaaad5ed13af" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Brush::from_json</definition>
+        <argsstring>(const nlohmann::json &amp;nlohmann_json_j, Parameters &amp;nlohmann_json_t)</argsstring>
+        <name>from_json</name>
+        <qualifiedname>Brush::from_json</qualifiedname>
+        <param>
+          <type>const nlohmann::json &amp;</type>
+          <declname>nlohmann_json_j</declname>
+        </param>
+        <param>
+          <type><ref refid="de/deb/structBrush_1_1Parameters" kindref="compound">Parameters</ref> &amp;</type>
+          <declname>nlohmann_json_t</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/params.h" line="360" column="13" bodyfile="/home/runner/work/brush/brush/src/params.h" bodystart="360" bodyend="369"/>
+        <references refid="da/d33/params_8h_1a2ceac54c2efe1c2e51e59150eb5162ca" compoundref="da/d33/params_8h" startline="311" endline="349">BRUSH_PARAMETER_FIELDS</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a983944582dc3563c173a73b096a34480" compoundref="da/d33/params_8h" startline="22">Brush::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS</references>
+        <references refid="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" compoundref="dc/d5c/fitness_8cpp" startline="31" endline="52">from_json</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1aa8d04314301dd20dca7eea0d80b38b51" compoundref="da/d33/params_8h" startline="119" endline="123">Brush::Parameters::set_multiclf_root</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a6509c74b1a7e2a2c6dbb864e1373f7d2" compoundref="da/d33/params_8h" startline="145" endline="149">Brush::Parameters::set_optimizer_max_iterations</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a9d040334c827da6618baf29133863ca8" compoundref="da/d33/params_8h" startline="138" endline="142">Brush::Parameters::set_point_sum_max_abs</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1ae5c7986fcc29c78b044d0fb646815665" compoundref="da/d33/params_8h" startline="132" endline="136">Brush::Parameters::set_point_sum_terms</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1a294b72358fb6cfb1ca112ac57ad2506a" compoundref="da/d33/params_8h" startline="126" endline="130">Brush::Parameters::set_regression_root</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2249,12 +2249,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="421" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="421" bodyend="425" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="29" declcolumn="3"/>
-        <references refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" compoundref="d7/de0/operator_8h" startline="421" endline="425">DispatchOp</references>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="672" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="672" bodyend="676" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="29" declcolumn="3"/>
+        <references refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" compoundref="d7/de0/operator_8h" startline="672" endline="676">DispatchOp</references>
         <references refid="dc/d31/structBrush_1_1Operator_1aba9d2e5e3b7c017af6483cfc7eee02bb" compoundref="d7/de0/operator_8h" startline="237" endline="253">Brush::Operator&lt; NT, S, Fit, E &gt;::eval</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a02bcd61ef8c59e49c6e62f6893ba981c" compoundref="d7/de0/operator_8h" startline="428" endline="432">DispatchOp</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" compoundref="d7/de0/operator_8h" startline="421" endline="425">DispatchOp</referencedby>
-        <referencedby refid="d3/da8/structBrush_1_1DispatchTable_1a18c6366cbcd3c590466a319f41173a42" compoundref="df/d61/dispatch__table_8h" startline="111" endline="119">Brush::DispatchTable&lt; Fit &gt;::MakeCallable</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a02bcd61ef8c59e49c6e62f6893ba981c" compoundref="d7/de0/operator_8h" startline="679" endline="683">DispatchOp</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" compoundref="d7/de0/operator_8h" startline="672" endline="676">DispatchOp</referencedby>
+        <referencedby refid="d3/da8/structBrush_1_1DispatchTable_1a18c6366cbcd3c590466a319f41173a42" compoundref="df/d61/dispatch__table_8h" startline="116" endline="124">Brush::DispatchTable&lt; Fit &gt;::MakeCallable</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a02bcd61ef8c59e49c6e62f6893ba981c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2298,8 +2298,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="428" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="428" bodyend="432" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="31" declcolumn="3"/>
-        <references refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" compoundref="d7/de0/operator_8h" startline="421" endline="425">DispatchOp</references>
+        <location file="/home/runner/work/brush/brush/src/program/operator.h" line="679" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="679" bodyend="683" declfile="/home/runner/work/brush/brush/src/program/dispatch_table.h" declline="31" declcolumn="3"/>
+        <references refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" compoundref="d7/de0/operator_8h" startline="672" endline="676">DispatchOp</references>
         <references refid="dc/d31/structBrush_1_1Operator_1aba9d2e5e3b7c017af6483cfc7eee02bb" compoundref="d7/de0/operator_8h" startline="237" endline="253">Brush::Operator&lt; NT, S, Fit, E &gt;::eval</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a613f142cf27eb135a3eb1ba07bbfaffc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2322,8 +2322,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="5" column="1" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="5" bodyend="10" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="419" declcolumn="1"/>
-        <references refid="dc/d5c/namespaceBrush_1abfd0b15e0aacec494262585ad04fd79b" compoundref="df/dfe/nodetype_8cpp" startline="81">NodeTypeName</references>
+        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="5" column="1" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="5" bodyend="10" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="473" declcolumn="1"/>
+        <references refid="dc/d5c/namespaceBrush_1abfd0b15e0aacec494262585ad04fd79b" compoundref="df/dfe/nodetype_8cpp" startline="85">NodeTypeName</references>
         <references refid="dc/d5c/namespaceBrush_1a01fb70aacb9cbd44254dbed1a2cbba39">operator&lt;&lt;</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a9f9e092d833b2604cd38086f8b344a10" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2346,8 +2346,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="12" column="1" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="12" bodyend="16" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="418" declcolumn="1"/>
-        <references refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" compoundref="d7/d70/node_8cpp" startline="20" endline="55">Brush::Node::get_name</references>
+        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="12" column="1" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="12" bodyend="16" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="472" declcolumn="1"/>
+        <references refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" compoundref="d7/d70/node_8cpp" startline="20" endline="59">Brush::Node::get_name</references>
         <references refid="dc/d5c/namespaceBrush_1a01fb70aacb9cbd44254dbed1a2cbba39">operator&lt;&lt;</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a2277345e299e6d41c9573c59b32ad0aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -2370,19 +2370,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="122" column="6" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="122" bodyend="143" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="422" declcolumn="6"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="132" column="6" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="132" bodyend="158" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="476" declcolumn="6"/>
         <references refid="d1/d3a/structBrush_1_1Node_1a237b9208864ace5209edca01623f6b1e" compoundref="d1/d77/node_8h" startline="113">Brush::Node::arg_types</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1a85a62efd4f1f99fa45eb52e4c0a1a26f" compoundref="d1/d77/node_8h" startline="302" endline="302">Brush::Node::get_feature</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1a5d3a467bbb0b2fa914594c735579926d" compoundref="d1/d77/node_8h" startline="305" endline="305">Brush::Node::get_feature_type</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a85a62efd4f1f99fa45eb52e4c0a1a26f" compoundref="d1/d77/node_8h" startline="339" endline="339">Brush::Node::get_feature</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a5d3a467bbb0b2fa914594c735579926d" compoundref="d1/d77/node_8h" startline="342" endline="342">Brush::Node::get_feature_type</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab72b791f57011a032c6c89238db85845" compoundref="d1/d77/node_8h" startline="130">Brush::Node::is_weighted</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ad6b3fd4a54c813d066370defc8a85af1" compoundref="d1/d77/node_8h" startline="106">Brush::Node::name</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab733af56b9801fef4586cbe44f3f1243" compoundref="d1/d77/node_8h" startline="126">Brush::Node::node_is_fixed</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a522791afe93c92442564356ff19ff55a" compoundref="d1/d77/node_8h" startline="108">Brush::Node::node_type</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a1f6db314659bad055b65a37db409909d" compoundref="d1/d77/node_8h" startline="373">Brush::Node::point_bias</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a6c6be2e46e6f2cef74579791d5362a4f" compoundref="d1/d77/node_8h" startline="372">Brush::Node::point_coefficients</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1ad14be2dd6522ca0f6992669c944ce611" compoundref="d1/d77/node_8h" startline="374">Brush::Node::point_max_abs</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" compoundref="de/d26/nodetype_8h" startline="114">PointSum</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a9f5b2e34d8ba752e0f6bffebec8afdc0" compoundref="d1/d77/node_8h" startline="133">Brush::Node::prob_change</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a65b283648fe779d81ac11f9e4714d920" compoundref="d1/d77/node_8h" startline="111">Brush::Node::ret_type</references>
         <references refid="d1/d3a/structBrush_1_1Node_1aed6c2af0fae3dd8e5a8aa2fab77479fd" compoundref="d1/d77/node_8h" startline="117">Brush::Node::sig_dual_hash</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a889e0361b55a63a4510a3edabd2fa57c" compoundref="d1/d77/node_8h" startline="115">Brush::Node::sig_hash</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3" compoundref="d1/d77/node_8h" startline="331">Brush::Node::split_categories</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3" compoundref="d1/d77/node_8h" startline="368">Brush::Node::split_categories</references>
         <references refid="dc/d5c/namespaceBrush_1a8cfe33753dda03e1480fdcbe62e1885d" compoundref="dc/d5c/fitness_8cpp" startline="6" endline="29">to_json</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab719e64b13753515be49327d98bf2224" compoundref="d1/d77/node_8h" startline="136">Brush::Node::W</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a3d66063391a65a329ae0c27534d884d5" compoundref="d1/d77/node_8h" startline="128">Brush::Node::weight_is_fixed</references>
@@ -2403,12 +2407,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="146" column="6" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="146" bodyend="306"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="161" column="6" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="161" bodyend="340"/>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a1e34af023adeb7d5f484f8eb4b9826b6" compoundref="de/d26/nodetype_8h" startline="34">Abs</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed4629033ecb516ed7d1536e162030bb" compoundref="de/d26/nodetype_8h" startline="35">Acos</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aec211f7c20af43e742bf2570c3cb84f9" compoundref="de/d26/nodetype_8h" startline="73">Add</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a7bfcadb5535fe8aad5032762b7bfe159" compoundref="de/d26/nodetype_8h" startline="57">After</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ac33315685a0cba3ce53be378b3c7874b" compoundref="de/d26/nodetype_8h" startline="84">And</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a237b9208864ace5209edca01623f6b1e" compoundref="d1/d77/node_8h" startline="113">Brush::Node::arg_types</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a4766ad7b5b229c7c9a713faa05a2ef67" compoundref="de/d26/nodetype_8h" startline="102">ArgMax</references>
         <references refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5fa3c119844524e715e16e6c9b36e6516f0" compoundref="d9/d49/types_8h" startline="144">ArrayB</references>
         <references refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5fa2edbf6aa916089ab4f236b106fe413f3" compoundref="d9/d49/types_8h" startline="146">ArrayF</references>
@@ -2426,13 +2431,13 @@
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a6bff18384c86302924dc53ce5595a5ee" compoundref="de/d26/nodetype_8h" startline="58">During</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a0ccb67e7eaae09d9e4078d161eeca100" compoundref="de/d26/nodetype_8h" startline="90">Equals</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8acad39a154bffb61175f674d6eefaf6d0" compoundref="de/d26/nodetype_8h" startline="46">Exp</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1ac5f37d638625468ed68de599a2a7d968" compoundref="d1/d77/node_8h" startline="324">Brush::Node::feature</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1ac5f37d638625468ed68de599a2a7d968" compoundref="d1/d77/node_8h" startline="361">Brush::Node::feature</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8af3f6d0343d56ce88ce7958170ed05cb3" compoundref="de/d26/nodetype_8h" startline="45">Floor</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a5dabfebb89e6e45a8cf8573d92746ed3" compoundref="de/d26/nodetype_8h" startline="91">Geq</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1a5d3a467bbb0b2fa914594c735579926d" compoundref="d1/d77/node_8h" startline="305" endline="305">Brush::Node::get_feature_type</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a5d3a467bbb0b2fa914594c735579926d" compoundref="d1/d77/node_8h" startline="342" endline="342">Brush::Node::get_feature_type</references>
         <references refid="da/d41/error_8h_1aa4c550bcd71e4ec1c97b111e1360509a" compoundref="da/d41/error_8h" startline="27">HANDLE_ERROR_THROW</references>
-        <references refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="146" endline="306">init_node_with_default_signature</references>
-        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="338" endline="338">Is</references>
+        <references refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="161" endline="340">init_node_with_default_signature</references>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ace0be71e33226e4c1db2bcea5959f16b" compoundref="de/d26/nodetype_8h" startline="47">Log</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a03d80d06f1bae0730687cc7d5815fc3c" compoundref="de/d26/nodetype_8h" startline="49">Log1p</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a90cfc7b40a8a0ccaf1e7f2822f3970ec" compoundref="de/d26/nodetype_8h" startline="48">Logabs</references>
@@ -2446,8 +2451,11 @@
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aa74c05d080620f087c4e523977230666" compoundref="de/d26/nodetype_8h" startline="86">Not</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a4d83dec288ae3948fe9a8e21a3c3c734" compoundref="de/d26/nodetype_8h" startline="67">OffsetSum</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a3a2d5fe857d8f9541136a124c2edec6c" compoundref="de/d26/nodetype_8h" startline="85">Or</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a8959c8a2039bfe370961ba377cb2c431" compoundref="de/d26/nodetype_8h" startline="111">Ordimax</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a8be6d3e955290ee50c00a4bc92aa7749" compoundref="de/d26/nodetype_8h" startline="77">Pow</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a362a33c23b08e4a32a4ec53fbb82cccd" compoundref="de/d26/nodetype_8h" startline="65">Prod</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1af15748c6e5bcd10c5aa39976d2c79d1b" compoundref="d1/d77/node_8h" startline="189" endline="206">Brush::Node::set_boolean_group_arity</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a92172763a5373d4d334558212e575cb9" compoundref="d1/d77/node_8h" startline="208" endline="217">Brush::Node::set_point_sum_arity</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a24ab653c36833ab9cd301efe99b39d5f" compoundref="d1/d77/node_8h" startline="180" endline="187">Brush::Node::set_signature</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a0986d137604183312e6d3599578bc6cd" compoundref="de/d26/nodetype_8h" startline="40">Sin</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a98ed804abf4edd1f3be3fa894fa8cc3d" compoundref="de/d26/nodetype_8h" startline="41">Sinh</references>
@@ -2460,8 +2468,8 @@
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aa0ec87054b5e5b7847d0d8780a01a3d5" compoundref="de/d26/nodetype_8h" startline="66">Sum</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a1266b4e6f81e60733ec6c717e0181f60" compoundref="de/d26/nodetype_8h" startline="42">Tan</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8acc132a41cab5676334f353a22a0aa5c5" compoundref="de/d26/nodetype_8h" startline="43">Tanh</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="308" endline="398">from_json</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="146" endline="306">init_node_with_default_signature</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="342" endline="469">from_json</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="161" endline="340">init_node_with_default_signature</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2483,25 +2491,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="308" column="6" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="308" bodyend="398" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="421" declcolumn="6"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.cpp" line="342" column="6" bodyfile="/home/runner/work/brush/brush/src/program/node.cpp" bodystart="342" bodyend="469" declfile="/home/runner/work/brush/brush/src/program/node.h" declline="475" declcolumn="6"/>
         <references refid="d1/d3a/structBrush_1_1Node_1a237b9208864ace5209edca01623f6b1e" compoundref="d1/d77/node_8h" startline="113">Brush::Node::arg_types</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a0971012cfb2ae944f4bea0ea0dc9e5a3" compoundref="d1/d77/node_8h" startline="141">Brush::Node::center_op</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1ac5f37d638625468ed68de599a2a7d968" compoundref="d1/d77/node_8h" startline="324">Brush::Node::feature</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1a2875e5aa77054658c071f7b0d7103e68" compoundref="d1/d77/node_8h" startline="327">Brush::Node::feature_type</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1ac5f37d638625468ed68de599a2a7d968" compoundref="d1/d77/node_8h" startline="361">Brush::Node::feature</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a2875e5aa77054658c071f7b0d7103e68" compoundref="d1/d77/node_8h" startline="364">Brush::Node::feature_type</references>
         <references refid="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" compoundref="dc/d5c/fitness_8cpp" startline="31" endline="52">from_json</references>
         <references refid="da/d41/error_8h_1aa4c550bcd71e4ec1c97b111e1360509a" compoundref="da/d41/error_8h" startline="27">HANDLE_ERROR_THROW</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1a99e9db58c89646c630fb9d54b41ff2ba" compoundref="d1/d77/node_8h" startline="189" endline="209">Brush::Node::init</references>
-        <references refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="146" endline="306">init_node_with_default_signature</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a99e9db58c89646c630fb9d54b41ff2ba" compoundref="d1/d77/node_8h" startline="219" endline="239">Brush::Node::init</references>
+        <references refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="161" endline="340">init_node_with_default_signature</references>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab72b791f57011a032c6c89238db85845" compoundref="d1/d77/node_8h" startline="130">Brush::Node::is_weighted</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ad6b3fd4a54c813d066370defc8a85af1" compoundref="d1/d77/node_8h" startline="106">Brush::Node::name</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab733af56b9801fef4586cbe44f3f1243" compoundref="d1/d77/node_8h" startline="126">Brush::Node::node_is_fixed</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a522791afe93c92442564356ff19ff55a" compoundref="d1/d77/node_8h" startline="108">Brush::Node::node_type</references>
-        <references refid="dc/d5c/namespaceBrush_1abfd0b15e0aacec494262585ad04fd79b" compoundref="df/dfe/nodetype_8cpp" startline="81">NodeTypeName</references>
+        <references refid="dc/d5c/namespaceBrush_1abfd0b15e0aacec494262585ad04fd79b" compoundref="df/dfe/nodetype_8cpp" startline="85">NodeTypeName</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a1f6db314659bad055b65a37db409909d" compoundref="d1/d77/node_8h" startline="373">Brush::Node::point_bias</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a6c6be2e46e6f2cef74579791d5362a4f" compoundref="d1/d77/node_8h" startline="372">Brush::Node::point_coefficients</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1ad14be2dd6522ca0f6992669c944ce611" compoundref="d1/d77/node_8h" startline="374">Brush::Node::point_max_abs</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" compoundref="de/d26/nodetype_8h" startline="114">PointSum</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a9f5b2e34d8ba752e0f6bffebec8afdc0" compoundref="d1/d77/node_8h" startline="133">Brush::Node::prob_change</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a65b283648fe779d81ac11f9e4714d920" compoundref="d1/d77/node_8h" startline="111">Brush::Node::ret_type</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a92172763a5373d4d334558212e575cb9" compoundref="d1/d77/node_8h" startline="208" endline="217">Brush::Node::set_point_sum_arity</references>
         <references refid="d1/d3a/structBrush_1_1Node_1aed6c2af0fae3dd8e5a8aa2fab77479fd" compoundref="d1/d77/node_8h" startline="117">Brush::Node::sig_dual_hash</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a889e0361b55a63a4510a3edabd2fa57c" compoundref="d1/d77/node_8h" startline="115">Brush::Node::sig_hash</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3" compoundref="d1/d77/node_8h" startline="331">Brush::Node::split_categories</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3" compoundref="d1/d77/node_8h" startline="368">Brush::Node::split_categories</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab719e64b13753515be49327d98bf2224" compoundref="d1/d77/node_8h" startline="136">Brush::Node::W</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a3d66063391a65a329ae0c27534d884d5" compoundref="d1/d77/node_8h" startline="128">Brush::Node::weight_is_fixed</references>
       </memberdef>
@@ -2531,15 +2545,15 @@
         <location file="/home/runner/work/brush/brush/src/program/node.h" line="48" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="48" bodyend="48"/>
         <references refid="dc/d5c/namespaceBrush_1a14447d2f04191fa6607e02077a4137ea" compoundref="d1/d77/node_8h" startline="48" endline="48">Isnt</references>
         <referencedby refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a9e6645327d19f04e16025a61faaca021" compoundref="d1/db6/inexact_8h" startline="136" endline="159">Brush::Simpl::Inexact_simplifier::analyze_tree</referencedby>
-        <referencedby refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" compoundref="d1/dea/program_8h" startline="481" endline="657">Brush::Program&lt; PT::Regressor &gt;::get_dot_model</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" compoundref="d1/d77/node_8h" startline="359" endline="371">IsDifferentiable</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" compoundref="d1/dea/program_8h" startline="535" endline="748">Brush::Program&lt; PT::Regressor &gt;::get_dot_model</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" compoundref="d1/d77/node_8h" startline="404" endline="419">IsDifferentiable</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a14447d2f04191fa6607e02077a4137ea" compoundref="d1/d77/node_8h" startline="48" endline="48">Isnt</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ac47c0777f99875f50e193b67b691cbb0" compoundref="d1/d77/node_8h" startline="341" endline="341">Isnt</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ac47c0777f99875f50e193b67b691cbb0" compoundref="d1/d77/node_8h" startline="384" endline="384">Isnt</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" compoundref="d1/d77/node_8h" startline="51" endline="65">IsWeighable</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a8b19fac06df5a0722bdb46eb9b9e50d3" compoundref="d1/d77/node_8h" startline="66" endline="80">IsWeighable</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a8dc5b7550111d2207dd36c94e4cb17cb" compoundref="d1/d77/node_8h" startline="389" endline="404">IsWeighable</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="355" endline="511">Brush::SearchSpace::PTC2</referencedby>
-        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="108">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a8dc5b7550111d2207dd36c94e4cb17cb" compoundref="d1/d77/node_8h" startline="440" endline="458">IsWeighable</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="359" endline="515">Brush::SearchSpace::PTC2</referencedby>
+        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="143">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
         <referencedby refid="de/dc5/classBrush_1_1Simpl_1_1Inexact__simplifier_1a8f93b8df64e7a56cd45b235426a206f7" compoundref="d1/db6/inexact_8h" startline="163" endline="291">Brush::Simpl::Inexact_simplifier::simplify_tree</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -2576,22 +2590,23 @@
         <references refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5fa0018198fc700c7f206291c36ba182f97" compoundref="d9/d49/types_8h" startline="159">TimeSeriesBJet</references>
         <references refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5fa543c0044cb299cbc0e6a2b5c98fab6f8" compoundref="d9/d49/types_8h" startline="151">TimeSeriesI</references>
         <references refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5fa84c4cfe69dd755bfa4e2ec5e105a7cb7" compoundref="d9/d49/types_8h" startline="160">TimeSeriesIJet</references>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1acf7d5d1c0d6a102eec277180dce590fe" compoundref="d1/d64/variation_8cpp" startline="520" endline="632">Brush::Var::Variation&lt; T &gt;::cross</referencedby>
-        <referencedby refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" compoundref="d1/dea/program_8h" startline="481" endline="657">Brush::Program&lt; PT::Regressor &gt;::get_dot_model</referencedby>
-        <referencedby refid="d1/d3a/structBrush_1_1Node_1a8d884d5ad5f6825aa8f50039fb6baf9f" compoundref="d1/d77/node_8h" startline="312" endline="316">Brush::Node::get_is_weighted</referencedby>
-        <referencedby refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" compoundref="d7/d70/node_8cpp" startline="20" endline="55">Brush::Node::get_name</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="408" endline="416">HasOptimizableWeight</referencedby>
-        <referencedby refid="d1/d3a/structBrush_1_1Node_1a99e9db58c89646c630fb9d54b41ff2ba" compoundref="d1/d77/node_8h" startline="189" endline="209">Brush::Node::init</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1acf7d5d1c0d6a102eec277180dce590fe" compoundref="d1/d64/variation_8cpp" startline="597" endline="720">Brush::Var::Variation&lt; T &gt;::cross</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" compoundref="d1/dea/program_8h" startline="535" endline="748">Brush::Program&lt; PT::Regressor &gt;::get_dot_model</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1a8d884d5ad5f6825aa8f50039fb6baf9f" compoundref="d1/d77/node_8h" startline="349" endline="353">Brush::Node::get_is_weighted</referencedby>
+        <referencedby refid="db/d1f/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Node0d34d2b97afea7b3bb37b94bd97cbb86_1ad61ae990da0e9022f1845bf29faee632" compoundref="d7/de0/operator_8h" startline="238" endline="264">Brush::Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::SplitOn, NodeType::SplitBest &gt; &gt; &gt;::get_kids</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" compoundref="d7/d70/node_8cpp" startline="20" endline="59">Brush::Node::get_name</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="462" endline="470">HasOptimizableWeight</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1a99e9db58c89646c630fb9d54b41ff2ba" compoundref="d1/d77/node_8h" startline="219" endline="239">Brush::Node::init</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" compoundref="d1/d77/node_8h" startline="51" endline="65">IsWeighable</referencedby>
         <referencedby refid="dc/d5c/namespaceBrush_1a8b19fac06df5a0722bdb46eb9b9e50d3" compoundref="d1/d77/node_8h" startline="66" endline="80">IsWeighable</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a8dc5b7550111d2207dd36c94e4cb17cb" compoundref="d1/d77/node_8h" startline="389" endline="404">IsWeighable</referencedby>
-        <referencedby refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1aaa101fe46df8956064964b7f464c2171" compoundref="d1/d64/variation_8cpp" startline="178" endline="250">Brush::Var::InsertMutation::mutate</referencedby>
-        <referencedby refid="d4/d46/classBrush_1_1Var_1_1PointMutation_1a7b7a8dbc76f494d511f4a7be9fa7ebe4" compoundref="d1/d64/variation_8cpp" startline="107" endline="133">Brush::Var::PointMutation::mutate</referencedby>
-        <referencedby refid="de/d23/classBrush_1_1Var_1_1SubtreeMutation_1af9c010fdbdd1049e2df276f7e08340dc" compoundref="d1/d64/variation_8cpp" startline="442" endline="493">Brush::Var::SubtreeMutation::mutate</referencedby>
-        <referencedby refid="d2/d1a/classBrush_1_1Var_1_1ToggleWeightOnMutation_1a2ecf70886b1561e4cb5e2ccbab014c66" compoundref="d1/d64/variation_8cpp" startline="350" endline="360">Brush::Var::ToggleWeightOnMutation::mutate</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="355" endline="511">Brush::SearchSpace::PTC2</referencedby>
-        <referencedby refid="d1/d3a/structBrush_1_1Node_1a70fb9b583f72b67f6c24c2bbaae55267" compoundref="d1/d77/node_8h" startline="317" endline="320">Brush::Node::set_is_weighted</referencedby>
-        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="108">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a8dc5b7550111d2207dd36c94e4cb17cb" compoundref="d1/d77/node_8h" startline="440" endline="458">IsWeighable</referencedby>
+        <referencedby refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1aaa101fe46df8956064964b7f464c2171" compoundref="d1/d64/variation_8cpp" startline="193" endline="300">Brush::Var::InsertMutation::mutate</referencedby>
+        <referencedby refid="d4/d46/classBrush_1_1Var_1_1PointMutation_1a7b7a8dbc76f494d511f4a7be9fa7ebe4" compoundref="d1/d64/variation_8cpp" startline="122" endline="148">Brush::Var::PointMutation::mutate</referencedby>
+        <referencedby refid="de/d23/classBrush_1_1Var_1_1SubtreeMutation_1af9c010fdbdd1049e2df276f7e08340dc" compoundref="d1/d64/variation_8cpp" startline="519" endline="570">Brush::Var::SubtreeMutation::mutate</referencedby>
+        <referencedby refid="d2/d1a/classBrush_1_1Var_1_1ToggleWeightOnMutation_1a2ecf70886b1561e4cb5e2ccbab014c66" compoundref="d1/d64/variation_8cpp" startline="427" endline="437">Brush::Var::ToggleWeightOnMutation::mutate</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="359" endline="515">Brush::SearchSpace::PTC2</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1a70fb9b583f72b67f6c24c2bbaae55267" compoundref="d1/d77/node_8h" startline="354" endline="357">Brush::Node::set_is_weighted</referencedby>
+        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="143">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a8b19fac06df5a0722bdb46eb9b9e50d3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -2648,23 +2663,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="338" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="338" bodyend="338"/>
-        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="338" endline="338">Is</references>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a4a255b2a600b65c33dc7dad6dd6a4614" compoundref="d9/d99/search__space_8h" startline="678" endline="699">Brush::SearchSpace::AddNode</referencedby>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1aee4d051cf57caab64e694bdb70622913" compoundref="d4/d1f/variation_8h" startline="528" endline="558">Brush::Var::Variation&lt; T &gt;::bandit_get_node_like</referencedby>
-        <referencedby refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" compoundref="d1/dea/program_8h" startline="481" endline="657">Brush::Program&lt; PT::Regressor &gt;::get_dot_model</referencedby>
-        <referencedby refid="d1/d3a/structBrush_1_1Node_1af621eb9463a3ed3434841565a849c03b" compoundref="d7/d70/node_8cpp" startline="58" endline="115">Brush::Node::get_model</referencedby>
-        <referencedby refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" compoundref="d7/d70/node_8cpp" startline="20" endline="55">Brush::Node::get_name</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="381" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="381" bodyend="381"/>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</references>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a4a255b2a600b65c33dc7dad6dd6a4614" compoundref="d9/d99/search__space_8h" startline="678" endline="702">Brush::SearchSpace::AddNode</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1aee4d051cf57caab64e694bdb70622913" compoundref="d4/d1f/variation_8h" startline="535" endline="580">Brush::Var::Variation&lt; T &gt;::bandit_get_node_like</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ad36f62c73493c032059be8cd18590d0e" compoundref="d7/d70/node_8cpp" startline="342" endline="469">from_json</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1ab288bd389c68ab3c0776ef14a9e5e331" compoundref="d1/dea/program_8h" startline="535" endline="748">Brush::Program&lt; PT::Regressor &gt;::get_dot_model</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1af621eb9463a3ed3434841565a849c03b" compoundref="d7/d70/node_8cpp" startline="62" endline="125">Brush::Node::get_model</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" compoundref="d7/d70/node_8cpp" startline="20" endline="59">Brush::Node::get_name</referencedby>
         <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1ac51e5e0acb3a880ffd0f3b7fba2fd68f" compoundref="d9/d99/search__space_8h" startline="601" endline="620">Brush::SearchSpace::get_node_like</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="408" endline="416">HasOptimizableWeight</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="146" endline="306">init_node_with_default_signature</referencedby>
-        <referencedby refid="d3/da8/structBrush_1_1DispatchTable_1ae2fa0fd2e42d0a32ce1cb49f58042283" compoundref="df/d61/dispatch__table_8h" startline="74" endline="80">Brush::DispatchTable&lt; Fit &gt;::InitMap</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="338" endline="338">Is</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" compoundref="d1/d77/node_8h" startline="349" endline="357">IsCommutative</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" compoundref="d1/d77/node_8h" startline="345" endline="347">IsLeaf</referencedby>
-        <referencedby refid="d9/da6/structBrush_1_1NarySignatures_1a2c3db586df4a4d2a14f9b5336c63ab64" compoundref="d8/d8b/signatures_8h" startline="178" endline="181">Brush::NarySignatures&lt; R, Arg, MaxArgCount &gt;::make_signatures</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1af8165ac09c39eec3e5aa6e2d925b8104" compoundref="d9/d99/search__space_8h" startline="710" endline="731">Brush::SearchSpace::MakeNodes</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="355" endline="511">Brush::SearchSpace::PTC2</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="462" endline="470">HasOptimizableWeight</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a8f1ed90f7962fef5764e7be14845aa34" compoundref="d7/d70/node_8cpp" startline="161" endline="340">init_node_with_default_signature</referencedby>
+        <referencedby refid="d3/da8/structBrush_1_1DispatchTable_1ae2fa0fd2e42d0a32ce1cb49f58042283" compoundref="df/d61/dispatch__table_8h" startline="74" endline="85">Brush::DispatchTable&lt; Fit &gt;::InitMap</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" compoundref="d1/d77/node_8h" startline="392" endline="402">IsCommutative</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" compoundref="d1/d77/node_8h" startline="388" endline="390">IsLeaf</referencedby>
+        <referencedby refid="d9/da6/structBrush_1_1NarySignatures_1a2c3db586df4a4d2a14f9b5336c63ab64" compoundref="d8/d8b/signatures_8h" startline="196" endline="199">Brush::NarySignatures&lt; R, Arg, MaxArgCount &gt;::make_signatures</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1af8165ac09c39eec3e5aa6e2d925b8104" compoundref="d9/d99/search__space_8h" startline="713" endline="734">Brush::SearchSpace::MakeNodes</referencedby>
+        <referencedby refid="d0/d6d/classBrush_1_1Var_1_1DeleteMutation_1a9269310dd666a5370bb642f6dcde4106" compoundref="d1/d64/variation_8cpp" startline="336" endline="381">Brush::Var::DeleteMutation::mutate</referencedby>
+        <referencedby refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1aaa101fe46df8956064964b7f464c2171" compoundref="d1/d64/variation_8cpp" startline="193" endline="300">Brush::Var::InsertMutation::mutate</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="359" endline="515">Brush::SearchSpace::PTC2</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1a6ee1e059191263a9ebcfdea02c8d623c" compoundref="d4/d1f/variation_8h" startline="232" endline="260">Brush::Var::Variation&lt; T &gt;::reward_variation</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1ac47c0777f99875f50e193b67b691cbb0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2689,7 +2708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="341" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="341" bodyend="341"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="384" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="384" bodyend="384"/>
         <references refid="dc/d5c/namespaceBrush_1a14447d2f04191fa6607e02077a4137ea" compoundref="d1/d77/node_8h" startline="48" endline="48">Isnt</references>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -2708,11 +2727,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="345" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="345" bodyend="347"/>
-        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="338" endline="338">Is</references>
-        <references refid="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" compoundref="d1/d77/node_8h" startline="345" endline="347">IsLeaf</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" compoundref="d1/d77/node_8h" startline="345" endline="347">IsLeaf</referencedby>
-        <referencedby refid="db/d88/structBrush_1_1Program_1a16b14765b1fd177c99f7cd116fae0fde" compoundref="d1/dea/program_8h" startline="384" endline="451">Brush::Program&lt; PT::Regressor &gt;::lock_nodes</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="388" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="388" bodyend="390"/>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</references>
+        <references refid="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" compoundref="d1/d77/node_8h" startline="388" endline="390">IsLeaf</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a21f448ef801105ba35186dae512bef06" compoundref="d1/d77/node_8h" startline="388" endline="390">IsLeaf</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1a16b14765b1fd177c99f7cd116fae0fde" compoundref="d1/dea/program_8h" startline="438" endline="505">Brush::Program&lt; PT::Regressor &gt;::lock_nodes</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -2730,16 +2749,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="349" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="349" bodyend="357"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="392" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="392" bodyend="402"/>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aec211f7c20af43e742bf2570c3cb84f9" compoundref="de/d26/nodetype_8h" startline="73">Add</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" compoundref="de/d26/nodetype_8h" startline="113">All</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ac33315685a0cba3ce53be378b3c7874b" compoundref="de/d26/nodetype_8h" startline="84">And</references>
-        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="338" endline="338">Is</references>
-        <references refid="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" compoundref="d1/d77/node_8h" startline="349" endline="357">IsCommutative</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" compoundref="de/d26/nodetype_8h" startline="112">Any</references>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</references>
+        <references refid="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" compoundref="d1/d77/node_8h" startline="392" endline="402">IsCommutative</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a6a061313d22e51e0f25b7cd4dc065233" compoundref="de/d26/nodetype_8h" startline="62">Max</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a78d811e98514cd165dda532286610fd2" compoundref="de/d26/nodetype_8h" startline="61">Min</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a62b6d55816cf737bfc6f42e60df1a3f2" compoundref="de/d26/nodetype_8h" startline="75">Mul</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a3a2d5fe857d8f9541136a124c2edec6c" compoundref="de/d26/nodetype_8h" startline="85">Or</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" compoundref="d1/d77/node_8h" startline="349" endline="357">IsCommutative</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a2b2fe399958c87099f03e33511fcd3d0" compoundref="d1/d77/node_8h" startline="392" endline="402">IsCommutative</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -2757,19 +2778,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="359" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="359" bodyend="371"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="404" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="404" bodyend="419"/>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a7bfcadb5535fe8aad5032762b7bfe159" compoundref="de/d26/nodetype_8h" startline="57">After</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" compoundref="de/d26/nodetype_8h" startline="113">All</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ac33315685a0cba3ce53be378b3c7874b" compoundref="de/d26/nodetype_8h" startline="84">And</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" compoundref="de/d26/nodetype_8h" startline="112">Any</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a9060587edeb01a63e3d3edc959678d1e" compoundref="de/d26/nodetype_8h" startline="56">Before</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab95a01ffffa8fcdd2a9af961937c097c" compoundref="de/d26/nodetype_8h" startline="44">Ceil</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ae93f994f01c537c4e2f7d8528c3eb5e9" compoundref="de/d26/nodetype_8h" startline="104">Count</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a6bff18384c86302924dc53ce5595a5ee" compoundref="de/d26/nodetype_8h" startline="58">During</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8af3f6d0343d56ce88ce7958170ed05cb3" compoundref="de/d26/nodetype_8h" startline="45">Floor</references>
-        <references refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" compoundref="d1/d77/node_8h" startline="359" endline="371">IsDifferentiable</references>
+        <references refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" compoundref="d1/d77/node_8h" startline="404" endline="419">IsDifferentiable</references>
         <references refid="dc/d5c/namespaceBrush_1a14447d2f04191fa6607e02077a4137ea" compoundref="d1/d77/node_8h" startline="48" endline="48">Isnt</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aa74c05d080620f087c4e523977230666" compoundref="de/d26/nodetype_8h" startline="86">Not</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a3a2d5fe857d8f9541136a124c2edec6c" compoundref="de/d26/nodetype_8h" startline="85">Or</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" compoundref="d1/d77/node_8h" startline="359" endline="371">IsDifferentiable</referencedby>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" compoundref="de/d26/nodetype_8h" startline="114">PointSum</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1af66d4d1b86198350055ea499bb0238f7" compoundref="d1/d77/node_8h" startline="404" endline="419">IsDifferentiable</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -2790,9 +2814,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="373" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="373" bodyend="388"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="421" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="421" bodyend="439"/>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a7bfcadb5535fe8aad5032762b7bfe159" compoundref="de/d26/nodetype_8h" startline="57">After</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" compoundref="de/d26/nodetype_8h" startline="113">All</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ac33315685a0cba3ce53be378b3c7874b" compoundref="de/d26/nodetype_8h" startline="84">And</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" compoundref="de/d26/nodetype_8h" startline="112">Any</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a9060587edeb01a63e3d3edc959678d1e" compoundref="de/d26/nodetype_8h" startline="56">Before</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab95a01ffffa8fcdd2a9af961937c097c" compoundref="de/d26/nodetype_8h" startline="44">Ceil</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ae93f994f01c537c4e2f7d8528c3eb5e9" compoundref="de/d26/nodetype_8h" startline="104">Count</references>
@@ -2803,6 +2829,7 @@
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a2636ffd13bc710aebeeb21c41a89eec9" compoundref="de/d26/nodetype_8h" startline="97">MeanLabel</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aa74c05d080620f087c4e523977230666" compoundref="de/d26/nodetype_8h" startline="86">Not</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a3a2d5fe857d8f9541136a124c2edec6c" compoundref="de/d26/nodetype_8h" startline="85">Or</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" compoundref="de/d26/nodetype_8h" startline="114">PointSum</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8af8c481a92abba984160fae1003dfad55" compoundref="de/d26/nodetype_8h" startline="80">SplitBest</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a15c7aff4312b936aa10eb02272c40c7a" compoundref="de/d26/nodetype_8h" startline="81">SplitOn</references>
       </memberdef>
@@ -2822,9 +2849,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="389" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="389" bodyend="404"/>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="440" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="440" bodyend="458"/>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a7bfcadb5535fe8aad5032762b7bfe159" compoundref="de/d26/nodetype_8h" startline="57">After</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" compoundref="de/d26/nodetype_8h" startline="113">All</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ac33315685a0cba3ce53be378b3c7874b" compoundref="de/d26/nodetype_8h" startline="84">And</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" compoundref="de/d26/nodetype_8h" startline="112">Any</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a9060587edeb01a63e3d3edc959678d1e" compoundref="de/d26/nodetype_8h" startline="56">Before</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab95a01ffffa8fcdd2a9af961937c097c" compoundref="de/d26/nodetype_8h" startline="44">Ceil</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ae93f994f01c537c4e2f7d8528c3eb5e9" compoundref="de/d26/nodetype_8h" startline="104">Count</references>
@@ -2835,6 +2864,7 @@
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a2636ffd13bc710aebeeb21c41a89eec9" compoundref="de/d26/nodetype_8h" startline="97">MeanLabel</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aa74c05d080620f087c4e523977230666" compoundref="de/d26/nodetype_8h" startline="86">Not</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a3a2d5fe857d8f9541136a124c2edec6c" compoundref="de/d26/nodetype_8h" startline="85">Or</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" compoundref="de/d26/nodetype_8h" startline="114">PointSum</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8af8c481a92abba984160fae1003dfad55" compoundref="de/d26/nodetype_8h" startline="80">SplitBest</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a15c7aff4312b936aa10eb02272c40c7a" compoundref="de/d26/nodetype_8h" startline="81">SplitOn</references>
       </memberdef>
@@ -2854,14 +2884,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/node.h" line="408" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="408" bodyend="416"/>
-        <references refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="408" endline="416">HasOptimizableWeight</references>
-        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="338" endline="338">Is</references>
+        <location file="/home/runner/work/brush/brush/src/program/node.h" line="462" column="13" bodyfile="/home/runner/work/brush/brush/src/program/node.h" bodystart="462" bodyend="470"/>
+        <references refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="462" endline="470">HasOptimizableWeight</references>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Is</references>
         <references refid="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" compoundref="d1/d77/node_8h" startline="51" endline="65">IsWeighable</references>
-        <referencedby refid="db/d88/structBrush_1_1Program_1a990bd3691f3b3e2b7ff479bcd4231479" compoundref="d1/dea/program_8h" startline="308" endline="324">Brush::Program&lt; PT::Regressor &gt;::get_n_weights</referencedby>
-        <referencedby refid="db/d88/structBrush_1_1Program_1a8bee1c866051b3e11c017cdf29b46eb7" compoundref="d1/dea/program_8h" startline="331" endline="346">Brush::Program&lt; PT::Regressor &gt;::get_weights</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="408" endline="416">HasOptimizableWeight</referencedby>
-        <referencedby refid="db/d88/structBrush_1_1Program_1a5ba9c69ade043cacb917dfb654a57834" compoundref="d1/dea/program_8h" startline="354" endline="372">Brush::Program&lt; PT::Regressor &gt;::set_weights</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1a990bd3691f3b3e2b7ff479bcd4231479" compoundref="d1/dea/program_8h" startline="362" endline="378">Brush::Program&lt; PT::Regressor &gt;::get_n_weights</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1a8bee1c866051b3e11c017cdf29b46eb7" compoundref="d1/dea/program_8h" startline="385" endline="400">Brush::Program&lt; PT::Regressor &gt;::get_weights</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="462" endline="470">HasOptimizableWeight</referencedby>
+        <referencedby refid="db/d88/structBrush_1_1Program_1a5ba9c69ade043cacb917dfb654a57834" compoundref="d1/dea/program_8h" startline="408" endline="426">Brush::Program&lt; PT::Regressor &gt;::set_weights</referencedby>
+        <referencedby refid="d7/d79/structBrush_1_1WeightOptimizer_1a32bdfb55e3d028c0c81012fc31dfaa42" compoundref="d7/de3/weight__optimizer_8h" startline="161" endline="227">Brush::WeightOptimizer::update_ordinal</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a6a72a3ce2992ed58a0637f86c798c9df" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref></type>
@@ -2883,9 +2914,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="139" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="139" bodyend="139"/>
-        <references refid="dc/d5c/namespaceBrush_1a6a72a3ce2992ed58a0637f86c798c9df" compoundref="de/d26/nodetype_8h" startline="139" endline="139">operator&amp;</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a6a72a3ce2992ed58a0637f86c798c9df" compoundref="de/d26/nodetype_8h" startline="139" endline="139">operator&amp;</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="141" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="141" bodyend="141"/>
+        <references refid="dc/d5c/namespaceBrush_1a6a72a3ce2992ed58a0637f86c798c9df" compoundref="de/d26/nodetype_8h" startline="141" endline="141">operator&amp;</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a6a72a3ce2992ed58a0637f86c798c9df" compoundref="de/d26/nodetype_8h" startline="141" endline="141">operator&amp;</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a04631eb64d85384617d3dbfc3da1485a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref></type>
@@ -2907,9 +2938,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="140" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="140" bodyend="140"/>
-        <references refid="dc/d5c/namespaceBrush_1a04631eb64d85384617d3dbfc3da1485a" compoundref="de/d26/nodetype_8h" startline="140" endline="140">operator|</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a04631eb64d85384617d3dbfc3da1485a" compoundref="de/d26/nodetype_8h" startline="140" endline="140">operator|</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="142" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="142" bodyend="142"/>
+        <references refid="dc/d5c/namespaceBrush_1a04631eb64d85384617d3dbfc3da1485a" compoundref="de/d26/nodetype_8h" startline="142" endline="142">operator|</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a04631eb64d85384617d3dbfc3da1485a" compoundref="de/d26/nodetype_8h" startline="142" endline="142">operator|</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a3e8e66ec36fcc9bf5bb3e4d656bea219" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref></type>
@@ -2931,9 +2962,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="141" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="141" bodyend="141"/>
-        <references refid="dc/d5c/namespaceBrush_1a3e8e66ec36fcc9bf5bb3e4d656bea219" compoundref="de/d26/nodetype_8h" startline="141" endline="141">operator^</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a3e8e66ec36fcc9bf5bb3e4d656bea219" compoundref="de/d26/nodetype_8h" startline="141" endline="141">operator^</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="143" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="143" bodyend="143"/>
+        <references refid="dc/d5c/namespaceBrush_1a3e8e66ec36fcc9bf5bb3e4d656bea219" compoundref="de/d26/nodetype_8h" startline="143" endline="143">operator^</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a3e8e66ec36fcc9bf5bb3e4d656bea219" compoundref="de/d26/nodetype_8h" startline="143" endline="143">operator^</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a110a71b11a52c4c11874f33d85082788" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref></type>
@@ -2951,9 +2982,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="142" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="142" bodyend="142"/>
-        <references refid="dc/d5c/namespaceBrush_1a110a71b11a52c4c11874f33d85082788" compoundref="de/d26/nodetype_8h" startline="142" endline="142">operator~</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a110a71b11a52c4c11874f33d85082788" compoundref="de/d26/nodetype_8h" startline="142" endline="142">operator~</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="144" column="23" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="144" bodyend="144"/>
+        <references refid="dc/d5c/namespaceBrush_1a110a71b11a52c4c11874f33d85082788" compoundref="de/d26/nodetype_8h" startline="144" endline="144">operator~</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a110a71b11a52c4c11874f33d85082788" compoundref="de/d26/nodetype_8h" startline="144" endline="144">operator~</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a4313dfea75f348899b090fc4ff693355" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref> &amp;</type>
@@ -2975,9 +3006,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="143" column="13" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="143" bodyend="147"/>
-        <references refid="dc/d5c/namespaceBrush_1a4313dfea75f348899b090fc4ff693355" compoundref="de/d26/nodetype_8h" startline="143" endline="147">operator&amp;=</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a4313dfea75f348899b090fc4ff693355" compoundref="de/d26/nodetype_8h" startline="143" endline="147">operator&amp;=</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="145" column="13" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="145" bodyend="149"/>
+        <references refid="dc/d5c/namespaceBrush_1a4313dfea75f348899b090fc4ff693355" compoundref="de/d26/nodetype_8h" startline="145" endline="149">operator&amp;=</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a4313dfea75f348899b090fc4ff693355" compoundref="de/d26/nodetype_8h" startline="145" endline="149">operator&amp;=</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a20d0b50b0026213db8165328e276c73f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref> &amp;</type>
@@ -2999,9 +3030,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="148" column="13" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="148" bodyend="152"/>
-        <references refid="dc/d5c/namespaceBrush_1a20d0b50b0026213db8165328e276c73f" compoundref="de/d26/nodetype_8h" startline="148" endline="152">operator|=</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a20d0b50b0026213db8165328e276c73f" compoundref="de/d26/nodetype_8h" startline="148" endline="152">operator|=</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="150" column="13" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="150" bodyend="154"/>
+        <references refid="dc/d5c/namespaceBrush_1a20d0b50b0026213db8165328e276c73f" compoundref="de/d26/nodetype_8h" startline="150" endline="154">operator|=</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a20d0b50b0026213db8165328e276c73f" compoundref="de/d26/nodetype_8h" startline="150" endline="154">operator|=</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a5f45985af0c3837f5eea9a9806768bb4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref> &amp;</type>
@@ -3023,9 +3054,52 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="153" column="13" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="153" bodyend="157"/>
-        <references refid="dc/d5c/namespaceBrush_1a5f45985af0c3837f5eea9a9806768bb4" compoundref="de/d26/nodetype_8h" startline="153" endline="157">operator^=</references>
-        <referencedby refid="dc/d5c/namespaceBrush_1a5f45985af0c3837f5eea9a9806768bb4" compoundref="de/d26/nodetype_8h" startline="153" endline="157">operator^=</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/nodetype.h" line="155" column="13" bodyfile="/home/runner/work/brush/brush/src/program/nodetype.h" bodystart="155" bodyend="159"/>
+        <references refid="dc/d5c/namespaceBrush_1a5f45985af0c3837f5eea9a9806768bb4" compoundref="de/d26/nodetype_8h" startline="155" endline="159">operator^=</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a5f45985af0c3837f5eea9a9806768bb4" compoundref="de/d26/nodetype_8h" startline="155" endline="159">operator^=</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="dc/d5c/namespaceBrush_1a165f1da6aef5483d2f9ab7f126e0cace" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Brush::BinaryLogLossResiduals</definition>
+        <argsstring>(const Array&lt; T, Dynamic, 1 &gt; &amp;probabilities, const ArrayXf &amp;targets, const ArrayXf &amp;weight_labels, const vector&lt; float &gt; &amp;class_weights, T *residuals)</argsstring>
+        <name>BinaryLogLossResiduals</name>
+        <qualifiedname>Brush::BinaryLogLossResiduals</qualifiedname>
+        <param>
+          <type>const Array&lt; T, Dynamic, 1 &gt; &amp;</type>
+          <declname>probabilities</declname>
+        </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>targets</declname>
+        </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>weight_labels</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+        </param>
+        <param>
+          <type>T *</type>
+          <declname>residuals</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" line="34" column="6" bodyfile="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" bodystart="34" bodyend="53"/>
+        <references refid="dc/d5c/namespaceBrush_1a165f1da6aef5483d2f9ab7f126e0cace" compoundref="d7/de3/weight__optimizer_8h" startline="34" endline="53">BinaryLogLossResiduals</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a165f1da6aef5483d2f9ab7f126e0cace" compoundref="d7/de3/weight__optimizer_8h" startline="34" endline="53">BinaryLogLossResiduals</referencedby>
+        <referencedby refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1ad300b514cb478a493874c3a0f4d751a8" compoundref="d7/de3/weight__optimizer_8h" startline="143" endline="151">Brush::OrdinalResidualEvaluator::operator()</referencedby>
+        <referencedby refid="d4/d70/structBrush_1_1ResidualEvaluator_1abbb4f20316b249acc974d8d93e40d290" compoundref="d7/de3/weight__optimizer_8h" startline="74" endline="116">Brush::ResidualEvaluator&lt; PT &gt;::operator()</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1ab70b101224f05ee7cb285e1212137053" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -3054,7 +3128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/program.h" line="692" column="6" bodyfile="/home/runner/work/brush/brush/src/program/program.h" bodystart="692" bodyend="695"/>
+        <location file="/home/runner/work/brush/brush/src/program/program.h" line="793" column="6" bodyfile="/home/runner/work/brush/brush/src/program/program.h" bodystart="793" bodyend="796"/>
         <references refid="db/d88/structBrush_1_1Program_1a66e9a1ae33267ee5132ba3b3757b8a01" compoundref="d1/dea/program_8h" startline="66">Brush::Program&lt; PType &gt;::is_fitted_</references>
         <references refid="dc/d5c/namespaceBrush_1a8cfe33753dda03e1480fdcbe62e1885d" compoundref="dc/d5c/fitness_8cpp" startline="6" endline="29">to_json</references>
         <references refid="db/d88/structBrush_1_1Program_1a7435fb84d7b056a108f142bb19956da5" compoundref="d1/dea/program_8h" startline="72">Brush::Program&lt; PType &gt;::Tree</references>
@@ -3086,10 +3160,60 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/program.h" line="698" column="6" bodyfile="/home/runner/work/brush/brush/src/program/program.h" bodystart="698" bodyend="702"/>
+        <location file="/home/runner/work/brush/brush/src/program/program.h" line="799" column="6" bodyfile="/home/runner/work/brush/brush/src/program/program.h" bodystart="799" bodyend="803"/>
         <references refid="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" compoundref="dc/d5c/fitness_8cpp" startline="31" endline="52">from_json</references>
         <references refid="db/d88/structBrush_1_1Program_1a66e9a1ae33267ee5132ba3b3757b8a01" compoundref="d1/dea/program_8h" startline="66">Brush::Program&lt; PType &gt;::is_fitted_</references>
         <references refid="db/d88/structBrush_1_1Program_1a7435fb84d7b056a108f142bb19956da5" compoundref="d1/dea/program_8h" startline="72">Brush::Program&lt; PType &gt;::Tree</references>
+      </memberdef>
+      <memberdef kind="function" id="dc/d5c/namespaceBrush_1a0190df23eb74e769194a40b7acbdf4a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t Brush::boolean_group_signature_hash</definition>
+        <argsstring>(size_t arity, bool dual)</argsstring>
+        <name>boolean_group_signature_hash</name>
+        <qualifiedname>Brush::boolean_group_signature_hash</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>arity</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>dual</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="163" column="15" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="163" bodyend="168"/>
+        <references refid="dc/d5c/namespaceBrush_1a0190df23eb74e769194a40b7acbdf4a9" compoundref="d8/d8b/signatures_8h" startline="163" endline="168">boolean_group_signature_hash</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1a0190df23eb74e769194a40b7acbdf4a9" compoundref="d8/d8b/signatures_8h" startline="163" endline="168">boolean_group_signature_hash</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1af15748c6e5bcd10c5aa39976d2c79d1b" compoundref="d1/d77/node_8h" startline="189" endline="206">Brush::Node::set_boolean_group_arity</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="dc/d5c/namespaceBrush_1aea7b8971273bfbbc85b8dc989d0f08c5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t Brush::point_sum_signature_hash</definition>
+        <argsstring>(size_t arity, bool dual)</argsstring>
+        <name>point_sum_signature_hash</name>
+        <qualifiedname>Brush::point_sum_signature_hash</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>arity</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>dual</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/signatures.h" line="170" column="15" bodyfile="/home/runner/work/brush/brush/src/program/signatures.h" bodystart="170" bodyend="175"/>
+        <references refid="dc/d5c/namespaceBrush_1aea7b8971273bfbbc85b8dc989d0f08c5" compoundref="d8/d8b/signatures_8h" startline="170" endline="175">point_sum_signature_hash</references>
+        <referencedby refid="dc/d5c/namespaceBrush_1aea7b8971273bfbbc85b8dc989d0f08c5" compoundref="d8/d8b/signatures_8h" startline="170" endline="175">point_sum_signature_hash</referencedby>
+        <referencedby refid="d1/d3a/structBrush_1_1Node_1a92172763a5373d4d334558212e575cb9" compoundref="d1/d77/node_8h" startline="208" endline="217">Brush::Node::set_point_sum_arity</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1af6e4b7d5bbd50f46f8c96a356e19bdae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -3161,7 +3285,7 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/vary/search_space.cpp" line="51" column="8" bodyfile="/home/runner/work/brush/brush/src/vary/search_space.cpp" bodystart="51" bodyend="194" declfile="/home/runner/work/brush/brush/src/vary/search_space.h" declline="50" declcolumn="8"/>
         <references refid="dc/d5c/namespaceBrush_1af6e4b7d5bbd50f46f8c96a356e19bdae" compoundref="da/d48/search__space_8cpp" startline="7" endline="44">calc_initial_weight</references>
-        <references refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a1a8a1e77afdecb032696bdf38e5c424c" compoundref="d2/dbd/data_8h" startline="100">Brush::Data::Dataset::classification</references>
+        <references refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a1a8a1e77afdecb032696bdf38e5c424c" compoundref="d2/dbd/data_8h" startline="104">Brush::Data::Dataset::classification</references>
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8acb17869fe51048b5a5c4c6106551a255" compoundref="de/d26/nodetype_8h" startline="98">Constant</references>
         <references refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a23f1c86e056b6806e7fa66c8fe6ea9ff" compoundref="d2/dbd/data_8h" startline="91">Brush::Data::Dataset::features</references>
         <references refid="dc/d5c/namespaceBrush_1a7d1315460dd7c6eb76e3ace99d4aad03" compoundref="da/d48/search__space_8cpp" startline="51" endline="194">generate_terminals</references>
@@ -3171,7 +3295,7 @@
         <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a514d8a494f087c0d549b9536c2ef3bd9" compoundref="de/d26/nodetype_8h" startline="99">Terminal</references>
         <references refid="d2/d36/classBrush_1_1Data_1_1Dataset_1ade105f069d4f745d44374b7b8a3a9b0d" compoundref="d2/dbd/data_8h" startline="97">Brush::Data::Dataset::y</references>
         <referencedby refid="dc/d5c/namespaceBrush_1a7d1315460dd7c6eb76e3ace99d4aad03" compoundref="da/d48/search__space_8cpp" startline="51" endline="194">generate_terminals</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="326">Brush::SearchSpace::init</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="330">Brush::SearchSpace::init</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/d5c/namespaceBrush_1a819e6d35661a163c3f40d927766a3213" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -3195,10 +3319,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/vary/search_space.h" line="746" column="3" bodyfile="/home/runner/work/brush/brush/src/vary/search_space.h" bodystart="746" bodyend="753"/>
-        <references refid="dc/d5c/namespaceBrush_1a819e6d35661a163c3f40d927766a3213" compoundref="d9/d99/search__space_8h" startline="746" endline="753">RandomDequeue</references>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="355" endline="511">Brush::SearchSpace::PTC2</referencedby>
-        <referencedby refid="dc/d5c/namespaceBrush_1a819e6d35661a163c3f40d927766a3213" compoundref="d9/d99/search__space_8h" startline="746" endline="753">RandomDequeue</referencedby>
+        <location file="/home/runner/work/brush/brush/src/vary/search_space.h" line="752" column="3" bodyfile="/home/runner/work/brush/brush/src/vary/search_space.h" bodystart="752" bodyend="759"/>
+        <references refid="dc/d5c/namespaceBrush_1a819e6d35661a163c3f40d927766a3213" compoundref="d9/d99/search__space_8h" startline="752" endline="759">RandomDequeue</references>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1aa82c9f1cc1b96e7424b0ac250e4c5c91" compoundref="da/d48/search__space_8cpp" startline="359" endline="515">Brush::SearchSpace::PTC2</referencedby>
+        <referencedby refid="dc/d5c/namespaceBrush_1a819e6d35661a163c3f40d927766a3213" compoundref="d9/d99/search__space_8h" startline="752" endline="759">RandomDequeue</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

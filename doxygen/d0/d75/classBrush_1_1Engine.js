@@ -28,7 +28,7 @@ var classBrush_1_1Engine =
     [ "predict_proba", "d0/d75/classBrush_1_1Engine.html#a2375ba6f0ebb3119ccc91664b2f6a79a", null ],
     [ "predict_proba", "d0/d75/classBrush_1_1Engine.html#a8020d8de0e61e5485a157229305ec126", null ],
     [ "print_progress", "d0/d75/classBrush_1_1Engine.html#a0a0e4e088dbbecf8f1bff5a0c04ba4ad", null ],
-    [ "print_stats", "d0/d75/classBrush_1_1Engine.html#aec7d75a8630fc1ef7bbc62aa16cc562d", null ],
+    [ "print_stats", "d0/d75/classBrush_1_1Engine.html#a29ba7f28cc1126b57fcadb2a405175d6", null ],
     [ "run", "d0/d75/classBrush_1_1Engine.html#a4248c80ebcd035a70953065045e04705", null ],
     [ "set_best_ind", "d0/d75/classBrush_1_1Engine.html#a4e87b6a46bebb07ea00cbd8983a40bbc", null ],
     [ "set_is_fitted", "d0/d75/classBrush_1_1Engine.html#a82422a2bb8061934c4be271ee7eef810", null ],

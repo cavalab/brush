@@ -30,6 +30,7 @@ var signatures_8h =
     [ "Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Add, NodeType::Sub, NodeType::Mul, NodeType::Div, NodeType::Pow &gt; &gt; &gt;", "d2/d82/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Add_00_02ae8c79e1c3eb458e9c5f6f94e9a9b11.html", "d2/d82/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Add_00_02ae8c79e1c3eb458e9c5f6f94e9a9b11" ],
     [ "Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::And, NodeType::Or &gt; &gt; &gt;", "d6/d2d/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1And_00_01NodeType_1_1Or_01_4_01_4_01_4.html", "d6/d2d/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1And_00_01NodeType_1_1Or_01_4_01_4_01_4" ],
     [ "Brush::Signatures&lt; NodeType::Not &gt;", "d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4.html", "d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4" ],
+    [ "Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Any, NodeType::All &gt; &gt; &gt;", "d5/df2/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Any_00_01NodeType_1_1All_01_4_01_4_01_4.html", "d5/df2/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Any_00_01NodeType_1_1All_01_4_01_4_01_4" ],
     [ "Brush::Signatures&lt; NodeType::Geq &gt;", "d9/d54/structBrush_1_1Signatures_3_01NodeType_1_1Geq_01_4.html", "d9/d54/structBrush_1_1Signatures_3_01NodeType_1_1Geq_01_4" ],
     [ "Brush::Signatures&lt; NodeType::Equals &gt;", "d4/d61/structBrush_1_1Signatures_3_01NodeType_1_1Equals_01_4.html", "d4/d61/structBrush_1_1Signatures_3_01NodeType_1_1Equals_01_4" ],
     [ "Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Abs, NodeType::Acos, NodeType::Asin, NodeType::Atan, NodeType::Cos, NodeType::Cosh, NodeType::Sin, NodeType::Sinh, NodeType::Tan, NodeType::Tanh, NodeType::Ceil, NodeType::Floor, NodeType::Exp, NodeType::Log, NodeType::Logabs, NodeType::Log1p, NodeType::Sqrt, NodeType::Sqrtabs, NodeType::Square, NodeType::Logistic &gt; &gt; &gt;", "d6/d13/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Abs_00_041c8b69233b6ea6ea1dff31c8b98dd13.html", "d6/d13/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Abs_00_041c8b69233b6ea6ea1dff31c8b98dd13" ],
@@ -41,9 +42,15 @@ var signatures_8h =
     [ "Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::SplitBest, NodeType::CustomSplit &gt; &gt; &gt;", "d2/d1e/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1SplitBesd813f162f676219afb7a127e3ee4a443.html", "d2/d1e/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1SplitBesd813f162f676219afb7a127e3ee4a443" ],
     [ "Brush::Signatures&lt; NodeType::SplitOn &gt;", "dd/d50/structBrush_1_1Signatures_3_01NodeType_1_1SplitOn_01_4.html", "dd/d50/structBrush_1_1Signatures_3_01NodeType_1_1SplitOn_01_4" ],
     [ "Brush::Signatures&lt; NodeType::Softmax &gt;", "db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4.html", "db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4" ],
+    [ "Brush::Signatures&lt; NodeType::Ordimax &gt;", "df/d5a/structBrush_1_1Signatures_3_01NodeType_1_1Ordimax_01_4.html", "df/d5a/structBrush_1_1Signatures_3_01NodeType_1_1Ordimax_01_4" ],
+    [ "Brush::Signatures&lt; NodeType::PointSum &gt;", "d4/d09/structBrush_1_1Signatures_3_01NodeType_1_1PointSum_01_4.html", "d4/d09/structBrush_1_1Signatures_3_01NodeType_1_1PointSum_01_4" ],
     [ "Brush::Jetify_t", "dc/d5c/namespaceBrush.html#a7845c50e5beff50fa7f26e1974d6db16", null ],
     [ "Brush::NarySignature_t", "dc/d5c/namespaceBrush.html#a554cee03a084c9eff5d9fc51ca09138a", null ],
     [ "Brush::NarySignatures_t", "dc/d5c/namespaceBrush.html#aa7f62d6842debd5e9ff4afabeb46111a", null ],
     [ "Brush::UnJetify_t", "dc/d5c/namespaceBrush.html#a805656a0582c2089b72626de22177962", null ],
-    [ "Brush::MAX_ARGS", "dc/d5c/namespaceBrush.html#a5720ee549e0df722bd77a7495c0c6f60", null ]
+    [ "Brush::boolean_group_signature_hash", "dc/d5c/namespaceBrush.html#a0190df23eb74e769194a40b7acbdf4a9", null ],
+    [ "Brush::point_sum_signature_hash", "dc/d5c/namespaceBrush.html#aea7b8971273bfbbc85b8dc989d0f08c5", null ],
+    [ "Brush::MAX_ARGS", "dc/d5c/namespaceBrush.html#a5720ee549e0df722bd77a7495c0c6f60", null ],
+    [ "Brush::MAX_BOOLEAN_GROUP_ARGS", "dc/d5c/namespaceBrush.html#ac499202f74378a7a2725a8acc354d9d5", null ],
+    [ "Brush::MAX_POINT_SUM_ARGS", "dc/d5c/namespaceBrush.html#ae005652b6946457e87f8246323cd6c5e", null ]
 ];

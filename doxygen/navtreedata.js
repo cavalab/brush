@@ -67,19 +67,20 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "d1/d30/structBrush_1_1Pop_1_1Archive.html#ae48c8db22bdf072955564c079e379610",
-"d2/d2d/classBrush_1_1Util_1_1Rnd.html#a9f0fe39c1fd498b378c8d4abe7b9d71b",
-"d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4.html",
-"d4/db2/selection__operator_8cpp.html",
-"d6/d13/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Abs_00_041c8b69233b6ea6ea1dff31c8b98dd13.html#a810a2d854acc0f1afe07f0a5ba39628c",
-"d6/dd0/structBrush_1_1Fitness.html#af8ccf40c598f102153c058e9f470c9a2",
-"d7/da5/classDataset.html#ab8f3010fa3099efe3aac8fcd3140faf6",
-"d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4.html#a0a729da1a61e625544c79406c1d38a8f",
-"db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4.html#ac2739d5b9532e5370264dcff1aca5047",
-"dc/d31/structBrush_1_1Operator.html#ab4b156eb563db21ac32223aabfb9b92c",
-"dc/d96/structBrush_1_1UnJetify_3_01Data_1_1TimeSeriesiJet_01_4.html",
-"de/d26/nodetype_8h.html#a66dd2004d1ee46aa2b08a5b2ff462d29",
-"de/dd1/namespaceSplit.html#ae73fc4f202315cacaf7c7680a2cd4217",
-"df/d09/structBrush_1_1TinyCostFunction.html#a65a0b55ab386a3727ee7cd800fabf3f6"
+"d2/d2d/classBrush_1_1Util_1_1Rnd.html#a8357702cf1f426e4909c45b97a18bb0e",
+"d3/d7d/classBrush_1_1Sel_1_1NSGA2.html#a263e5ab1678a79eb1cab18fce362b9f9",
+"d4/d90/structBrush_1_1MAB_1_1Bandit.html#aebce8fa00012441f66c6375acc03b309",
+"d5/db3/namespaceBrush_1_1Eval.html#a547663e116b3500703ca69aaa68831b7",
+"d6/dd0/structBrush_1_1Fitness.html#aae177694d7f7bceaa8f907e317c328ab",
+"d7/d9a/structBrush_1_1DataTypeEnum_3_01ArrayXb_01_4.html",
+"d9/d1c/namespaceBrush_1_1Data.html#a3e03d8fbd2139c62e53d77a5cf7c5c20",
+"da/dd5/structBrush_1_1SigBase.html#a6edda5311818d26a34644c677ff71396",
+"dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac",
+"dc/d5c/namespaceBrush.html#a37e6a93b6978c3a875d719972ae1736a",
+"dd/d30/module_8cpp.html#a47f15a78c8781fd9abcdfb84a50969e7",
+"de/d83/classBrush_1_1Pop_1_1Individual.html#a1437cb5915bf88cc6f66ffb439fa3ea2",
+"de/deb/structBrush_1_1Parameters.html#a1d0a366fbf2bb9d7d20d45309b97a7a1",
+"df/d29/namespaceBrush_1_1Simpl.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

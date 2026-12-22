@@ -2,9 +2,9 @@ var structBrush_1_1ResidualEvaluator =
 [
     [ "Scalar", "d4/d70/structBrush_1_1ResidualEvaluator.html#aa5c8420cf3ed7735a715a962003015b1", null ],
     [ "ResidualEvaluator", "d4/d70/structBrush_1_1ResidualEvaluator.html#ad03056c1ed2973eed9277ba0295e1c6a", null ],
-    [ "GetDataset", "d4/d70/structBrush_1_1ResidualEvaluator.html#a7944b5155a9e8fe6ba66bb5ba0af0011", null ],
-    [ "GetProgram", "d4/d70/structBrush_1_1ResidualEvaluator.html#ae7d77c6a5f27bb638c156ccfee0f0d97", null ],
-    [ "GetTarget", "d4/d70/structBrush_1_1ResidualEvaluator.html#a23e464d5154ea6803160a9a37b4181b8", null ],
+    [ "GetDataset", "d4/d70/structBrush_1_1ResidualEvaluator.html#a3398a1576ff7cd32f3cce2d17658a1cf", null ],
+    [ "GetProgram", "d4/d70/structBrush_1_1ResidualEvaluator.html#ae7fbd981f3457fc1a6a2abf788d74771", null ],
+    [ "GetTarget", "d4/d70/structBrush_1_1ResidualEvaluator.html#ac3ab40aa7cfc9ae2466b4da45fba3f91", null ],
     [ "NumParameters", "d4/d70/structBrush_1_1ResidualEvaluator.html#aacc8ae1bb24e82c79735d70e81f9549f", null ],
     [ "NumResiduals", "d4/d70/structBrush_1_1ResidualEvaluator.html#a136ca20e2ed36d766fce49a9871f2ae8", null ],
     [ "operator()", "d4/d70/structBrush_1_1ResidualEvaluator.html#a871644fc348c4daa7c64cdacf1100e06", null ],

@@ -4,7 +4,7 @@ var searchData=
   ['categories_1',['categories',['../d3/db3/structBrush_1_1Split_1_1Candidate.html#a984ca2353b217a83707d8a6c882be7a8',1,'Brush::Split::Candidate::categories'],['../d6/dcd/structSplit_1_1Candidate.html#a41946370f3c7c064003782a7168936b7',1,'Split::Candidate::categories']]],
   ['cdm_5fversion_2',['cdm_version',['../dc/d67/structBrush_1_1Data_1_1OmopData.html#a33bc71d0a2b254f83094568cf9518ae7',1,'Brush::Data::OmopData']]],
   ['center_5fop_3',['center_op',['../d1/d3a/structBrush_1_1Node.html#a0971012cfb2ae944f4bea0ea0dc9e5a3',1,'Brush::Node::center_op'],['../d8/d49/structNode.html#a0971012cfb2ae944f4bea0ea0dc9e5a3',1,'Node::center_op']]],
-  ['class_5fweights_4',['class_weights',['../de/deb/structBrush_1_1Parameters.html#a88f5a4e906459cfc44ab04bca01fb333',1,'Brush::Parameters']]],
+  ['class_5fweights_4',['class_weights',['../de/deb/structBrush_1_1Parameters.html#a88f5a4e906459cfc44ab04bca01fb333',1,'Brush::Parameters::class_weights'],['../d9/d6e/structBrush_1_1OrdinalResidualEvaluator.html#ae148e304f2a5ee29b13776aad0837284',1,'Brush::OrdinalResidualEvaluator::class_weights']]],
   ['class_5fweights_5f_5',['class_weights_',['../d4/d70/structBrush_1_1ResidualEvaluator.html#aeebc9aa4ecf7d87f3cd1dfefe3f79e7b',1,'Brush::ResidualEvaluator']]],
   ['class_5fweights_5ftype_6',['class_weights_type',['../de/deb/structBrush_1_1Parameters.html#affd6fb0d25f59c6467c9268383310c8a',1,'Brush::Parameters']]],
   ['classes_7',['classes',['../de/deb/structBrush_1_1Parameters.html#a7e6f0518ea271df0c3f35a2313071202',1,'Brush::Parameters']]],

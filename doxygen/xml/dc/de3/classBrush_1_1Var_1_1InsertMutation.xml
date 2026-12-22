@@ -35,10 +35,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="146" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="146" bodyend="175"/>
-        <references refid="de/deb/structBrush_1_1Parameters_1a122b7243856cd15f940b6d6b5ec1074f" compoundref="da/d33/params_8h" startline="145" endline="145">Brush::Parameters::get_max_size</references>
+        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="161" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="161" bodyend="190"/>
+        <references refid="de/deb/structBrush_1_1Parameters_1a122b7243856cd15f940b6d6b5ec1074f" compoundref="da/d33/params_8h" startline="184" endline="184">Brush::Parameters::get_max_size</references>
         <references refid="db/d88/structBrush_1_1Program_1a7435fb84d7b056a108f142bb19956da5" compoundref="d1/dea/program_8h" startline="72">Brush::Program&lt; PType &gt;::Tree</references>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="675" endline="814">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="763" endline="902">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
       </memberdef>
       <memberdef kind="function" id="dc/de3/classBrush_1_1Var_1_1InsertMutation_1aaa101fe46df8956064964b7f464c2171" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -79,16 +79,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="178" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="178" bodyend="250"/>
-        <references refid="d5/d14/classBrush_1_1Var_1_1Variation_1a79a47baeb7d1583415e514a1c04c2b07" compoundref="d4/d1f/variation_8h" startline="561" endline="601">Brush::Var::Variation&lt; T &gt;::bandit_sample_op_with_arg</references>
-        <references refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad72e239059728afbec698af129abec25" compoundref="d4/d1f/variation_8h" startline="502" endline="525">Brush::Var::Variation&lt; T &gt;::bandit_sample_terminal</references>
+        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="193" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="193" bodyend="300"/>
+        <references refid="dc/d5c/namespaceBrush_1a3f2c9b744330ba4a561ac72f048a1a5fa3c119844524e715e16e6c9b36e6516f0" compoundref="d9/d49/types_8h" startline="144">Brush::ArrayB</references>
+        <references refid="d5/d14/classBrush_1_1Var_1_1Variation_1a79a47baeb7d1583415e514a1c04c2b07" compoundref="d4/d1f/variation_8h" startline="583" endline="623">Brush::Var::Variation&lt; T &gt;::bandit_sample_op_with_arg</references>
+        <references refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad72e239059728afbec698af129abec25" compoundref="d4/d1f/variation_8h" startline="509" endline="532">Brush::Var::Variation&lt; T &gt;::bandit_sample_terminal</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8acb17869fe51048b5a5c4c6106551a255" compoundref="de/d26/nodetype_8h" startline="98">Brush::Constant</references>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Brush::Is</references>
         <references refid="dc/d5c/namespaceBrush_1a1d5a63450bcdb77bd08283c9f74ca53f" compoundref="d1/d77/node_8h" startline="51" endline="65">Brush::IsWeighable</references>
-        <references refid="de/deb/structBrush_1_1Parameters_1aeec98494c11bc2760b7feedf56741ff7" compoundref="da/d33/params_8h" startline="38">Brush::Parameters::max_size</references>
-        <references refid="d1/d3a/structBrush_1_1Node_1a70fb9b583f72b67f6c24c2bbaae55267" compoundref="d1/d77/node_8h" startline="317" endline="320">Brush::Node::set_is_weighted</references>
+        <references refid="de/deb/structBrush_1_1Parameters_1aeec98494c11bc2760b7feedf56741ff7" compoundref="da/d33/params_8h" startline="44">Brush::Parameters::max_size</references>
+        <references refid="d1/d3a/structBrush_1_1Node_1a70fb9b583f72b67f6c24c2bbaae55267" compoundref="d1/d77/node_8h" startline="354" endline="357">Brush::Node::set_is_weighted</references>
+        <references refid="db/d88/structBrush_1_1Program_1af64e3100027b89fd4fffd50bfb843993" compoundref="d1/dea/program_8h" startline="110" endline="114">Brush::Program&lt; PType &gt;::size</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a514d8a494f087c0d549b9536c2ef3bd9" compoundref="de/d26/nodetype_8h" startline="99">Brush::Terminal</references>
         <references refid="db/d88/structBrush_1_1Program_1a7435fb84d7b056a108f142bb19956da5" compoundref="d1/dea/program_8h" startline="72">Brush::Program&lt; PType &gt;::Tree</references>
         <references refid="d1/d3a/structBrush_1_1Node_1ab719e64b13753515be49327d98bf2224" compoundref="d1/d77/node_8h" startline="136">Brush::Node::W</references>
         <references refid="d1/d3a/structBrush_1_1Node_1a3d66063391a65a329ae0c27534d884d5" compoundref="d1/d77/node_8h" startline="128">Brush::Node::weight_is_fixed</references>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="675" endline="814">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="763" endline="902">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -156,7 +161,7 @@
         <link refid="d0/dec/classBrush_1_1Var_1_1MutationBase"/>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="142" column="1" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="143" bodyend="251"/>
+    <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="157" column="1" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="158" bodyend="301"/>
     <listofallmembers>
       <member refid="dc/de3/classBrush_1_1Var_1_1InsertMutation_1a8b98cb676dbaeb976e61dd54c3bc4e5b" prot="public" virt="non-virtual"><scope>Brush::Var::InsertMutation</scope><name>find_spots</name></member>
       <member refid="d0/dec/classBrush_1_1Var_1_1MutationBase_1a4cacb44817dc1e054fca562d703de50c" prot="public" virt="non-virtual"><scope>Brush::Var::InsertMutation</scope><name>Iter</name></member>

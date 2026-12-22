@@ -39,6 +39,8 @@ var functions_8h =
     [ "Brush::Function&lt; NodeType::After &gt;", "d8/dca/structBrush_1_1Function_3_01NodeType_1_1After_01_4.html", "d8/dca/structBrush_1_1Function_3_01NodeType_1_1After_01_4" ],
     [ "Brush::Function&lt; NodeType::During &gt;", "de/da7/structBrush_1_1Function_3_01NodeType_1_1During_01_4.html", "de/da7/structBrush_1_1Function_3_01NodeType_1_1During_01_4" ],
     [ "Brush::Function&lt; NodeType::Softmax &gt;", "d3/def/structBrush_1_1Function_3_01NodeType_1_1Softmax_01_4.html", "d3/def/structBrush_1_1Function_3_01NodeType_1_1Softmax_01_4" ],
+    [ "Brush::Function&lt; NodeType::Ordimax &gt;", "d1/dd7/structBrush_1_1Function_3_01NodeType_1_1Ordimax_01_4.html", "d1/dd7/structBrush_1_1Function_3_01NodeType_1_1Ordimax_01_4" ],
+    [ "Brush::Function&lt; N &gt;", "db/d81/structBrush_1_1Function_3_01N_01_4.html", "db/d81/structBrush_1_1Function_3_01N_01_4" ],
     [ "Brush::Function&lt; NodeType::And &gt;", "de/d19/structBrush_1_1Function_3_01NodeType_1_1And_01_4.html", "de/d19/structBrush_1_1Function_3_01NodeType_1_1And_01_4" ],
     [ "Brush::Function&lt; NodeType::Or &gt;", "d4/d1b/structBrush_1_1Function_3_01NodeType_1_1Or_01_4.html", "d4/d1b/structBrush_1_1Function_3_01NodeType_1_1Or_01_4" ],
     [ "Brush::Function&lt; NodeType::Not &gt;", "d4/d67/structBrush_1_1Function_3_01NodeType_1_1Not_01_4.html", "d4/d67/structBrush_1_1Function_3_01NodeType_1_1Not_01_4" ],

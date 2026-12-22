@@ -42,6 +42,7 @@ var classDataset =
     [ "use_validation", "d7/da5/classDataset.html#a6cadfbd9f8a4700361e63defb7d6f6e0", null ],
     [ "validation_data_idx", "d7/da5/classDataset.html#ab8f3010fa3099efe3aac8fcd3140faf6", null ],
     [ "validation_size", "d7/da5/classDataset.html#aae2b4b532ccc55a95f65b75a5cd9e176", null ],
+    [ "weight_labels", "d7/da5/classDataset.html#a2a4ee97f34849ce373a1013c71a8c575", null ],
     [ "Xref", "d7/da5/classDataset.html#a8a1a428f46a5c80322000f4bef0a09d4", null ],
     [ "y", "d7/da5/classDataset.html#ade105f069d4f745d44374b7b8a3a9b0d", null ]
 ];

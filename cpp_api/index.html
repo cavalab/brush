@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C++ API &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
+  <title>C++ API &mdash; Brush 0.1.dev1+g2405d2f68 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/paint-brush-solid.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=89a8286e"></script>
+      <script src="../_static/documentation_options.js?v=d72fb217"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -143,6 +143,7 @@
 <li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset16features_of_typeE"><code class="docutils literal notranslate"><span class="pre">features_of_type</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset8featuresE"><code class="docutils literal notranslate"><span class="pre">features</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset13weight_labelsE"><code class="docutils literal notranslate"><span class="pre">weight_labels</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset14classificationE"><code class="docutils literal notranslate"><span class="pre">classification</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset4XrefE"><code class="docutils literal notranslate"><span class="pre">Xref</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="data.html#_CPPv4N5Brush4Data7Dataset15validation_sizeE"><code class="docutils literal notranslate"><span class="pre">validation_size</span></code></a></li>
@@ -282,6 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4NK5Brush7Program14depth_to_reachER4Iter"><code class="docutils literal notranslate"><span class="pre">depth_to_reach()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program3fitERK7Dataset"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program3fitERK7DatasetRK6vectorIfE"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program3fitERK7DatasetRK6vectorIfEi"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program15replace_programERK7ProgramI5PTypeE"><code class="docutils literal notranslate"><span class="pre">replace_program()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program15replace_programERK4json"><code class="docutils literal notranslate"><span class="pre">replace_program()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4I00EN5Brush7Program20predict_with_weightsE1RRK7DatasetPPK1W"><code class="docutils literal notranslate"><span class="pre">predict_with_weights()</span></code></a></li>
@@ -290,10 +292,13 @@
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4I0EN5Brush7Program7predictE7ArrayXbRK7Dataset"><code class="docutils literal notranslate"><span class="pre">predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4I0EN5Brush7Program7predictE7ArrayXiRK7Dataset"><code class="docutils literal notranslate"><span class="pre">predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4I_2PTEN5Brush7Program13predict_probaE8TreeTypeRK7Dataset"><code class="docutils literal notranslate"><span class="pre">predict_proba()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4I_2PTEN5Brush7Program22predict_ordinal_logitsE8ArrayXXfRK7Dataset"><code class="docutils literal notranslate"><span class="pre">predict_ordinal_logits()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfE"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfEi"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program7predictERK3RefIK8ArrayXXfE"><code class="docutils literal notranslate"><span class="pre">predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4I_2PTEN5Brush7Program13predict_probaE8TreeTypeRK3RefIK8ArrayXXfE"><code class="docutils literal notranslate"><span class="pre">predict_proba()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program14update_weightsERK7DatasetRK6vectorIfE"><code class="docutils literal notranslate"><span class="pre">update_weights()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program14update_weightsERK7DatasetRK6vectorIfEi"><code class="docutils literal notranslate"><span class="pre">update_weights()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program11fit_ordinalERK7DatasetRK6vectorIfEi"><code class="docutils literal notranslate"><span class="pre">fit_ordinal()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4NK5Brush7Program13get_n_weightsEv"><code class="docutils literal notranslate"><span class="pre">get_n_weights()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program11get_weightsEv"><code class="docutils literal notranslate"><span class="pre">get_weights()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="program.html#_CPPv4N5Brush7Program11set_weightsERK7ArrayXf"><code class="docutils literal notranslate"><span class="pre">set_weights()</span></code></a></li>
@@ -315,6 +320,8 @@
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node4NodeEv"><code class="docutils literal notranslate"><span class="pre">Node()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4I0EN5Brush4Node4NodeE8NodeType1Sb6string"><code class="docutils literal notranslate"><span class="pre">Node()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4I0EN5Brush4Node13set_signatureEvv"><code class="docutils literal notranslate"><span class="pre">set_signature()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node23set_boolean_group_arityE6size_t"><code class="docutils literal notranslate"><span class="pre">set_boolean_group_arity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node19set_point_sum_arityE6size_t"><code class="docutils literal notranslate"><span class="pre">set_point_sum_arity()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node4initEv"><code class="docutils literal notranslate"><span class="pre">init()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4NK5Brush4Node8get_nameEb"><code class="docutils literal notranslate"><span class="pre">get_name()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4NK5Brush4Node9get_modelERK6vectorI6stringE"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
@@ -355,6 +362,9 @@
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node7featureE"><code class="docutils literal notranslate"><span class="pre">feature</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node12feature_typeE"><code class="docutils literal notranslate"><span class="pre">feature_type</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node16split_categoriesE"><code class="docutils literal notranslate"><span class="pre">split_categories</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node18point_coefficientsE"><code class="docutils literal notranslate"><span class="pre">point_coefficients</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node10point_biasE"><code class="docutils literal notranslate"><span class="pre">point_bias</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node13point_max_absE"><code class="docutils literal notranslate"><span class="pre">point_max_abs</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html#_CPPv4N5Brush4Node18keep_split_featureE"><code class="docutils literal notranslate"><span class="pre">keep_split_feature</span></code></a></li>
 </ul>
 </li>
@@ -413,6 +423,10 @@
 <li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType13CustomUnaryOpE"><code class="docutils literal notranslate"><span class="pre">CustomUnaryOp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType14CustomBinaryOpE"><code class="docutils literal notranslate"><span class="pre">CustomBinaryOp</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType11CustomSplitE"><code class="docutils literal notranslate"><span class="pre">CustomSplit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType7OrdimaxE"><code class="docutils literal notranslate"><span class="pre">Ordimax</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType3AnyE"><code class="docutils literal notranslate"><span class="pre">Any</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType3AllE"><code class="docutils literal notranslate"><span class="pre">All</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodetypes.html#_CPPv4N5Brush8NodeType8PointSumE"><code class="docutils literal notranslate"><span class="pre">PointSum</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -424,7 +438,9 @@
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual4initER11SearchSpaceRK10Parameters"><code class="docutils literal notranslate"><span class="pre">init()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual3fitERK7Dataset"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual3fitERK7DatasetRK6vectorIfE"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual3fitERK7DatasetRK6vectorIfEi"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfE"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual3fitERK3RefIK8ArrayXXfERK3RefIK7ArrayXfEi"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual15replace_programERK7ProgramI1TE"><code class="docutils literal notranslate"><span class="pre">replace_program()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual15replace_programERK4json"><code class="docutils literal notranslate"><span class="pre">replace_program()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="individual.html#_CPPv4N5Brush3Pop10Individual7predictERK7Dataset"><code class="docutils literal notranslate"><span class="pre">predict()</span></code></a></li>
@@ -709,6 +725,16 @@
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters12get_max_gensEv"><code class="docutils literal notranslate"><span class="pre">get_max_gens()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters10set_banditE6string"><code class="docutils literal notranslate"><span class="pre">set_bandit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters10get_banditEv"><code class="docutils literal notranslate"><span class="pre">get_bandit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters17set_multiclf_rootERK6string"><code class="docutils literal notranslate"><span class="pre">set_multiclf_root()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4NK5Brush10Parameters17get_multiclf_rootEv"><code class="docutils literal notranslate"><span class="pre">get_multiclf_root()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters19set_regression_rootERK6string"><code class="docutils literal notranslate"><span class="pre">set_regression_root()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4NK5Brush10Parameters19get_regression_rootEv"><code class="docutils literal notranslate"><span class="pre">get_regression_root()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters19set_point_sum_termsEi"><code class="docutils literal notranslate"><span class="pre">set_point_sum_terms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4NK5Brush10Parameters19get_point_sum_termsEv"><code class="docutils literal notranslate"><span class="pre">get_point_sum_terms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters21set_point_sum_max_absEi"><code class="docutils literal notranslate"><span class="pre">set_point_sum_max_abs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4NK5Brush10Parameters21get_point_sum_max_absEv"><code class="docutils literal notranslate"><span class="pre">get_point_sum_max_abs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters28set_optimizer_max_iterationsEi"><code class="docutils literal notranslate"><span class="pre">set_optimizer_max_iterations()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4NK5Brush10Parameters28get_optimizer_max_iterationsEv"><code class="docutils literal notranslate"><span class="pre">get_optimizer_max_iterations()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters13set_max_stallEi"><code class="docutils literal notranslate"><span class="pre">set_max_stall()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters13get_max_stallEv"><code class="docutils literal notranslate"><span class="pre">get_max_stall()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters12set_max_timeEi"><code class="docutils literal notranslate"><span class="pre">set_max_time()</span></code></a></li>
@@ -776,6 +802,11 @@
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters12random_stateE"><code class="docutils literal notranslate"><span class="pre">random_state</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters9verbosityE"><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters4modeE"><code class="docutils literal notranslate"><span class="pre">mode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters13multiclf_rootE"><code class="docutils literal notranslate"><span class="pre">multiclf_root</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters15regression_rootE"><code class="docutils literal notranslate"><span class="pre">regression_root</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters15point_sum_termsE"><code class="docutils literal notranslate"><span class="pre">point_sum_terms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters17point_sum_max_absE"><code class="docutils literal notranslate"><span class="pre">point_sum_max_abs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters24optimizer_max_iterationsE"><code class="docutils literal notranslate"><span class="pre">optimizer_max_iterations</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters11current_genE"><code class="docutils literal notranslate"><span class="pre">current_gen</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters8pop_sizeE"><code class="docutils literal notranslate"><span class="pre">pop_size</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters8max_gensE"><code class="docutils literal notranslate"><span class="pre">max_gens</span></code></a></li>
@@ -812,6 +843,7 @@
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters15save_populationE"><code class="docutils literal notranslate"><span class="pre">save_population</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters7logfileE"><code class="docutils literal notranslate"><span class="pre">logfile</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters6n_jobsE"><code class="docutils literal notranslate"><span class="pre">n_jobs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE"><code class="docutils literal notranslate"><span class="pre">DEFAULT_OPTIMIZER_MAX_ITERATIONS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="engine.html#_CPPv4I_11ProgramTypeEN5Brush6EngineE"><code class="docutils literal notranslate"><span class="pre">Brush::Engine</span></code></a><ul>
@@ -820,7 +852,7 @@
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6EngineD0Ev"><code class="docutils literal notranslate"><span class="pre">~Engine()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine14print_progressEfRK6string"><code class="docutils literal notranslate"><span class="pre">print_progress()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine15calculate_statsEv"><code class="docutils literal notranslate"><span class="pre">calculate_stats()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"><code class="docutils literal notranslate"><span class="pre">print_stats()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEEj"><code class="docutils literal notranslate"><span class="pre">print_stats()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine10get_paramsEv"><code class="docutils literal notranslate"><span class="pre">get_params()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine10set_paramsER10Parameters"><code class="docutils literal notranslate"><span class="pre">set_params()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="engine.html#_CPPv4N5Brush6Engine16get_search_spaceEv"><code class="docutils literal notranslate"><span class="pre">get_search_space()</span></code></a></li>

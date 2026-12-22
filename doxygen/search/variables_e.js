@@ -16,6 +16,7 @@ var searchData=
   ['nodenametype_13',['NodeNameType',['../dc/d5c/namespaceBrush.html#a53cdba1e843851199f3be9be32f5acdf',1,'Brush']]],
   ['nodetypename_14',['NodeTypeName',['../dc/d5c/namespaceBrush.html#abfd0b15e0aacec494262585ad04fd79b',1,'Brush']]],
   ['num_5fislands_15',['num_islands',['../de/deb/structBrush_1_1Parameters.html#a93ed229becd162e94722e034f8e5bebc',1,'Brush::Parameters::num_islands'],['../da/da3/classBrush_1_1Pop_1_1Population.html#a0a1f364040ce0de2ab17ae82e0faac76',1,'Brush::Pop::Population::num_islands']]],
-  ['numdimensions_16',['NumDimensions',['../d7/d56/structBrush_1_1Data_1_1TimeSeries.html#a616d99c150250f53cd8c978b5002e2ba',1,'Brush::Data::TimeSeries::NumDimensions'],['../d0/d8e/structTimeSeries.html#a616d99c150250f53cd8c978b5002e2ba',1,'TimeSeries::NumDimensions']]],
-  ['numparameters_5f_17',['numParameters_',['../d4/d70/structBrush_1_1ResidualEvaluator.html#a9110c79615254a750c627945865b95bb',1,'Brush::ResidualEvaluator']]]
+  ['num_5fparameters_16',['num_parameters',['../d9/d6e/structBrush_1_1OrdinalResidualEvaluator.html#ae1e93c3049c19cb7a3313e71ccedeae7',1,'Brush::OrdinalResidualEvaluator']]],
+  ['numdimensions_17',['NumDimensions',['../d7/d56/structBrush_1_1Data_1_1TimeSeries.html#a616d99c150250f53cd8c978b5002e2ba',1,'Brush::Data::TimeSeries::NumDimensions'],['../d0/d8e/structTimeSeries.html#a616d99c150250f53cd8c978b5002e2ba',1,'TimeSeries::NumDimensions']]],
+  ['numparameters_5f_18',['numParameters_',['../d4/d70/structBrush_1_1ResidualEvaluator.html#a9110c79615254a750c627945865b95bb',1,'Brush::ResidualEvaluator']]]
 ];

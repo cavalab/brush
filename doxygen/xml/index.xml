@@ -185,6 +185,7 @@
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a652aba735323fddf7bf79407e7e4fc83" kind="variable"><name>features_of_type</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a23f1c86e056b6806e7fa66c8fe6ea9ff" kind="variable"><name>features</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1ade105f069d4f745d44374b7b8a3a9b0d" kind="variable"><name>y</name></member>
+    <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a2a4ee97f34849ce373a1013c71a8c575" kind="variable"><name>weight_labels</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a1a8a1e77afdecb032696bdf38e5c424c" kind="variable"><name>classification</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a8a1a428f46a5c80322000f4bef0a09d4" kind="variable"><name>Xref</name></member>
     <member refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aae2b4b532ccc55a95f65b75a5cd9e176" kind="variable"><name>validation_size</name></member>
@@ -230,6 +231,7 @@
     <member refid="d7/da5/classDataset_1a652aba735323fddf7bf79407e7e4fc83" kind="variable"><name>features_of_type</name></member>
     <member refid="d7/da5/classDataset_1a23f1c86e056b6806e7fa66c8fe6ea9ff" kind="variable"><name>features</name></member>
     <member refid="d7/da5/classDataset_1ade105f069d4f745d44374b7b8a3a9b0d" kind="variable"><name>y</name></member>
+    <member refid="d7/da5/classDataset_1a2a4ee97f34849ce373a1013c71a8c575" kind="variable"><name>weight_labels</name></member>
     <member refid="d7/da5/classDataset_1a1a8a1e77afdecb032696bdf38e5c424c" kind="variable"><name>classification</name></member>
     <member refid="d7/da5/classDataset_1a8a1a428f46a5c80322000f4bef0a09d4" kind="variable"><name>Xref</name></member>
     <member refid="d7/da5/classDataset_1aae2b4b532ccc55a95f65b75a5cd9e176" kind="variable"><name>validation_size</name></member>
@@ -368,7 +370,7 @@
     <member refid="d0/d75/classBrush_1_1Engine_1a426bf144e6990e58cb1b1347c4a5795d" kind="function"><name>~Engine</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a0a0e4e088dbbecf8f1bff5a0c04ba4ad" kind="function"><name>print_progress</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a215399033d10c86535f344e54937ea01" kind="function"><name>calculate_stats</name></member>
-    <member refid="d0/d75/classBrush_1_1Engine_1aec7d75a8630fc1ef7bbc62aa16cc562d" kind="function"><name>print_stats</name></member>
+    <member refid="d0/d75/classBrush_1_1Engine_1a29ba7f28cc1126b57fcadb2a405175d6" kind="function"><name>print_stats</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a7c02eca29f421b7242a346ceaefd622b" kind="function"><name>get_params</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a7fdb1ff2afedbde73b8cf91d667f98b6" kind="function"><name>set_params</name></member>
     <member refid="d0/d75/classBrush_1_1Engine_1a25c352fff846ce0a5ce45bfe65cab739" kind="function"><name>get_search_space</name></member>
@@ -500,6 +502,9 @@
   <compound refid="d9/d1b/structBrush_1_1Function" kind="struct"><name>Brush::Function</name>
     <member refid="d9/d1b/structBrush_1_1Function_1a9ded8f668ece5beef07a87c790409fd7" kind="function"><name>operator()</name></member>
   </compound>
+  <compound refid="db/d81/structBrush_1_1Function_3_01N_01_4" kind="struct"><name>Brush::Function&lt; N &gt;</name>
+    <member refid="db/d81/structBrush_1_1Function_3_01N_01_4_1a3d049c065edf83587850897f953a4067" kind="function"><name>operator()</name></member>
+  </compound>
   <compound refid="d0/de7/structBrush_1_1Function_3_01NodeType_1_1Abs_01_4" kind="struct"><name>Brush::Function&lt; NodeType::Abs &gt;</name>
     <member refid="d0/de7/structBrush_1_1Function_3_01NodeType_1_1Abs_01_4_1abdd77d24611490d859bede2368e59c3d" kind="function"><name>operator()</name></member>
   </compound>
@@ -608,6 +613,9 @@
     <member refid="d4/d1b/structBrush_1_1Function_3_01NodeType_1_1Or_01_4_1a60f4d15045ba85e01cf3b011f24ebc48" kind="function"><name>operator()</name></member>
     <member refid="d4/d1b/structBrush_1_1Function_3_01NodeType_1_1Or_01_4_1af382cf2bf20f319dddfe2fa34da97d17" kind="function"><name>operator()</name></member>
   </compound>
+  <compound refid="d1/dd7/structBrush_1_1Function_3_01NodeType_1_1Ordimax_01_4" kind="struct"><name>Brush::Function&lt; NodeType::Ordimax &gt;</name>
+    <member refid="d1/dd7/structBrush_1_1Function_3_01NodeType_1_1Ordimax_01_4_1a20186b3badccf1fdeafef3da03fa879c" kind="function"><name>operator()</name></member>
+  </compound>
   <compound refid="da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4" kind="struct"><name>Brush::Function&lt; NodeType::Pow &gt;</name>
     <member refid="da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_1a27f94207df3117709c47c6a70a46d385" kind="function"><name>operator()</name></member>
   </compound>
@@ -681,7 +689,9 @@
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1af679e70e78c8b0622ebd205bb91c5ffd" kind="function"><name>init</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a4fbf8d65d5cfe6e28c655d6c2a543902" kind="function"><name>fit</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a218a35f9e8ce6f508f54f2d6d17bc671" kind="function"><name>fit</name></member>
+    <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a6fe7b76ca04c1ec6fac85d4ae2259768" kind="function"><name>fit</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a96d05b4f293705a35f00f5f60db18a11" kind="function"><name>fit</name></member>
+    <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a9bf960d336b55c580028d19b14cee4e9" kind="function"><name>fit</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a15dc7faff44f161a16c3919d2659bd7f" kind="function"><name>replace_program</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1aebc1dd241fc84ad8fd0a9fb0bdb562e7" kind="function"><name>replace_program</name></member>
     <member refid="de/d83/classBrush_1_1Pop_1_1Individual_1a4a67784960128ceeb0df3aac10c74cc1" kind="function"><name>predict</name></member>
@@ -861,10 +871,15 @@
     <member refid="d1/d3a/structBrush_1_1Node_1ac5f37d638625468ed68de599a2a7d968" kind="variable"><name>feature</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1a2875e5aa77054658c071f7b0d7103e68" kind="variable"><name>feature_type</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3" kind="variable"><name>split_categories</name></member>
+    <member refid="d1/d3a/structBrush_1_1Node_1a6c6be2e46e6f2cef74579791d5362a4f" kind="variable"><name>point_coefficients</name></member>
+    <member refid="d1/d3a/structBrush_1_1Node_1a1f6db314659bad055b65a37db409909d" kind="variable"><name>point_bias</name></member>
+    <member refid="d1/d3a/structBrush_1_1Node_1ad14be2dd6522ca0f6992669c944ce611" kind="variable"><name>point_max_abs</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1abee9ab1ef7eb2e12dcf45db1bbddf25a" kind="variable"><name>keep_split_feature</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1adcd17b2d50bd124218a1ed472369d461" kind="function"><name>Node</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1a62f7ba79b38e86e54488e5dd9a6bdc93" kind="function"><name>Node</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1a24ab653c36833ab9cd301efe99b39d5f" kind="function"><name>set_signature</name></member>
+    <member refid="d1/d3a/structBrush_1_1Node_1af15748c6e5bcd10c5aa39976d2c79d1b" kind="function"><name>set_boolean_group_arity</name></member>
+    <member refid="d1/d3a/structBrush_1_1Node_1a92172763a5373d4d334558212e575cb9" kind="function"><name>set_point_sum_arity</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1a99e9db58c89646c630fb9d54b41ff2ba" kind="function"><name>init</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1aaddaf7903795dfdcad487234d6dc380e" kind="function"><name>get_name</name></member>
     <member refid="d1/d3a/structBrush_1_1Node_1af621eb9463a3ed3434841565a849c03b" kind="function"><name>get_model</name></member>
@@ -908,10 +923,15 @@
     <member refid="d8/d49/structNode_1ac5f37d638625468ed68de599a2a7d968" kind="variable"><name>feature</name></member>
     <member refid="d8/d49/structNode_1a2875e5aa77054658c071f7b0d7103e68" kind="variable"><name>feature_type</name></member>
     <member refid="d8/d49/structNode_1afbf234a5b9d72531c4546dac6e6b53b3" kind="variable"><name>split_categories</name></member>
+    <member refid="d8/d49/structNode_1a6c6be2e46e6f2cef74579791d5362a4f" kind="variable"><name>point_coefficients</name></member>
+    <member refid="d8/d49/structNode_1a1f6db314659bad055b65a37db409909d" kind="variable"><name>point_bias</name></member>
+    <member refid="d8/d49/structNode_1ad14be2dd6522ca0f6992669c944ce611" kind="variable"><name>point_max_abs</name></member>
     <member refid="d8/d49/structNode_1abee9ab1ef7eb2e12dcf45db1bbddf25a" kind="variable"><name>keep_split_feature</name></member>
     <member refid="d8/d49/structNode_1adcd17b2d50bd124218a1ed472369d461" kind="function"><name>Node</name></member>
     <member refid="d8/d49/structNode_1a62f7ba79b38e86e54488e5dd9a6bdc93" kind="function"><name>Node</name></member>
     <member refid="d8/d49/structNode_1a24ab653c36833ab9cd301efe99b39d5f" kind="function"><name>set_signature</name></member>
+    <member refid="d8/d49/structNode_1af15748c6e5bcd10c5aa39976d2c79d1b" kind="function"><name>set_boolean_group_arity</name></member>
+    <member refid="d8/d49/structNode_1a92172763a5373d4d334558212e575cb9" kind="function"><name>set_point_sum_arity</name></member>
     <member refid="d8/d49/structNode_1a99e9db58c89646c630fb9d54b41ff2ba" kind="function"><name>init</name></member>
     <member refid="d8/d49/structNode_1aaddaf7903795dfdcad487234d6dc380e" kind="function"><name>get_name</name></member>
     <member refid="d8/d49/structNode_1af621eb9463a3ed3434841565a849c03b" kind="function"><name>get_model</name></member>
@@ -1000,6 +1020,21 @@
     <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
   </compound>
+  <compound refid="d6/db7/structBrush_1_1Operator_3_01NodeType_1_1Geq_00_01S_00_01Fit_01_4" kind="struct"><name>Brush::Operator&lt; NodeType::Geq, S, Fit &gt;</name>
+    <member refid="d6/db7/structBrush_1_1Operator_3_01NodeType_1_1Geq_00_01S_00_01Fit_01_4_1a99f05bcf1ec0c227b99d25f91a3945b4" kind="typedef"><name>RetType</name></member>
+    <member refid="d6/db7/structBrush_1_1Operator_3_01NodeType_1_1Geq_00_01S_00_01Fit_01_4_1a76b3681bd50a48be8546038a1ade4ebe" kind="typedef"><name>Arg</name></member>
+    <member refid="d6/db7/structBrush_1_1Operator_3_01NodeType_1_1Geq_00_01S_00_01Fit_01_4_1a0773b823b058b3afdaa2b2c1d94bd93c" kind="typedef"><name>W</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" kind="typedef"><name>ArgTypes</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
+    <member refid="d6/db7/structBrush_1_1Operator_3_01NodeType_1_1Geq_00_01S_00_01Fit_01_4_1a2fe17dbab748187de4de8b9f14673367" kind="function"><name>eval</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
+  </compound>
   <compound refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4" kind="struct"><name>Brush::Operator&lt; NodeType::MeanLabel, S, Fit &gt;</name>
     <member refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4_1a7c8549ef9aed9cb5fd5cb47126f3731c" kind="typedef"><name>RetType</name></member>
     <member refid="d9/d5e/structBrush_1_1Operator_3_01NodeType_1_1MeanLabel_00_01S_00_01Fit_01_4_1a6d0ef851de4d7697f92b8180647ff3ca" kind="typedef"><name>W</name></member>
@@ -1016,6 +1051,37 @@
     <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
   </compound>
+  <compound refid="dd/d90/structBrush_1_1Operator_3_01NodeType_1_1Ordimax_00_01S_00_01Fit_01_4" kind="struct"><name>Brush::Operator&lt; NodeType::Ordimax, S, Fit &gt;</name>
+    <member refid="dd/d90/structBrush_1_1Operator_3_01NodeType_1_1Ordimax_00_01S_00_01Fit_01_4_1ac26b54c434b192fc88b6c4c5a05447ce" kind="typedef"><name>RetType</name></member>
+    <member refid="dd/d90/structBrush_1_1Operator_3_01NodeType_1_1Ordimax_00_01S_00_01Fit_01_4_1ad71e8af274486d700a5991b2349c5cfa" kind="typedef"><name>Arg</name></member>
+    <member refid="dd/d90/structBrush_1_1Operator_3_01NodeType_1_1Ordimax_00_01S_00_01Fit_01_4_1a31d6b5393cc1dd5e80ad6aa554f6fb79" kind="typedef"><name>W</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" kind="typedef"><name>ArgTypes</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
+    <member refid="dd/d90/structBrush_1_1Operator_3_01NodeType_1_1Ordimax_00_01S_00_01Fit_01_4_1ad3a3339a9374c993c04ab5b4d0422ba3" kind="function"><name>eval</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
+  </compound>
+  <compound refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4" kind="struct"><name>Brush::Operator&lt; NodeType::PointSum, S, Fit &gt;</name>
+    <member refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4_1ace1324378b21900ca1062efa92649f9a" kind="typedef"><name>RetType</name></member>
+    <member refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4_1a9205a19d829117c8759c8b488167953f" kind="typedef"><name>Scalar</name></member>
+    <member refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4_1a646ce4e09f352aedf99f11c849865333" kind="typedef"><name>Arg</name></member>
+    <member refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4_1a26d07c970a28c5375c78c6ebb6f56df9" kind="typedef"><name>W</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" kind="typedef"><name>ArgTypes</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
+    <member refid="dd/de2/structBrush_1_1Operator_3_01NodeType_1_1PointSum_00_01S_00_01Fit_01_4_1a99b916ca37d2485efd225e3972b92149" kind="function"><name>eval</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
+  </compound>
   <compound refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4" kind="struct"><name>Brush::Operator&lt; NodeType::Terminal, S, Fit &gt;</name>
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a13deb85d16b607e4842e7c0277db79c8" kind="typedef"><name>RetType</name></member>
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a5176127947597b2158c8cd5984cb276f" kind="typedef"><name>W</name></member>
@@ -1024,6 +1090,21 @@
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1abdd14cf2ac2304719c18f90743c254fd" kind="function"><name>eval</name></member>
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a487a371e8cbc92c97354ddae4d0c0ff7" kind="function"><name>eval</name></member>
     <member refid="dd/d88/structBrush_1_1Operator_3_01NodeType_1_1Terminal_00_01S_00_01Fit_01_4_1a936cf115e4d95aed91817fcf1bb9c084" kind="function"><name>get</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aa5b346d1e3f98fb2de6b9d7c09ddc958" kind="function"><name>get_kids_seq</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1ab1ff8e429a35176b81c19079cd1397c4" kind="function"><name>apply</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a3510e6cd8f26f1f30ab53dcfafe08025" kind="variable"><name>ArgCount</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5f08ba3c3b0e39c54b830845eba40b68" kind="variable"><name>F</name></member>
+  </compound>
+  <compound refid="dd/dfc/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Nodeeda28f8a07addd321ba8ee0e6c808d70" kind="struct"><name>Brush::Operator&lt; NT, S, Fit, enable_if_t&lt; is_in_v&lt; NT, NodeType::Any, NodeType::All &gt; &gt; &gt;</name>
+    <member refid="dd/dfc/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Nodeeda28f8a07addd321ba8ee0e6c808d70_1a44519943e059e2df265b1860b8576608" kind="typedef"><name>RetType</name></member>
+    <member refid="dd/dfc/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Nodeeda28f8a07addd321ba8ee0e6c808d70_1a3ff3ed0b80ee4d1b16dbb7716ccb4727" kind="typedef"><name>Scalar</name></member>
+    <member refid="dd/dfc/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Nodeeda28f8a07addd321ba8ee0e6c808d70_1aca3fbc7c5b1a46b8cdbce53d4b94e772" kind="typedef"><name>W</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1aac4569e4a053f6bc685262dc81667d73" kind="typedef"><name>ArgTypes</name></member>
+    <member refid="dc/d31/structBrush_1_1Operator_1a5a0ceadaff7a8c69f145e7d404289292" kind="typedef"><name>NthType</name></member>
+    <member refid="dd/dfc/structBrush_1_1Operator_3_01NT_00_01S_00_01Fit_00_01enable__if__t_3_01is__in__v_3_01NT_00_01Nodeeda28f8a07addd321ba8ee0e6c808d70_1ab75bc7c3a74856e69361b2bc5fba5272" kind="function"><name>eval</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1a09fa4721bd510aacdb5402dc4ce4b5ac" kind="function"><name>Operator</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1aaec0f40fab5b4ff38f85438b4318a75e" kind="function"><name>get_kids</name></member>
     <member refid="dc/d31/structBrush_1_1Operator_1adacda16451b79334b65dd65cc2376cb9" kind="function"><name>get_kid</name></member>
@@ -1072,10 +1153,27 @@
     <member refid="dc/d91/structBrush_1_1OptimizerSummary_1a445626b389af9b957a3df56919650fa9" kind="variable"><name>JacobianEvaluations</name></member>
     <member refid="dc/d91/structBrush_1_1OptimizerSummary_1ad48f59adb9bd1ef842a04b446af078e7" kind="variable"><name>Success</name></member>
   </compound>
+  <compound refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator" kind="struct"><name>Brush::OrdinalResidualEvaluator</name>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1af2e88d9802eb8ae34a22371484fa8809" kind="typedef"><name>Scalar</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1a6a04364cfd4165684f612f8f8faa873d" kind="variable"><name>branch</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1aad3d9b3b8544e098acee8d7e0d50b907" kind="variable"><name>dataset</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1a444237b31df47aa449dd93caafa48b30" kind="variable"><name>targets</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1ae148e304f2a5ee29b13776aad0837284" kind="variable"><name>class_weights</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1ae1e93c3049c19cb7a3313e71ccedeae7" kind="variable"><name>num_parameters</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1ad300b514cb478a493874c3a0f4d751a8" kind="function"><name>operator()</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1a5b6f76c08c6362e6865066170c48fa49" kind="function"><name>NumParameters</name></member>
+    <member refid="d9/d6e/structBrush_1_1OrdinalResidualEvaluator_1a616db275de1fcd4963f84f78e7392b37" kind="function"><name>NumResiduals</name></member>
+  </compound>
   <compound refid="de/deb/structBrush_1_1Parameters" kind="struct"><name>Brush::Parameters</name>
+    <member refid="de/deb/structBrush_1_1Parameters_1a983944582dc3563c173a73b096a34480" kind="variable"><name>DEFAULT_OPTIMIZER_MAX_ITERATIONS</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1abe9f1394bdf123d3186976d50bb89a70" kind="variable"><name>random_state</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1aa3266a1e88b1d869a94ab3b21152beda" kind="variable"><name>verbosity</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1ad8ff63e4d1845c0b7fd85532e5edb48c" kind="variable"><name>mode</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a59abfa66de5d17dcaf8dba17dc252a7f" kind="variable"><name>multiclf_root</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a1c85c6f1d90dcfea698a361e45a2d1d2" kind="variable"><name>regression_root</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a3df9dea774979197d43d0bc0415a7ac6" kind="variable"><name>point_sum_terms</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a10079dd6a687a8a88295910d10de3cda" kind="variable"><name>point_sum_max_abs</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1aaffd16df2f31d244d3836a4f157f6383" kind="variable"><name>optimizer_max_iterations</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1acd37c52e411d17126bff22dca19f0408" kind="variable"><name>current_gen</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1a139004f9fa652376afabd690dac242e5" kind="variable"><name>pop_size</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1ae8174a3006e30812afa63f1d74aeb6e9" kind="variable"><name>max_gens</name></member>
@@ -1124,6 +1222,16 @@
     <member refid="de/deb/structBrush_1_1Parameters_1a32be1d9b49a8ce5636de4828a15ec6c1" kind="function"><name>get_max_gens</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1afed0556e44457c8ef23a69631ae8561e" kind="function"><name>set_bandit</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1a59c69b664a2053e98eaaa42a93bbfc60" kind="function"><name>get_bandit</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1aa8d04314301dd20dca7eea0d80b38b51" kind="function"><name>set_multiclf_root</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1ae7df65e946ee3150d20de44d076a5210" kind="function"><name>get_multiclf_root</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a294b72358fb6cfb1ca112ac57ad2506a" kind="function"><name>set_regression_root</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a56c45b73d0c8a0c4e8f3e4931a0f2afc" kind="function"><name>get_regression_root</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1ae5c7986fcc29c78b044d0fb646815665" kind="function"><name>set_point_sum_terms</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1afb06d1f3ae18c0baefd3f21c3809f42c" kind="function"><name>get_point_sum_terms</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a9d040334c827da6618baf29133863ca8" kind="function"><name>set_point_sum_max_abs</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1ac21e586f4a2e31fd0c1a61b63fc00942" kind="function"><name>get_point_sum_max_abs</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a6509c74b1a7e2a2c6dbb864e1373f7d2" kind="function"><name>set_optimizer_max_iterations</name></member>
+    <member refid="de/deb/structBrush_1_1Parameters_1a94ee10c858927d64100d640bf30155bd" kind="function"><name>get_optimizer_max_iterations</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1a0ca031442d56216059f5fe520d493b9b" kind="function"><name>set_max_stall</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1a60eb890e9354559600d21c46e310bdd2" kind="function"><name>get_max_stall</name></member>
     <member refid="de/deb/structBrush_1_1Parameters_1a1961e03a4ec41dcc0fd1d384ebeca6cd" kind="function"><name>set_max_time</name></member>
@@ -1247,6 +1355,7 @@
     <member refid="db/d88/structBrush_1_1Program_1af1f9858cdb8c05bdcf5db55cab745f7c" kind="function"><name>depth_to_reach</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a8ed721f103dd63c7adfc2934340097b4" kind="function"><name>fit</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a350b96354957313b24d0558d46a67fae" kind="function"><name>fit</name></member>
+    <member refid="db/d88/structBrush_1_1Program_1a46e7c23a16a2ac71703cd6fcaf0187d8" kind="function"><name>fit</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a77c68cab4b94b4f3b4e7c74c61446952" kind="function"><name>replace_program</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a0e4050b85e3f7c741d51d9eb243bdc8a" kind="function"><name>replace_program</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a6a1237f15d7b9cc1e825e1a3213df58e" kind="function"><name>predict_with_weights</name></member>
@@ -1255,10 +1364,13 @@
     <member refid="db/d88/structBrush_1_1Program_1aae1a9e6d998ac210bb41566bf74d2cbf" kind="function"><name>predict</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a9e0114cb8da8698b0db76f67ce5d22e3" kind="function"><name>predict</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a166fc75406fd631070f4477a367c4bb8" kind="function"><name>predict_proba</name></member>
+    <member refid="db/d88/structBrush_1_1Program_1ad88e240744de14923074013f8e2ead47" kind="function"><name>predict_ordinal_logits</name></member>
     <member refid="db/d88/structBrush_1_1Program_1af62fee4f37c3a748c68505986a979ba3" kind="function"><name>fit</name></member>
+    <member refid="db/d88/structBrush_1_1Program_1ac40f5dbb1bcd41ccd858d96997f05dd3" kind="function"><name>fit</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a59371dd699ddbb0bdb3b27237cb40e76" kind="function"><name>predict</name></member>
     <member refid="db/d88/structBrush_1_1Program_1ad63eebe3f515f9b229617c1df623b30d" kind="function"><name>predict_proba</name></member>
-    <member refid="db/d88/structBrush_1_1Program_1a5fe40eb78abe0b181083a5629b6e419a" kind="function"><name>update_weights</name></member>
+    <member refid="db/d88/structBrush_1_1Program_1adbd23c715652fa6af9465426b7f58443" kind="function"><name>update_weights</name></member>
+    <member refid="db/d88/structBrush_1_1Program_1ae7099686901ff811dc29d9eacd8c542d" kind="function"><name>fit_ordinal</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a990bd3691f3b3e2b7ff479bcd4231479" kind="function"><name>get_n_weights</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a8bee1c866051b3e11c017cdf29b46eb7" kind="function"><name>get_weights</name></member>
     <member refid="db/d88/structBrush_1_1Program_1a5ba9c69ade043cacb917dfb654a57834" kind="function"><name>set_weights</name></member>
@@ -1285,9 +1397,9 @@
     <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1abbb4f20316b249acc974d8d93e40d290" kind="function"><name>operator()</name></member>
     <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1aacc8ae1bb24e82c79735d70e81f9549f" kind="function"><name>NumParameters</name></member>
     <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1a136ca20e2ed36d766fce49a9871f2ae8" kind="function"><name>NumResiduals</name></member>
-    <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1ae7d77c6a5f27bb638c156ccfee0f0d97" kind="function"><name>GetProgram</name></member>
-    <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1a7944b5155a9e8fe6ba66bb5ba0af0011" kind="function"><name>GetDataset</name></member>
-    <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1a23e464d5154ea6803160a9a37b4181b8" kind="function"><name>GetTarget</name></member>
+    <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1ae7fbd981f3457fc1a6a2abf788d74771" kind="function"><name>GetProgram</name></member>
+    <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1a3398a1576ff7cd32f3cce2d17658a1cf" kind="function"><name>GetDataset</name></member>
+    <member refid="d4/d70/structBrush_1_1ResidualEvaluator_1ac3ab40aa7cfc9ae2466b4da45fba3f91" kind="function"><name>GetTarget</name></member>
   </compound>
   <compound refid="dd/d20/classarray_1_1reverse__iterator" kind="class"><name>array::reverse_iterator</name>
   </compound>
@@ -1529,6 +1641,9 @@
   <compound refid="d6/d2d/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1And_00_01NodeType_1_1Or_01_4_01_4_01_4" kind="struct"><name>Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::And, NodeType::Or &gt; &gt; &gt;</name>
     <member refid="d6/d2d/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1And_00_01NodeType_1_1Or_01_4_01_4_01_4_1a6a02ef36981e59d2dced152361fa6666" kind="typedef"><name>type</name></member>
   </compound>
+  <compound refid="d5/df2/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Any_00_01NodeType_1_1All_01_4_01_4_01_4" kind="struct"><name>Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::Any, NodeType::All &gt; &gt; &gt;</name>
+    <member refid="d5/df2/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1Any_00_01NodeType_1_1All_01_4_01_4_01_4_1ab33a6fed610e4b2423bddb6e925d4240" kind="typedef"><name>type</name></member>
+  </compound>
   <compound refid="dd/d56/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1ArgMax_01_4_01_4_01_4" kind="struct"><name>Brush::Signatures&lt; N, enable_if_t&lt; is_in_v&lt; N, NodeType::ArgMax &gt; &gt; &gt;</name>
     <member refid="dd/d56/structBrush_1_1Signatures_3_01N_00_01enable__if__t_3_01is__in__v_3_01N_00_01NodeType_1_1ArgMax_01_4_01_4_01_4_1a3353e8b14872a14273a89d6cca0d9898" kind="typedef"><name>type</name></member>
   </compound>
@@ -1565,6 +1680,12 @@
   </compound>
   <compound refid="d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4" kind="struct"><name>Brush::Signatures&lt; NodeType::Not &gt;</name>
     <member refid="d3/d91/structBrush_1_1Signatures_3_01NodeType_1_1Not_01_4_1a4a4622b7839490a84bedadb4f7124914" kind="typedef"><name>type</name></member>
+  </compound>
+  <compound refid="df/d5a/structBrush_1_1Signatures_3_01NodeType_1_1Ordimax_01_4" kind="struct"><name>Brush::Signatures&lt; NodeType::Ordimax &gt;</name>
+    <member refid="df/d5a/structBrush_1_1Signatures_3_01NodeType_1_1Ordimax_01_4_1acedcce7dc91d984ac1eb39c2c87e8054" kind="typedef"><name>type</name></member>
+  </compound>
+  <compound refid="d4/d09/structBrush_1_1Signatures_3_01NodeType_1_1PointSum_01_4" kind="struct"><name>Brush::Signatures&lt; NodeType::PointSum &gt;</name>
+    <member refid="d4/d09/structBrush_1_1Signatures_3_01NodeType_1_1PointSum_01_4_1a531690c2058c7f626c806e4e5c369725" kind="typedef"><name>type</name></member>
   </compound>
   <compound refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4" kind="struct"><name>Brush::Signatures&lt; NodeType::Softmax &gt;</name>
     <member refid="db/d1c/structBrush_1_1Signatures_3_01NodeType_1_1Softmax_01_4_1a9d9f0bb56d44130476e0c6f3c510d043" kind="typedef"><name>unaryTuple</name></member>
@@ -1864,7 +1985,8 @@
     <member refid="d7/dfc/classvector_1a2396209900e8f592db1f0b2467f7d899" kind="variable"><name>elements</name></member>
   </compound>
   <compound refid="d7/d79/structBrush_1_1WeightOptimizer" kind="struct"><name>Brush::WeightOptimizer</name>
-    <member refid="d7/d79/structBrush_1_1WeightOptimizer_1adf10a81e030a892b726e69c73284843c" kind="function"><name>update</name></member>
+    <member refid="d7/d79/structBrush_1_1WeightOptimizer_1a32bdfb55e3d028c0c81012fc31dfaa42" kind="function"><name>update_ordinal</name></member>
+    <member refid="d7/d79/structBrush_1_1WeightOptimizer_1a9a873b76ca3213188b14d1f68e69d633" kind="function"><name>update</name></member>
   </compound>
   <compound refid="da/d54/structBrush_1_1WeightType" kind="struct"><name>Brush::WeightType</name>
     <member refid="da/d54/structBrush_1_1WeightType_1a40f52b2a8e4a4371254dc7545cc1a1af" kind="typedef"><name>type</name></member>
@@ -1924,6 +2046,10 @@
     <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a5899c0d045d3a748ff08343f578992e4" kind="enumvalue"><name>CustomUnaryOp</name></member>
     <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab301448504f668a662d6cc14b2e62182" kind="enumvalue"><name>CustomBinaryOp</name></member>
     <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ad7ef4eb5c359fda634e34511047fee18" kind="enumvalue"><name>CustomSplit</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a8959c8a2039bfe370961ba377cb2c431" kind="enumvalue"><name>Ordimax</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" kind="enumvalue"><name>Any</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" kind="enumvalue"><name>All</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8a11140b574f5e27542d592318cecedec7" kind="enumvalue"><name>PointSum</name></member>
     <member refid="dc/d5c/namespaceBrush_1ae591329af27c88b714d0f92b86276366" kind="enum"><name>ProgramType</name></member>
     <member refid="dc/d5c/namespaceBrush_1ae591329af27c88b714d0f92b86276366abe2f9eac301f8c5b7acffd6b3c458faa" kind="enumvalue"><name>Regressor</name></member>
     <member refid="dc/d5c/namespaceBrush_1ae591329af27c88b714d0f92b86276366a3cdc33a35d0e4f3b9bae953babd8f9b4" kind="enumvalue"><name>BinaryClassifier</name></member>
@@ -1997,6 +2123,8 @@
     <member refid="dc/d5c/namespaceBrush_1a53cdba1e843851199f3be9be32f5acdf" kind="variable"><name>NodeNameType</name></member>
     <member refid="dc/d5c/namespaceBrush_1abfd0b15e0aacec494262585ad04fd79b" kind="variable"><name>NodeTypeName</name></member>
     <member refid="dc/d5c/namespaceBrush_1a5720ee549e0df722bd77a7495c0c6f60" kind="variable"><name>MAX_ARGS</name></member>
+    <member refid="dc/d5c/namespaceBrush_1ac499202f74378a7a2725a8acc354d9d5" kind="variable"><name>MAX_BOOLEAN_GROUP_ARGS</name></member>
+    <member refid="dc/d5c/namespaceBrush_1ae005652b6946457e87f8246323cd6c5e" kind="variable"><name>MAX_POINT_SUM_ARGS</name></member>
     <member refid="dc/d5c/namespaceBrush_1a96ba9dd2b16a0a3b8f63eeacf7f55a7c" kind="variable"><name>all_same_v</name></member>
     <member refid="dc/d5c/namespaceBrush_1a7e323244b7b57c08d6816a009e74eec6" kind="variable"><name>is_one_of_v</name></member>
     <member refid="dc/d5c/namespaceBrush_1ae997c702078cc1c68f8c951c331fdf51" kind="variable"><name>stride</name></member>
@@ -2015,7 +2143,8 @@
     <member refid="dc/d5c/namespaceBrush_1a58948e8e175aae197197ef454a3a9e13" kind="function"><name>NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</name></member>
     <member refid="dc/d5c/namespaceBrush_1a8cfe33753dda03e1480fdcbe62e1885d" kind="function"><name>to_json</name></member>
     <member refid="dc/d5c/namespaceBrush_1a20d08fdc417fcb203d6cae91abfa4bff" kind="function"><name>from_json</name></member>
-    <member refid="dc/d5c/namespaceBrush_1a47214a87c664b933f4f44f7b7e783716" kind="function"><name>NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a5d631cda41e01f134b4f7f023d1f3c7c" kind="function"><name>to_json</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a505d9c0e9d80e1b3f3bceaaad5ed13af" kind="function"><name>from_json</name></member>
     <member refid="dc/d5c/namespaceBrush_1a295fffe6ae57b4a3c871c7cfe1450e1d" kind="function"><name>DispatchOp</name></member>
     <member refid="dc/d5c/namespaceBrush_1a02bcd61ef8c59e49c6e62f6893ba981c" kind="function"><name>DispatchOp</name></member>
     <member refid="dc/d5c/namespaceBrush_1a613f142cf27eb135a3eb1ba07bbfaffc" kind="function"><name>operator&lt;&lt;</name></member>
@@ -2041,8 +2170,11 @@
     <member refid="dc/d5c/namespaceBrush_1a4313dfea75f348899b090fc4ff693355" kind="function"><name>operator&amp;=</name></member>
     <member refid="dc/d5c/namespaceBrush_1a20d0b50b0026213db8165328e276c73f" kind="function"><name>operator|=</name></member>
     <member refid="dc/d5c/namespaceBrush_1a5f45985af0c3837f5eea9a9806768bb4" kind="function"><name>operator^=</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a165f1da6aef5483d2f9ab7f126e0cace" kind="function"><name>BinaryLogLossResiduals</name></member>
     <member refid="dc/d5c/namespaceBrush_1ab70b101224f05ee7cb285e1212137053" kind="function"><name>to_json</name></member>
     <member refid="dc/d5c/namespaceBrush_1a2360e8e22462df83dc799c8096ce5938" kind="function"><name>from_json</name></member>
+    <member refid="dc/d5c/namespaceBrush_1a0190df23eb74e769194a40b7acbdf4a9" kind="function"><name>boolean_group_signature_hash</name></member>
+    <member refid="dc/d5c/namespaceBrush_1aea7b8971273bfbbc85b8dc989d0f08c5" kind="function"><name>point_sum_signature_hash</name></member>
     <member refid="dc/d5c/namespaceBrush_1af6e4b7d5bbd50f46f8c96a356e19bdae" kind="function"><name>calc_initial_weight</name></member>
     <member refid="dc/d5c/namespaceBrush_1a7d1315460dd7c6eb76e3ace99d4aad03" kind="function"><name>generate_terminals</name></member>
     <member refid="dc/d5c/namespaceBrush_1a819e6d35661a163c3f40d927766a3213" kind="function"><name>RandomDequeue</name></member>
@@ -2066,6 +2198,7 @@
     <member refid="d9/d1c/namespaceBrush_1_1Data_1aeec1ea0d55dd44db207801471be4f09c" kind="typedef"><name>State</name></member>
     <member refid="d9/d1c/namespaceBrush_1_1Data_1a024bc26071be66d565dd66852c79ada2" kind="variable"><name>StateTypes</name></member>
     <member refid="d9/d1c/namespaceBrush_1_1Data_1a6c00d36ba6aefd852544da96a089754a" kind="function"><name>StateType</name></member>
+    <member refid="d9/d1c/namespaceBrush_1_1Data_1a3e03d8fbd2139c62e53d77a5cf7c5c20" kind="function"><name>checked_boolean_values</name></member>
     <member refid="d9/d1c/namespaceBrush_1_1Data_1a82683b7af172813488ef4db81905de67" kind="function"><name>check_type</name></member>
     <member refid="d9/d1c/namespaceBrush_1_1Data_1a5e5f876d004717e85c08b7661e090e29" kind="function"><name>cast_type</name></member>
     <member refid="d9/d1c/namespaceBrush_1_1Data_1ad1be6b37dda8f94db59996bc060e5e2e" kind="function"><name>operator&lt;&lt;</name></member>
@@ -2123,12 +2256,13 @@
     <member refid="d7/da9/namespaceBrush_1_1Split_1af04abf98b358d36e56f13fe41110f9c3" kind="function"><name>threshold_mask</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a6271c8c5797d64f510a2af77f22e92a8" kind="function"><name>threshold_mask</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" kind="function"><name>gini_impurity_index</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1aebbc8cf8fbcfa5f4116f513947eff7a4" kind="function"><name>gain</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1aa8ca793cf9f7c571d95c5d25178a33dc" kind="function"><name>gain</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a001740e0281a7ba6e86bb1107751126c" kind="function"><name>get_thresholds</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" kind="function"><name>best_category_split</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1a74f705633c06d8dfb7bcb0f90ed4c67d" kind="function"><name>best_category_split</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" kind="function"><name>get_best_split</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" kind="function"><name>category_mask</name></member>
-    <member refid="d7/da9/namespaceBrush_1_1Split_1a1a529e8eb8f73d66274875fa7ac3ab6e" kind="function"><name>best_threshold</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1abd11a57475fcf15fb6d64ac27e1cd369" kind="function"><name>best_float_threshold</name></member>
+    <member refid="d7/da9/namespaceBrush_1_1Split_1a32fd5461b3492de9b6da948faabb3c6f" kind="function"><name>best_threshold</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a98df1add5558010566f66dd425d8e7f3" kind="function"><name>get_best_threshold_by_type</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1af8a4ba5a5244dc49523252f600a1ef80" kind="function"><name>get_best_thresholds</name></member>
     <member refid="d7/da9/namespaceBrush_1_1Split_1a95a1d89dbcce9a23948e284b31bdea96" kind="function"><name>stitch</name></member>
@@ -2226,12 +2360,13 @@
     <member refid="de/dd1/namespaceSplit_1a410b9c37ae273abf00f0697c82e90107" kind="function"><name>threshold_mask</name></member>
     <member refid="de/dd1/namespaceSplit_1af4db5ae1dea3133b0d28f43cae62e322" kind="function"><name>threshold_mask</name></member>
     <member refid="de/dd1/namespaceSplit_1acd99d8ce752cff6548bd895f2a3e619f" kind="function"><name>gini_impurity_index</name></member>
-    <member refid="de/dd1/namespaceSplit_1a772b290d6752772afa10f802706cfe58" kind="function"><name>gain</name></member>
+    <member refid="de/dd1/namespaceSplit_1a2f6e8d098910651a320a7eb647d654ca" kind="function"><name>gain</name></member>
     <member refid="de/dd1/namespaceSplit_1a6b748bcbfac42c22bb32903ece27548c" kind="function"><name>get_thresholds</name></member>
-    <member refid="de/dd1/namespaceSplit_1ac67efd752eeb72fecc96a32903c6dd08" kind="function"><name>best_category_split</name></member>
+    <member refid="de/dd1/namespaceSplit_1a926933a0658c35664a6f8fe8955c4357" kind="function"><name>best_category_split</name></member>
     <member refid="de/dd1/namespaceSplit_1ae159012ca02db8ff0c8c13033b410443" kind="function"><name>get_best_split</name></member>
     <member refid="de/dd1/namespaceSplit_1a4e63a010536d37a811366d3cd7c62908" kind="function"><name>category_mask</name></member>
-    <member refid="de/dd1/namespaceSplit_1ae9a12ff741ce0defbbaa20f83312f3ba" kind="function"><name>best_threshold</name></member>
+    <member refid="de/dd1/namespaceSplit_1acd836c4e7f5f919e9311d36c0c0d17c1" kind="function"><name>best_float_threshold</name></member>
+    <member refid="de/dd1/namespaceSplit_1aaaa8e2064308ac1875914e92bcdc95b7" kind="function"><name>best_threshold</name></member>
     <member refid="de/dd1/namespaceSplit_1aedeb49732031f952485d08b549ccfd3f" kind="function"><name>get_best_threshold_by_type</name></member>
     <member refid="de/dd1/namespaceSplit_1a9716791d8adaa9351770e35a489610ad" kind="function"><name>get_best_thresholds</name></member>
     <member refid="de/dd1/namespaceSplit_1ae2c2cd77d0d65db06ba52b438750c9b0" kind="function"><name>stitch</name></member>
@@ -2391,6 +2526,7 @@
     <member refid="d8/dc0/init_8h_1a8213bd26dbb943e499d0e227fa9b3159" kind="variable"><name>MIN_FLT</name></member>
   </compound>
   <compound refid="da/d33/params_8h" kind="file"><name>params.h</name>
+    <member refid="da/d33/params_8h_1a2ceac54c2efe1c2e51e59150eb5162ca" kind="define"><name>BRUSH_PARAMETER_FIELDS</name></member>
   </compound>
   <compound refid="d7/d05/archive_8cpp" kind="file"><name>archive.cpp</name>
   </compound>

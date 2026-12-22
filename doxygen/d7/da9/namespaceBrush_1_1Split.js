@@ -1,10 +1,11 @@
 var namespaceBrush_1_1Split =
 [
     [ "Candidate", "d3/db3/structBrush_1_1Split_1_1Candidate.html", "d3/db3/structBrush_1_1Split_1_1Candidate" ],
-    [ "best_category_split", "d7/da9/namespaceBrush_1_1Split.html#a5ba9fd9ac16ec865ad83272b1f2cec1e", null ],
-    [ "best_threshold", "d7/da9/namespaceBrush_1_1Split.html#a1a529e8eb8f73d66274875fa7ac3ab6e", null ],
+    [ "best_category_split", "d7/da9/namespaceBrush_1_1Split.html#a74f705633c06d8dfb7bcb0f90ed4c67d", null ],
+    [ "best_float_threshold", "d7/da9/namespaceBrush_1_1Split.html#abd11a57475fcf15fb6d64ac27e1cd369", null ],
+    [ "best_threshold", "d7/da9/namespaceBrush_1_1Split.html#a32fd5461b3492de9b6da948faabb3c6f", null ],
     [ "category_mask", "d7/da9/namespaceBrush_1_1Split.html#af6d96c1b19eb0e43b1697db8b926e70b", null ],
-    [ "gain", "d7/da9/namespaceBrush_1_1Split.html#aebbc8cf8fbcfa5f4116f513947eff7a4", null ],
+    [ "gain", "d7/da9/namespaceBrush_1_1Split.html#aa8ca793cf9f7c571d95c5d25178a33dc", null ],
     [ "get_best_split", "d7/da9/namespaceBrush_1_1Split.html#a24e644c7efad294956073ddb550d4598", null ],
     [ "get_best_threshold_by_type", "d7/da9/namespaceBrush_1_1Split.html#a98df1add5558010566f66dd425d8e7f3", null ],
     [ "get_best_thresholds", "d7/da9/namespaceBrush_1_1Split.html#af8a4ba5a5244dc49523252f600a1ef80", null ],

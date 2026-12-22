@@ -32,7 +32,7 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/split.h" line="13" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="16" bodyend="18" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="13" declcolumn="13"/>
         <references refid="da/d41/error_8h_1aa4c550bcd71e4ec1c97b111e1360509a" compoundref="da/d41/error_8h" startline="27">HANDLE_ERROR_THROW</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a31a254e869c995a17b22b0bd5adf9aa4" compoundref="d4/d59/split_8cpp" startline="219" endline="230">threshold_mask&lt; State &gt;</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a31a254e869c995a17b22b0bd5adf9aa4" compoundref="d4/d59/split_8cpp" startline="309" endline="320">threshold_mask&lt; State &gt;</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1ad3da08bcc3527be129a2dee104d10125" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -209,7 +209,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/program/split.h" line="45" column="13" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="45" bodyend="53"/>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a31a254e869c995a17b22b0bd5adf9aa4" compoundref="d4/d59/split_8cpp" startline="219" endline="230">threshold_mask&lt; State &gt;</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a31a254e869c995a17b22b0bd5adf9aa4" compoundref="d4/d59/split_8cpp" startline="309" endline="320">threshold_mask&lt; State &gt;</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
@@ -231,14 +231,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="269" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="269" bodyend="283" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="54" declcolumn="11"/>
-        <references refid="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" compoundref="d4/d59/split_8cpp" startline="269" endline="283">gini_impurity_index</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" compoundref="d4/d59/split_8cpp" startline="269" endline="283">gini_impurity_index</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="361" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="361" bodyend="375" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="54" declcolumn="11"/>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" compoundref="d4/d59/split_8cpp" startline="361" endline="375">gini_impurity_index</references>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a702498ef9571a67ddbd364fa57bd97ea" compoundref="d4/d59/split_8cpp" startline="361" endline="375">gini_impurity_index</referencedby>
       </memberdef>
-      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1aebbc8cf8fbcfa5f4116f513947eff7a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1aa8ca793cf9f7c571d95c5d25178a33dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>float</type>
         <definition>float Brush::Split::gain</definition>
-        <argsstring>(const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, vector&lt; float &gt; unique_classes, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
+        <argsstring>(const ArrayXf &amp;lsplit, const ArrayXf &amp;rsplit, bool classification, vector&lt; float &gt; unique_classes, const vector&lt; float &gt; &amp;class_weights={}, const ArrayXf &amp;left_weight_labels={}, const ArrayXf &amp;right_weight_labels={})</argsstring>
         <name>gain</name>
         <qualifiedname>Brush::Split::gain</qualifiedname>
         <param>
@@ -262,16 +262,26 @@
           <declname>class_weights</declname>
           <defval>{}</defval>
         </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>left_weight_labels</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>right_weight_labels</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="231" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="231" bodyend="267" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="55" declcolumn="11"/>
-        <references refid="d7/da9/namespaceBrush_1_1Split_1aebbc8cf8fbcfa5f4116f513947eff7a4" compoundref="d4/d59/split_8cpp" startline="231" endline="267">gain</references>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="321" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="321" bodyend="359" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="55" declcolumn="11"/>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1aa8ca793cf9f7c571d95c5d25178a33dc" compoundref="d4/d59/split_8cpp" startline="321" endline="359">gain</references>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1ad88c0170839ba79e41dc5715e77abfc8" compoundref="de/d06/utils_8cpp" startline="317" endline="320">Brush::Util::variance</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1aebbc8cf8fbcfa5f4116f513947eff7a4" compoundref="d4/d59/split_8cpp" startline="231" endline="267">gain</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1aa8ca793cf9f7c571d95c5d25178a33dc" compoundref="d4/d59/split_8cpp" startline="321" endline="359">gain</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a001740e0281a7ba6e86bb1107751126c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -294,12 +304,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="58" column="23" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="58" declcolumn="23"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="59" column="23" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="59" declcolumn="23"/>
       </memberdef>
-      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a74f705633c06d8dfb7bcb0f90ed4c67d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d3/db3/structBrush_1_1Split_1_1Candidate" kindref="compound">Candidate</ref></type>
         <definition>Candidate Brush::Split::best_category_split</definition>
-        <argsstring>(const ArrayXi &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
+        <argsstring>(const ArrayXi &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={}, const ArrayXf &amp;weight_labels={})</argsstring>
         <name>best_category_split</name>
         <qualifiedname>Brush::Split::best_category_split</qualifiedname>
         <param>
@@ -319,19 +329,24 @@
           <declname>class_weights</declname>
           <defval>{}</defval>
         </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>weight_labels</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="28" bodyend="179" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="65" declcolumn="15"/>
-        <references refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" compoundref="d4/d59/split_8cpp" startline="28" endline="179">best_category_split</references>
-        <references refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a984ca2353b217a83707d8a6c882be7a8" compoundref="d7/de0/operator_8h" startline="63">Brush::Split::Candidate::categories</references>
-        <references refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a7472a75edb3a9f52f0f215bebc8d156f" compoundref="d7/de0/operator_8h" startline="62">Brush::Split::Candidate::score</references>
-        <references refid="d3/db3/structBrush_1_1Split_1_1Candidate_1aeaf7a764ac819f1c285042d609e45ff6" compoundref="d7/de0/operator_8h" startline="61">Brush::Split::Candidate::threshold</references>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="118" bodyend="269" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="66" declcolumn="15"/>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1a74f705633c06d8dfb7bcb0f90ed4c67d" compoundref="d4/d59/split_8cpp" startline="118" endline="269">best_category_split</references>
+        <references refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a984ca2353b217a83707d8a6c882be7a8" compoundref="d7/de0/operator_8h" startline="64">Brush::Split::Candidate::categories</references>
+        <references refid="d3/db3/structBrush_1_1Split_1_1Candidate_1a7472a75edb3a9f52f0f215bebc8d156f" compoundref="d7/de0/operator_8h" startline="63">Brush::Split::Candidate::score</references>
+        <references refid="d3/db3/structBrush_1_1Split_1_1Candidate_1aeaf7a764ac819f1c285042d609e45ff6" compoundref="d7/de0/operator_8h" startline="62">Brush::Split::Candidate::threshold</references>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1abbcdb6fb60bd2927a57691262f14420a" compoundref="d5/d60/utils_8h" startline="334" endline="341">Brush::Util::unique</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" compoundref="d4/d59/split_8cpp" startline="28" endline="179">best_category_split</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a74f705633c06d8dfb7bcb0f90ed4c67d" compoundref="d4/d59/split_8cpp" startline="118" endline="269">best_category_split</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="d3/db3/structBrush_1_1Split_1_1Candidate" kindref="compound">Candidate</ref></type>
@@ -354,10 +369,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="8" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="8" bodyend="16" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="67" declcolumn="15"/>
-        <references refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" compoundref="d4/d59/split_8cpp" startline="8" endline="16">get_best_split</references>
-        <references refid="d7/da9/namespaceBrush_1_1Split_1af8a4ba5a5244dc49523252f600a1ef80" compoundref="d7/de0/operator_8h" startline="151" endline="175">get_best_thresholds</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" compoundref="d4/d59/split_8cpp" startline="8" endline="16">get_best_split</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="98" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="98" bodyend="106" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="69" declcolumn="15"/>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" compoundref="d4/d59/split_8cpp" startline="98" endline="106">get_best_split</references>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1af8a4ba5a5244dc49523252f600a1ef80" compoundref="d7/de0/operator_8h" startline="166" endline="190">get_best_thresholds</references>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" compoundref="d4/d59/split_8cpp" startline="98" endline="106">get_best_split</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="dc/d5c/namespaceBrush_1a1c0079df772d6e050857327591514810" kindref="member">ArrayXb</ref></type>
@@ -379,11 +394,51 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="18" column="9" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="18" bodyend="26" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="68" declcolumn="13"/>
-        <references refid="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" compoundref="d4/d59/split_8cpp" startline="18" endline="26">category_mask</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" compoundref="d4/d59/split_8cpp" startline="18" endline="26">category_mask</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="108" column="9" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="108" bodyend="116" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="70" declcolumn="13"/>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" compoundref="d4/d59/split_8cpp" startline="108" endline="116">category_mask</references>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1af6d96c1b19eb0e43b1697db8b926e70b" compoundref="d4/d59/split_8cpp" startline="108" endline="116">category_mask</referencedby>
       </memberdef>
-      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a1a529e8eb8f73d66274875fa7ac3ab6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1abd11a57475fcf15fb6d64ac27e1cd369" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>tuple&lt; float, float &gt;</type>
+        <definition>tuple&lt; float, float &gt; Brush::Split::best_float_threshold</definition>
+        <argsstring>(const ArrayXf &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={}, const ArrayXf &amp;weight_labels={})</argsstring>
+        <name>best_float_threshold</name>
+        <qualifiedname>Brush::Split::best_float_threshold</qualifiedname>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>classification</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>weight_labels</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="8" column="7" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="8" bodyend="96" declfile="/home/runner/work/brush/brush/src/program/split.h" declline="73" declcolumn="11"/>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1abd11a57475fcf15fb6d64ac27e1cd369" compoundref="d4/d59/split_8cpp" startline="8" endline="96">best_float_threshold</references>
+        <references refid="d7/da9/namespaceBrush_1_1Split_1a32fd5461b3492de9b6da948faabb3c6f" compoundref="d7/de0/operator_8h" startline="79" endline="136">best_threshold</references>
+        <references refid="d6/d2e/namespaceBrush_1_1Util_1abbcdb6fb60bd2927a57691262f14420a" compoundref="d5/d60/utils_8h" startline="334" endline="341">Brush::Util::unique</references>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1abd11a57475fcf15fb6d64ac27e1cd369" compoundref="d4/d59/split_8cpp" startline="8" endline="96">best_float_threshold</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a32fd5461b3492de9b6da948faabb3c6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -391,7 +446,7 @@
         </templateparamlist>
         <type>tuple&lt; float, float &gt;</type>
         <definition>tuple&lt; float, float &gt; Brush::Split::best_threshold</definition>
-        <argsstring>(const T &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
+        <argsstring>(const T &amp;x, const ArrayXf &amp;y, bool classification, const vector&lt; float &gt; &amp;class_weights={}, const ArrayXf &amp;weight_labels={})</argsstring>
         <name>best_threshold</name>
         <qualifiedname>Brush::Split::best_threshold</qualifiedname>
         <param>
@@ -411,14 +466,19 @@
           <declname>class_weights</declname>
           <defval>{}</defval>
         </param>
+        <param>
+          <type>const ArrayXf &amp;</type>
+          <declname>weight_labels</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="71" column="11" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="71" bodyend="124"/>
-        <references refid="da/d41/error_8h_1aa4c550bcd71e4ec1c97b111e1360509a" compoundref="da/d41/error_8h" startline="27">HANDLE_ERROR_THROW</references>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="79" column="11" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="79" bodyend="136"/>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1abd11a57475fcf15fb6d64ac27e1cd369" compoundref="d4/d59/split_8cpp" startline="8" endline="96">best_float_threshold</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a98df1add5558010566f66dd425d8e7f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -449,7 +509,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="127" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="127" bodyend="148"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="139" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="139" bodyend="163"/>
+        <references refid="da/d41/error_8h_1aa4c550bcd71e4ec1c97b111e1360509a" compoundref="da/d41/error_8h" startline="27">HANDLE_ERROR_THROW</references>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1af8a4ba5a5244dc49523252f600a1ef80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -484,8 +545,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="151" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="151" bodyend="175"/>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" compoundref="d4/d59/split_8cpp" startline="8" endline="16">get_best_split</referencedby>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="166" column="10" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="166" bodyend="190"/>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a24e644c7efad294956073ddb550d4598" compoundref="d4/d59/split_8cpp" startline="98" endline="106">get_best_split</referencedby>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a95a1d89dbcce9a23948e284b31bdea96" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -513,7 +574,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.h" line="179" column="7" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="179" bodyend="189"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.h" line="194" column="7" bodyfile="/home/runner/work/brush/brush/src/program/operator.h" bodystart="194" bodyend="204"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a2458c3bb89a9a2245899c6ab26ecf515" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -533,7 +594,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="181" bodyend="181"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="271" bodyend="271"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1afedcaa3cd4c8945a45cf2ffd09b069cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -553,7 +614,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="182" bodyend="182"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="272" bodyend="272"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a938b791ea7fee55496f077ff72ad086c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -573,7 +634,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="183" bodyend="188"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="273" bodyend="278"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1ab096da9b935cd72a5b274cf4b8b3c838" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -593,7 +654,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="189" bodyend="194"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="279" bodyend="284"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1aa11b0a18853ea5ce138a587d6adc845b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -613,7 +674,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="196" bodyend="206"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="286" bodyend="296"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a2e0e2f52d0fe0a55b22d95cb6af72771" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -633,7 +694,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="28" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="207" bodyend="215"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="118" column="11" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="297" bodyend="305"/>
       </memberdef>
       <memberdef kind="function" id="d7/da9/namespaceBrush_1_1Split_1a31a254e869c995a17b22b0bd5adf9aa4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -657,7 +718,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="219" column="1" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="219" bodyend="230"/>
+        <location file="/home/runner/work/brush/brush/src/program/split.cpp" line="309" column="1" bodyfile="/home/runner/work/brush/brush/src/program/split.cpp" bodystart="309" bodyend="320"/>
         <references refid="d7/da9/namespaceBrush_1_1Split_1ae5981aac972763c24e7b668bfca35e96" compoundref="d7/de0/operator_8h" startline="16" endline="18">threshold_mask</references>
       </memberdef>
     </sectiondef>

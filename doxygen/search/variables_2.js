@@ -14,5 +14,6 @@ var searchData=
   ['best_5fscore_11',['best_score',['../dd/daf/structBrush_1_1Engine_1_1PopSummary.html#a7a191e2a371eb5082fc2d6cb79096c9d',1,'Brush::Engine::PopSummary::best_score'],['../db/d7e/structBrush_1_1Util_1_1Log__Stats.html#add898f2c47859b9c759a1cab4cda136c',1,'Brush::Util::Log_Stats::best_score']]],
   ['best_5fscore_5fv_12',['best_score_v',['../dd/daf/structBrush_1_1Engine_1_1PopSummary.html#acc9b8f7cc9eb5bb9c5052332d1c7cd02',1,'Brush::Engine::PopSummary::best_score_v'],['../db/d7e/structBrush_1_1Util_1_1Log__Stats.html#ad14397a3403cfe63bfac32beea700c7a',1,'Brush::Util::Log_Stats::best_score_v']]],
   ['betas_13',['betas',['../db/d10/classBrush_1_1MAB_1_1ThompsonSamplingBandit.html#acdb685bebd456dd5da80e4a214d9b55f',1,'Brush::MAB::ThompsonSamplingBandit']]],
-  ['binaryop_14',['BinaryOp',['../de/d26/nodetype_8h.html#ae99fa5ab7f6193e3cb2056ba55cbb522',1,'nodetype.h']]]
+  ['binaryop_14',['BinaryOp',['../de/d26/nodetype_8h.html#ae99fa5ab7f6193e3cb2056ba55cbb522',1,'nodetype.h']]],
+  ['branch_15',['branch',['../d9/d6e/structBrush_1_1OrdinalResidualEvaluator.html#a6a04364cfd4165684f612f8f8faa873d',1,'Brush::OrdinalResidualEvaluator']]]
 ];

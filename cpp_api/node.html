@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Node &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
+  <title>Node &mdash; Brush 0.1.dev1+g2405d2f68 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/paint-brush-solid.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=89a8286e"></script>
+      <script src="../_static/documentation_options.js?v=d72fb217"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -73,6 +73,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node4NodeEv"><code class="docutils literal notranslate"><span class="pre">Node()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN5Brush4Node4NodeE8NodeType1Sb6string"><code class="docutils literal notranslate"><span class="pre">Node()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN5Brush4Node13set_signatureEvv"><code class="docutils literal notranslate"><span class="pre">set_signature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node23set_boolean_group_arityE6size_t"><code class="docutils literal notranslate"><span class="pre">set_boolean_group_arity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node19set_point_sum_arityE6size_t"><code class="docutils literal notranslate"><span class="pre">set_point_sum_arity()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node4initEv"><code class="docutils literal notranslate"><span class="pre">init()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Node8get_nameEb"><code class="docutils literal notranslate"><span class="pre">get_name()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush4Node9get_modelERK6vectorI6stringE"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
@@ -113,6 +115,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node7featureE"><code class="docutils literal notranslate"><span class="pre">feature</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node12feature_typeE"><code class="docutils literal notranslate"><span class="pre">feature_type</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node16split_categoriesE"><code class="docutils literal notranslate"><span class="pre">split_categories</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node18point_coefficientsE"><code class="docutils literal notranslate"><span class="pre">point_coefficients</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node10point_biasE"><code class="docutils literal notranslate"><span class="pre">point_bias</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node13point_max_absE"><code class="docutils literal notranslate"><span class="pre">point_max_abs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush4Node18keep_split_featureE"><code class="docutils literal notranslate"><span class="pre">keep_split_feature</span></code></a></li>
 </ul>
 </li>
@@ -198,6 +203,16 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN5Brush4Node13set_signatureEvv">
 <span id="_CPPv3I0EN5Brush4Node13set_signatureEv"></span><span id="_CPPv2I0EN5Brush4Node13set_signatureEv"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">S</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="d1/d3a/structBrush_1_1Node_1a24ab653c36833ab9cd301efe99b39d5f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_signature</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN5Brush4Node13set_signatureEvv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Node23set_boolean_group_arityE6size_t">
+<span id="_CPPv3N5Brush4Node23set_boolean_group_arityE6size_t"></span><span id="_CPPv2N5Brush4Node23set_boolean_group_arityE6size_t"></span><span id="Brush::Node::set_boolean_group_arity__s"></span><span class="target" id="d1/d3a/structBrush_1_1Node_1af15748c6e5bcd10c5aa39976d2c79d1b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_boolean_group_arity</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">arity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush4Node23set_boolean_group_arityE6size_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Node19set_point_sum_arityE6size_t">
+<span id="_CPPv3N5Brush4Node19set_point_sum_arityE6size_t"></span><span id="_CPPv2N5Brush4Node19set_point_sum_arityE6size_t"></span><span id="Brush::Node::set_point_sum_arity__s"></span><span class="target" id="d1/d3a/structBrush_1_1Node_1a92172763a5373d4d334558212e575cb9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_point_sum_arity</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">arity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush4Node19set_point_sum_arityE6size_t" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -428,6 +443,21 @@
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N5Brush4Node16split_categoriesE">
 <span id="_CPPv3N5Brush4Node16split_categoriesE"></span><span id="_CPPv2N5Brush4Node16split_categoriesE"></span><span id="Brush::Node::split_categories__vector:i:"></span><span class="target" id="d1/d3a/structBrush_1_1Node_1afbf234a5b9d72531c4546dac6e6b53b3"></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">split_categories</span></span></span><a class="headerlink" href="#_CPPv4N5Brush4Node16split_categoriesE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Node18point_coefficientsE">
+<span id="_CPPv3N5Brush4Node18point_coefficientsE"></span><span id="_CPPv2N5Brush4Node18point_coefficientsE"></span><span id="Brush::Node::point_coefficients__vector:i:"></span><span class="target" id="d1/d3a/structBrush_1_1Node_1a6c6be2e46e6f2cef74579791d5362a4f"></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">point_coefficients</span></span></span><a class="headerlink" href="#_CPPv4N5Brush4Node18point_coefficientsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Node10point_biasE">
+<span id="_CPPv3N5Brush4Node10point_biasE"></span><span id="_CPPv2N5Brush4Node10point_biasE"></span><span id="Brush::Node::point_bias__i"></span><span class="target" id="d1/d3a/structBrush_1_1Node_1a1f6db314659bad055b65a37db409909d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">point_bias</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N5Brush4Node10point_biasE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush4Node13point_max_absE">
+<span id="_CPPv3N5Brush4Node13point_max_absE"></span><span id="_CPPv2N5Brush4Node13point_max_absE"></span><span id="Brush::Node::point_max_abs__i"></span><span class="target" id="d1/d3a/structBrush_1_1Node_1ad14be2dd6522ca0f6992669c944ce611"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">point_max_abs</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N5Brush4Node13point_max_absE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">

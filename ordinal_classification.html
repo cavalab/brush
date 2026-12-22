@@ -1,0 +1,248 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordimax for ordinal classification &mdash; Brush 0.1.dev1+g2405d2f68 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+
+  
+    <link rel="shortcut icon" href="_static/paint-brush-solid.svg"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d72fb217"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Ordimax: ordered class probabilities" href="guide/ordimax_demo.html" />
+    <link rel="prev" title="Multiclass classification" href="guide/multiclassification.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Brush
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Quickstart</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basics.html">Basic Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="guide/index.html">Cookbook</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="guide/data.html">Working with Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/search_space.html">The Search Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/working_with_programs.html">Working with Programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/multiclassification.html">Multiclass classification</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Ordimax for ordinal classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#structure-and-fitting">Structure and fitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#class-probabilities">Class probabilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#variation-and-simplification">Variation and simplification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="guide/ordimax_demo.html">Ordimax: ordered class probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/point_sum.html">Integer point scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/brush_scorer_demo.html">BrushScorer: a synthetic point score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/json.html">JSON Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/saving_loading_populations.html">Saving and loading populations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/locking_mechanism.html">Locking the search during generation updates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/switching_metrics.html">Switching the classification metric with <code class="docutils literal notranslate"><span class="pre">partial_fit</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/archive.html">The archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/logging.html">Logging the evolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/deap.html">Using Deap</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/development.html">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="python_api/index.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cpp_api/index.html">C++ API</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Brush</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="guide/index.html">Cookbook</a></li>
+      <li class="breadcrumb-item active">Ordimax for ordinal classification</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ordinal_classification.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ordimax-for-ordinal-classification">
+<h1>Ordimax for ordinal classification<a class="headerlink" href="#ordimax-for-ordinal-classification" title="Link to this heading"></a></h1>
+<p>Set <code class="docutils literal notranslate"><span class="pre">multiclf_root=&quot;ordimax&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">BrushClassifier</span></code> or <code class="docutils literal notranslate"><span class="pre">DeapClassifier</span></code> to
+use ordered thresholds for problems with three to five classes. The default,
+<code class="docutils literal notranslate"><span class="pre">&quot;softmax&quot;</span></code>, retains ordinary multiclass classification. Two-class problems
+continue to use the binary classifier. Class labels are sorted as in
+<code class="docutils literal notranslate"><span class="pre">classes_</span></code>; encode labels explicitly if their desired order differs from their
+natural sorted order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrush</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushClassifier</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">BrushClassifier</span><span class="p">(</span><span class="n">multiclf_root</span><span class="o">=</span><span class="s2">"ordimax"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">class_probabilities</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">classes_</span><span class="p">)</span>  <span class="c1"># column order in class_probabilities</span>
+</pre></div>
+</div>
+<section id="structure-and-fitting">
+<h2>Structure and fitting<a class="headerlink" href="#structure-and-fitting" title="Link to this heading"></a></h2>
+<p>Ordimax is the fixed output node of an ordinal classifier. For three ordered
+classes A &lt; B &lt; C, it contains two branches: one for continuing above A and
+one for continuing above B. Each branch is a Brush expression that returns a
+logit, which is converted to a continuation probability by a sigmoid.</p>
+<p>For K classes, Ordimax has K-1 branches. Branch i fits the binary target
+<code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">&gt;</span> <span class="pre">classes_[i]</span></code>, using the original class’s weight for each sample. Fitting
+proceeds from lowest to highest: each branch fits its split thresholds and
+binary log loss on the rows it receives. Only rows for which the fitted branch
+predicts a higher class (sigmoid output greater than 0.5) pass to the next
+branch. If no samples remain, later branches are left unchanged. Setting the
+optimizer iteration limit to zero skips weight optimization but still fits
+split thresholds on the routed rows.</p>
+<p>Split thresholds are learned from those rows, not constrained across branches.
+Even if branches use the same feature, noisy or overlapping classes, other
+conditions, fixed thresholds, or insufficient routed data can produce equal
+or non-monotone thresholds.</p>
+</section>
+<section id="class-probabilities">
+<h2>Class probabilities<a class="headerlink" href="#class-probabilities" title="Link to this heading"></a></h2>
+<p>Each branch produces a logit and a sigmoid converts it to a conditional
+continuation probability <code class="docutils literal notranslate"><span class="pre">q[i]</span></code>. Ordimax accumulates these probabilities:
+<code class="docutils literal notranslate"><span class="pre">P(class</span> <span class="pre">0)</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">q[0]</span></code>,
+<code class="docutils literal notranslate"><span class="pre">P(class</span> <span class="pre">i)</span> <span class="pre">=</span> <span class="pre">q[0]</span> <span class="pre">*</span> <span class="pre">...</span> <span class="pre">*</span> <span class="pre">q[i-1]</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">q[i])</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">P(class</span> <span class="pre">K-1)</span> <span class="pre">=</span> <span class="pre">q[0]</span> <span class="pre">*</span> <span class="pre">...</span> <span class="pre">*</span> <span class="pre">q[K-2]</span></code>.
+The class probabilities sum to one and <code class="docutils literal notranslate"><span class="pre">predict</span></code> selects their maximum.
+This replaces the previous normalized Frank–Hall product scores, so predictions
+from existing Ordimax models may change. Both sides of each sigmoid are computed
+separately to retain small probabilities when a logit is strongly positive.</p>
+<p>For example, if the continuation probabilities above A and B are 0.8 and 0.6,
+the resulting class probabilities are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Calculation</p></th>
+<th class="head"><p>Probability</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>1 − 0.8</p></td>
+<td><p>0.20</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>0.8 × (1 − 0.6)</p></td>
+<td><p>0.32</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>0.8 × 0.6</p></td>
+<td><p>0.48</p></td>
+</tr>
+</tbody>
+</table>
+<p>The predicted class is C, the class with the highest probability. The
+cumulative probabilities above A and B are 0.80 and 0.48, respectively.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">predict_cumulative_proba(X)</span></code> for cumulative continuation probabilities
+above each class and <code class="docutils literal notranslate"><span class="pre">predict_ordinal_logits(X)</span></code> for the raw branch logits.
+The returned columns correspond to <code class="docutils literal notranslate"><span class="pre">classes_[:-1]</span></code>. These values are not
+automatically calibrated: branch fitting uses rows routed by earlier hard
+decisions, and large logits can still produce probabilities that round to
+zero or one. Raw logits retain information useful for later calibration.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">class_probabilities</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">cumulative_probabilities</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_cumulative_proba</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">threshold_logits</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_ordinal_logits</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="guide/ordimax_demo.html"><span class="std std-doc">Ordimax demo</span></a> for an example with a
+per-class probability heatmap.</p>
+</section>
+<section id="variation-and-simplification">
+<h2>Variation and simplification<a class="headerlink" href="#variation-and-simplification" title="Link to this heading"></a></h2>
+<p>Variation changes one branch at a time, and crossover exchanges subtrees only
+within the corresponding class or threshold branch. Operator and variation
+bandits remain shared across the full model and are rewarded from the complete
+model’s fitness; they do not maintain separate statistics for each threshold.
+The inexact simplifier checks the full model’s predictions and log probabilities.
+The constant simplifier also checks these for ordinal models and preserves locked
+subtrees. Split nodes within a threshold branch fit their thresholds to that
+branch’s binary target on its routed rows, with original class weights; simplification checks
+subtree behavior on its sample and can therefore be conservative for nodes below
+splits, where only some rows reach the node in the complete model.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="guide/multiclassification.html" class="btn btn-neutral float-left" title="Multiclass classification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="guide/ordimax_demo.html" class="btn btn-neutral float-right" title="Ordimax: ordered class probabilities" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, William La Cava and Joseph D. Romano.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -42,6 +42,7 @@ var classBrush_1_1Data_1_1Dataset =
     [ "use_validation", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a6cadfbd9f8a4700361e63defb7d6f6e0", null ],
     [ "validation_data_idx", "d2/d36/classBrush_1_1Data_1_1Dataset.html#ab8f3010fa3099efe3aac8fcd3140faf6", null ],
     [ "validation_size", "d2/d36/classBrush_1_1Data_1_1Dataset.html#aae2b4b532ccc55a95f65b75a5cd9e176", null ],
+    [ "weight_labels", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a2a4ee97f34849ce373a1013c71a8c575", null ],
     [ "Xref", "d2/d36/classBrush_1_1Data_1_1Dataset.html#a8a1a428f46a5c80322000f4bef0a09d4", null ],
     [ "y", "d2/d36/classBrush_1_1Data_1_1Dataset.html#ade105f069d4f745d44374b7b8a3a9b0d", null ]
 ];

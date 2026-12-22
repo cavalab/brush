@@ -1,9 +1,10 @@
 var split_8cpp =
 [
     [ "State", "d4/d59/split_8cpp.html#aeec1ea0d55dd44db207801471be4f09c", null ],
-    [ "Brush::Split::best_category_split", "d7/da9/namespaceBrush_1_1Split.html#a5ba9fd9ac16ec865ad83272b1f2cec1e", null ],
+    [ "Brush::Split::best_category_split", "d7/da9/namespaceBrush_1_1Split.html#a74f705633c06d8dfb7bcb0f90ed4c67d", null ],
+    [ "Brush::Split::best_float_threshold", "d7/da9/namespaceBrush_1_1Split.html#abd11a57475fcf15fb6d64ac27e1cd369", null ],
     [ "Brush::Split::category_mask", "d7/da9/namespaceBrush_1_1Split.html#af6d96c1b19eb0e43b1697db8b926e70b", null ],
-    [ "Brush::Split::gain", "d7/da9/namespaceBrush_1_1Split.html#aebbc8cf8fbcfa5f4116f513947eff7a4", null ],
+    [ "Brush::Split::gain", "d7/da9/namespaceBrush_1_1Split.html#aa8ca793cf9f7c571d95c5d25178a33dc", null ],
     [ "Brush::Split::get_best_split", "d7/da9/namespaceBrush_1_1Split.html#a24e644c7efad294956073ddb550d4598", null ],
     [ "Brush::Split::get_thresholds< ArrayXb >", "d7/da9/namespaceBrush_1_1Split.html#a2458c3bb89a9a2245899c6ab26ecf515", null ],
     [ "Brush::Split::get_thresholds< ArrayXbJet >", "d7/da9/namespaceBrush_1_1Split.html#afedcaa3cd4c8945a45cf2ffd09b069cb", null ],

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="db/d81/structBrush_1_1Function_3_01N_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>Brush::Function&lt; N &gt;</compoundname>
+    <includes refid="d8/d5c/functions_8h" local="no">functions.h</includes>
+    <templateparamlist>
+      <param>
+        <type><ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8" kindref="member">NodeType</ref></type>
+        <declname>N</declname>
+        <defname>N</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="db/d81/structBrush_1_1Function_3_01N_01_4_1a3d049c065edf83587850897f953a4067" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto Brush::Function&lt; N &gt;::operator()</definition>
+        <argsstring>(const ArrayBase&lt; T &gt; &amp;inputs) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>Brush::Function&lt; N &gt;::operator()</qualifiedname>
+        <param>
+          <type>const ArrayBase&lt; T &gt; &amp;</type>
+          <declname>inputs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/functions.h" line="504" column="21" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="504" bodyend="528"/>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" compoundref="de/d26/nodetype_8h" startline="113">Brush::All</references>
+        <references refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" compoundref="de/d26/nodetype_8h" startline="112">Brush::Any</references>
+      </memberdef>
+    </sectiondef>
+    <requiresclause>is_in_v&lt;N, <ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8aed36a1ef76a59ee3f15180e0441188ad" kindref="member">NodeType::Any</ref>, <ref refid="dc/d5c/namespaceBrush_1a051322bb9fd1db4638b6eccd399a29c8ab1c94ca2fbc3e78fc30069c8d0f01680" kindref="member">NodeType::All</ref>&gt;    </requiresclause>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/brush/brush/src/program/functions.h" line="501" column="5" bodyfile="/home/runner/work/brush/brush/src/program/functions.h" bodystart="502" bodyend="529"/>
+    <listofallmembers>
+      <member refid="db/d81/structBrush_1_1Function_3_01N_01_4_1a3d049c065edf83587850897f953a4067" prot="public" virt="non-virtual"><scope>Brush::Function&lt; N &gt;</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

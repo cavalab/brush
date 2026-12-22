@@ -156,6 +156,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8ed721f103dd63c7adfc2934340097b4" id="r_a8ed721f103dd63c7adfc2934340097b4"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8ed721f103dd63c7adfc2934340097b4">fit</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d)</td></tr>
 <tr class="memitem:a350b96354957313b24d0558d46a67fae" id="r_a350b96354957313b24d0558d46a67fae"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a350b96354957313b24d0558d46a67fae">fit</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights)</td></tr>
 <tr class="memdesc:a350b96354957313b24d0558d46a67fae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit the program with optional per-class weights for classification.  <br /></td></tr>
+<tr class="memitem:a46e7c23a16a2ac71703cd6fcaf0187d8" id="r_a46e7c23a16a2ac71703cd6fcaf0187d8"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a46e7c23a16a2ac71703cd6fcaf0187d8">fit</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights, int optimizer_max_iterations)</td></tr>
 <tr class="memitem:a77c68cab4b94b4f3b4e7c74c61446952" id="r_a77c68cab4b94b4f3b4e7c74c61446952"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a77c68cab4b94b4f3b4e7c74c61446952">replace_program</a> (const <a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;new_program)</td></tr>
 <tr class="memdesc:a77c68cab4b94b4f3b4e7c74c61446952"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the current program with a new program, invalidating fitness.  <br /></td></tr>
 <tr class="memitem:a0e4050b85e3f7c741d51d9eb243bdc8a" id="r_a0e4050b85e3f7c741d51d9eb243bdc8a"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0e4050b85e3f7c741d51d9eb243bdc8a">replace_program</a> (const json &amp;j)</td></tr>
@@ -178,16 +179,23 @@ requires (is_same_v&lt;R, <a class="el" href="../../dc/d5c/namespaceBrush.html#a
 <tr class="memitem:a166fc75406fd631070f4477a367c4bb8" id="r_a166fc75406fd631070f4477a367c4bb8"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> P = PType&gt; <br />
 requires ((P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366a3cdc33a35d0e4f3b9bae953babd8f9b4">PT::BinaryClassifier</a>) || (P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366ac62539fc5a23115fca906befbd511c0a">PT::MulticlassClassifier</a>))</td></tr>
 <tr class="memitem:a166fc75406fd631070f4477a367c4bb8 template"><td class="memItemLeft"><a class="el" href="#a097256d2ed5456aa1ad10233e97c8e6c">TreeType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a166fc75406fd631070f4477a367c4bb8">predict_proba</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d)</td></tr>
+<tr class="memitem:ad88e240744de14923074013f8e2ead47" id="r_ad88e240744de14923074013f8e2ead47"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> P = PType&gt; <br />
+requires (P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366ac62539fc5a23115fca906befbd511c0a">PT::MulticlassClassifier</a>)</td></tr>
+<tr class="memitem:ad88e240744de14923074013f8e2ead47 template"><td class="memItemLeft">ArrayXXf&#160;</td><td class="memItemRight"><a class="el" href="#ad88e240744de14923074013f8e2ead47">predict_ordinal_logits</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d)</td></tr>
+<tr class="memdesc:ad88e240744de14923074013f8e2ead47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw Ordimax threshold logits, before sigmoid or class-probability accumulation. Column i corresponds to the transition above class i.  <br /></td></tr>
 <tr class="memitem:af62fee4f37c3a748c68505986a979ba3" id="r_af62fee4f37c3a748c68505986a979ba3"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af62fee4f37c3a748c68505986a979ba3">fit</a> (const Ref&lt; const ArrayXXf &gt; &amp;X, const Ref&lt; const ArrayXf &gt; &amp;y)</td></tr>
 <tr class="memdesc:af62fee4f37c3a748c68505986a979ba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience function to call fit directly from X,y data.  <br /></td></tr>
+<tr class="memitem:ac40f5dbb1bcd41ccd858d96997f05dd3" id="r_ac40f5dbb1bcd41ccd858d96997f05dd3"><td class="memItemLeft"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac40f5dbb1bcd41ccd858d96997f05dd3">fit</a> (const Ref&lt; const ArrayXXf &gt; &amp;X, const Ref&lt; const ArrayXf &gt; &amp;y, int optimizer_max_iterations)</td></tr>
 <tr class="memitem:a59371dd699ddbb0bdb3b27237cb40e76" id="r_a59371dd699ddbb0bdb3b27237cb40e76"><td class="memItemLeft"><a class="el" href="#a26c422485b7c15724f7f15d72cfdff54">RetType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a59371dd699ddbb0bdb3b27237cb40e76">predict</a> (const Ref&lt; const ArrayXXf &gt; &amp;X)</td></tr>
 <tr class="memdesc:a59371dd699ddbb0bdb3b27237cb40e76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience function to call predict directly from X data.  <br /></td></tr>
 <tr class="memitem:ad63eebe3f515f9b229617c1df623b30d" id="r_ad63eebe3f515f9b229617c1df623b30d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> P = PType&gt; <br />
 requires ((P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366a3cdc33a35d0e4f3b9bae953babd8f9b4">PT::BinaryClassifier</a>) || (P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366ac62539fc5a23115fca906befbd511c0a">PT::MulticlassClassifier</a>))</td></tr>
 <tr class="memitem:ad63eebe3f515f9b229617c1df623b30d template"><td class="memItemLeft"><a class="el" href="#a097256d2ed5456aa1ad10233e97c8e6c">TreeType</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad63eebe3f515f9b229617c1df623b30d">predict_proba</a> (const Ref&lt; const ArrayXXf &gt; &amp;X)</td></tr>
 <tr class="memdesc:ad63eebe3f515f9b229617c1df623b30d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Predict probabilities from X.  <br /></td></tr>
-<tr class="memitem:a5fe40eb78abe0b181083a5629b6e419a" id="r_a5fe40eb78abe0b181083a5629b6e419a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5fe40eb78abe0b181083a5629b6e419a">update_weights</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights)</td></tr>
-<tr class="memdesc:a5fe40eb78abe0b181083a5629b6e419a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the program's weights using non-linear least squares.  <br /></td></tr>
+<tr class="memitem:adbd23c715652fa6af9465426b7f58443" id="r_adbd23c715652fa6af9465426b7f58443"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adbd23c715652fa6af9465426b7f58443">update_weights</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights, int optimizer_max_iterations=<a class="el" href="../../de/deb/structBrush_1_1Parameters.html#a983944582dc3563c173a73b096a34480">Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS</a>)</td></tr>
+<tr class="memdesc:adbd23c715652fa6af9465426b7f58443"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the program's weights using non-linear least squares.  <br /></td></tr>
+<tr class="memitem:ae7099686901ff811dc29d9eacd8c542d" id="r_ae7099686901ff811dc29d9eacd8c542d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae7099686901ff811dc29d9eacd8c542d">fit_ordinal</a> (const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;d, const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;class_weights, int optimizer_max_iterations)</td></tr>
+<tr class="memdesc:ae7099686901ff811dc29d9eacd8c542d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fit ordinal branches and their weights in routing order.  <br /></td></tr>
 <tr class="memitem:a990bd3691f3b3e2b7ff479bcd4231479" id="r_a990bd3691f3b3e2b7ff479bcd4231479"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a990bd3691f3b3e2b7ff479bcd4231479">get_n_weights</a> () const</td></tr>
 <tr class="memdesc:a990bd3691f3b3e2b7ff479bcd4231479"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the number of weights in the program.  <br /></td></tr>
 <tr class="memitem:a8bee1c866051b3e11c017cdf29b46eb7" id="r_a8bee1c866051b3e11c017cdf29b46eb7"><td class="memItemLeft">ArrayXf&#160;</td><td class="memItemRight"><a class="el" href="#a8bee1c866051b3e11c017cdf29b46eb7">get_weights</a> ()</td></tr>
@@ -570,7 +578,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a8ed721f103dd63c7adfc2934340097b4" name="a8ed721f103dd63c7adfc2934340097b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ed721f103dd63c7adfc2934340097b4">&#9670;&#160;</a></span>fit() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ed721f103dd63c7adfc2934340097b4">&#9670;&#160;</a></span>fit() <span class="overload">[1/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -601,7 +609,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="../../db/d88/structBrush_1_1Program_a8ed721f103dd63c7adfc2934340097b4_icgraph.png" border="0" usemap="#adb/d88/structBrush_1_1Program_a8ed721f103dd63c7adfc2934340097b4_icgraph" loading="lazy" alt=""/></div>
 <map name="adb/d88/structBrush_1_1Program_a8ed721f103dd63c7adfc2934340097b4_icgraph" id="adb/d88/structBrush_1_1Program_a8ed721f103dd63c7adfc2934340097b4_icgraph">
 <area shape="rect" title=" " alt="" coords="412,83,554,111"/>
-<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#a218a35f9e8ce6f508f54f2d6d17bc671" title=" " alt="" coords="197,5,360,50"/>
+<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#a6fe7b76ca04c1ec6fac85d4ae2259768" title=" " alt="" coords="197,5,360,50"/>
 <area shape="poly" title=" " alt="" coords="423,78,346,53,347,48,428,77"/>
 <area shape="rect" href="../../d1/de5/classBrush_1_1Eval_1_1Evaluation.html#ac8cce5d31a24abe88e7a6d81d73fbdaa" title="Update the fitness of individuals in a population." alt="" coords="193,75,364,119"/>
 <area shape="poly" title=" " alt="" coords="394,97,365,100,364,94,399,97"/>
@@ -615,7 +623,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a350b96354957313b24d0558d46a67fae" name="a350b96354957313b24d0558d46a67fae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a350b96354957313b24d0558d46a67fae">&#9670;&#160;</a></span>fit() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a350b96354957313b24d0558d46a67fae">&#9670;&#160;</a></span>fit() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -649,8 +657,46 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 
 </div>
 </div>
+<a id="a46e7c23a16a2ac71703cd6fcaf0187d8" name="a46e7c23a16a2ac71703cd6fcaf0187d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46e7c23a16a2ac71703cd6fcaf0187d8">&#9670;&#160;</a></span>fit() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> PType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp; <a class="el" href="../../db/d88/structBrush_1_1Program.html">Brush::Program</a>&lt; PType &gt;::fit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>optimizer_max_iterations</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00162">162</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+
+</div>
+</div>
 <a id="af62fee4f37c3a748c68505986a979ba3" name="af62fee4f37c3a748c68505986a979ba3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af62fee4f37c3a748c68505986a979ba3">&#9670;&#160;</a></span>fit() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af62fee4f37c3a748c68505986a979ba3">&#9670;&#160;</a></span>fit() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -688,7 +734,102 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>: reference to program </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00269">269</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00312">312</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+
+</div>
+</div>
+<a id="ac40f5dbb1bcd41ccd858d96997f05dd3" name="ac40f5dbb1bcd41ccd858d96997f05dd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac40f5dbb1bcd41ccd858d96997f05dd3">&#9670;&#160;</a></span>fit() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> PType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab5df93b7b0bf914455ffeb5cc7574543">Program</a>&lt; PType &gt; &amp; <a class="el" href="../../db/d88/structBrush_1_1Program.html">Brush::Program</a>&lt; PType &gt;::fit </td>
+          <td>(</td>
+          <td class="paramtype">const Ref&lt; const ArrayXXf &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>X</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Ref&lt; const ArrayXf &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>optimizer_max_iterations</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00317">317</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+
+</div>
+</div>
+<a id="ae7099686901ff811dc29d9eacd8c542d" name="ae7099686901ff811dc29d9eacd8c542d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7099686901ff811dc29d9eacd8c542d">&#9670;&#160;</a></span>fit_ordinal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">ProgramType</a> PType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="../../db/d88/structBrush_1_1Program.html">Brush::Program</a>&lt; PType &gt;::fit_ordinal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>optimizer_max_iterations</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fit ordinal branches and their weights in routing order. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00768">768</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../db/d88/structBrush_1_1Program_ae7099686901ff811dc29d9eacd8c542d_cgraph.png" border="0" usemap="#adb/d88/structBrush_1_1Program_ae7099686901ff811dc29d9eacd8c542d_cgraph" loading="lazy" alt=""/></div>
+<map name="adb/d88/structBrush_1_1Program_ae7099686901ff811dc29d9eacd8c542d_cgraph" id="adb/d88/structBrush_1_1Program_ae7099686901ff811dc29d9eacd8c542d_cgraph">
+<area shape="rect" title="Fit ordinal branches and their weights in routing order." alt="" coords="5,101,148,146"/>
+<area shape="rect" href="../../d7/d79/structBrush_1_1WeightOptimizer.html#a32bdfb55e3d028c0c81012fc31dfaa42" title=" " alt="" coords="196,101,371,146"/>
+<area shape="poly" title=" " alt="" coords="148,121,182,122,177,124,148,126"/>
+<area shape="rect" href="../../dc/d5c/namespaceBrush.html#ace5b23c80b4eada35fbdbdd395e143e4" title=" " alt="" coords="419,67,634,94"/>
+<area shape="poly" title=" " alt="" coords="371,105,431,97,426,98,372,110"/>
+<area shape="rect" href="../../d6/d2e/namespaceBrush_1_1Util.html#afc397ee448b473fec9502461f3e75eae" title="convert a boolean mask to an index array" alt="" coords="450,142,603,187"/>
+<area shape="poly" title=" " alt="" coords="372,135,438,149,432,149,371,141"/>
+<area shape="poly" title=" " alt="" coords="487,65,481,58,486,48,502,42,527,40,553,43,570,52,564,51,552,48,527,45,503,47,490,52,487,57,492,67"/>
+<area shape="rect" href="../../dc/d5c/namespaceBrush.html#a4f135739df5fe55a0ff81d943bec8be2" title=" " alt="" coords="716,29,794,57"/>
+<area shape="poly" title=" " alt="" coords="615,63,704,51,698,52,616,69"/>
+<area shape="rect" href="../../dc/d5c/namespaceBrush.html#a1d5a63450bcdb77bd08283c9f74ca53f" title=" " alt="" coords="682,105,828,133"/>
+<area shape="poly" title=" " alt="" coords="612,92,670,104,664,104,612,98"/>
+<area shape="poly" title=" " alt="" coords="726,28,721,20,725,11,737,5,755,3,775,5,787,14,782,14,773,10,755,8,738,10,729,15,727,20,731,30"/>
+<area shape="poly" title=" " alt="" coords="726,104,721,96,725,87,737,81,755,79,775,81,787,91,782,89,773,86,755,84,738,86,729,91,727,96,731,106"/>
+<area shape="rect" href="../../dc/d5c/namespaceBrush.html#a14447d2f04191fa6607e02077a4137ea" title=" " alt="" coords="876,105,966,133"/>
+<area shape="poly" title=" " alt="" coords="828,117,863,119,857,119,828,122"/>
+<area shape="poly" title=" " alt="" coords="892,104,887,96,891,87,902,81,921,79,941,81,953,91,947,89,939,86,921,84,904,86,895,91,892,96,896,106"/>
+<area shape="poly" title=" " alt="" coords="483,140,482,132,489,123,504,118,527,116,551,118,568,127,562,127,550,123,527,121,505,123,492,127,487,134,488,143"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -726,7 +867,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>string the model in dot language. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00481">481</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00535">535</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -790,7 +931,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>string the model in string form. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00465">465</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00519">519</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -831,7 +972,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 
 <p>returns the number of weights in the program. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00308">308</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00362">362</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -863,7 +1004,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 <p>Get the weights of the tree as an array. </p>
 <dl class="section return"><dt>Returns</dt><dd>ArrayXf of weights in the program, encoded in post-fix order. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00331">331</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00385">385</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -937,7 +1078,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 <p>turns program tree into a linear program. </p>
 <dl class="section return"><dt>Returns</dt><dd>a vector of nodes encoding the program in reverse polish notation </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00661">661</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00752">752</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -985,7 +1126,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00384">384</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00438">438</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1032,7 +1173,7 @@ requires (is_same_v&lt;R, <a class="el" href="../../dc/d5c/namespaceBrush.html#a
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>out: integer labels </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00247">247</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00268">268</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1079,7 +1220,7 @@ requires (is_same_v&lt;R, <a class="el" href="../../dc/d5c/namespaceBrush.html#a
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>out: binary labels </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00234">234</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00255">255</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1126,7 +1267,7 @@ requires (is_same_v&lt;R, <a class="el" href="#a097256d2ed5456aa1ad10233e97c8e6c
 </dl>
 <dl class="section return"><dt>Returns</dt><dd></dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00221">221</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00242">242</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1176,7 +1317,41 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>: predictions </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00278">278</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00327">327</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+
+</div>
+</div>
+<a id="ad88e240744de14923074013f8e2ead47" name="ad88e240744de14923074013f8e2ead47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad88e240744de14923074013f8e2ead47">&#9670;&#160;</a></span>predict_ordinal_logits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> PType&gt; </div>
+<div class="memtemplate">
+template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366">PT</a> P = PType&gt; <br />
+requires (P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88b714d0f92b86276366ac62539fc5a23115fca906befbd511c0a">PT::MulticlassClassifier</a>)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ArrayXXf <a class="el" href="../../db/d88/structBrush_1_1Program.html">Brush::Program</a>&lt; PType &gt;::predict_ordinal_logits </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/da5/classDataset.html">Dataset</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Raw Ordimax threshold logits, before sigmoid or class-probability accumulation. Column i corresponds to the transition above class i. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00290">290</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1208,17 +1383,26 @@ requires ((P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af2
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00260">260</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00281">281</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../db/d88/structBrush_1_1Program_a166fc75406fd631070f4477a367c4bb8_icgraph.png" border="0" usemap="#adb/d88/structBrush_1_1Program_a166fc75406fd631070f4477a367c4bb8_icgraph" loading="lazy" alt=""/></div>
 <map name="adb/d88/structBrush_1_1Program_a166fc75406fd631070f4477a367c4bb8_icgraph" id="adb/d88/structBrush_1_1Program_a166fc75406fd631070f4477a367c4bb8_icgraph">
-<area shape="rect" title=" " alt="" coords="574,5,748,50"/>
-<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#a4c8b9afd9297b200b8b0527353569297" title=" " alt="" coords="290,5,526,50"/>
-<area shape="poly" title=" " alt="" coords="556,28,527,30,527,25,561,28"/>
-<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#ab9d112fc0bb31969e315346bbb51a4bc" title=" " alt="" coords="5,5,242,50"/>
-<area shape="poly" title=" " alt="" coords="271,28,242,30,242,25,277,28"/>
+<area shape="rect" title=" " alt="" coords="963,40,1137,85"/>
+<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#a4c8b9afd9297b200b8b0527353569297" title=" " alt="" coords="678,5,915,50"/>
+<area shape="poly" title=" " alt="" coords="944,48,915,47,915,41,950,48"/>
+<area shape="rect" href="../../d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier.html#a2eeedd1039fde5250481fab009ee7123" title=" " alt="" coords="705,75,888,119"/>
+<area shape="poly" title=" " alt="" coords="950,76,888,87,888,82,945,77"/>
+<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#ab9d112fc0bb31969e315346bbb51a4bc" title=" " alt="" coords="394,5,630,50"/>
+<area shape="poly" title=" " alt="" coords="660,28,631,30,630,25,665,27"/>
+<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#aa6049ac7bbeb11849210e7959ef5c5ee" title="Apply the configured simplifiers to an already fitted expression." alt="" coords="436,75,589,119"/>
+<area shape="poly" title=" " alt="" coords="687,97,589,100,589,94,692,97"/>
+<area shape="rect" href="../../d0/d75/classBrush_1_1Engine.html#a4248c80ebcd035a70953065045e04705" title="train the model" alt="" coords="5,83,145,111"/>
+<area shape="poly" title=" " alt="" coords="417,94,346,94,193,94,146,96,145,91,193,89,346,89,423,93"/>
+<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#aa92b9a932da6fbd3b019ab00551a806f" title="Varies a population and updates the selection strategy based on rewards." alt="" coords="193,104,346,149"/>
+<area shape="poly" title=" " alt="" coords="422,108,347,120,346,114,417,108"/>
+<area shape="poly" title=" " alt="" coords="175,113,145,110,145,105,180,112"/>
 </map>
 </div>
 
@@ -1261,7 +1445,7 @@ requires ((P == <a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af2
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00293">293</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00342">342</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1294,7 +1478,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00206">206</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00227">227</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1329,7 +1513,7 @@ template&lt;typename R, typename W&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00198">198</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00219">219</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1367,7 +1551,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>reference to this program </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00191">191</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00212">212</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1405,7 +1589,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>reference to this program </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00172">172</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00193">193</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1493,7 +1677,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00354">354</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00408">408</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>
@@ -1537,23 +1721,26 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../db/d88/structBrush_1_1Program_af64e3100027b89fd4fffd50bfb843993_icgraph.png" border="0" usemap="#adb/d88/structBrush_1_1Program_af64e3100027b89fd4fffd50bfb843993_icgraph" loading="lazy" alt=""/></div>
 <map name="adb/d88/structBrush_1_1Program_af64e3100027b89fd4fffd50bfb843993_icgraph" id="adb/d88/structBrush_1_1Program_af64e3100027b89fd4fffd50bfb843993_icgraph">
-<area shape="rect" title="count the tree size of the program, including the weights in weighted nodes." alt="" coords="643,112,799,140"/>
-<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#acf7d5d1c0d6a102eec277180dce590fe" title="Performs croearch_spaceover operation on two individuals." alt="" coords="418,103,571,148"/>
-<area shape="poly" title=" " alt="" coords="625,126,572,128,572,123,630,125"/>
-<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#a344233ce053ca4b267539182fecbbc91" title="Handles variation of a population." alt="" coords="193,34,346,79"/>
-<area shape="poly" title=" " alt="" coords="696,100,653,59,625,39,594,24,561,15,527,10,457,11,391,21,335,36,333,31,390,16,457,5,527,5,562,10,596,19,628,35,656,55,701,100"/>
-<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#aa92b9a932da6fbd3b019ab00551a806f" title="Varies a population and updates the selection strategy based on rewards." alt="" coords="193,103,346,148"/>
-<area shape="poly" title=" " alt="" coords="667,144,596,163,495,172,394,163,339,151,339,146,394,158,495,167,595,158,662,145"/>
-<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#a5e9b0e440c94101e01f2d813453e6596" title=" " alt="" coords="394,223,595,268"/>
-<area shape="poly" title=" " alt="" coords="689,148,597,207,556,225,555,220,594,202,684,149"/>
-<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#af8a04b3abeea0f0f9e5b6e358aa65c09" title="Performs mutation operation on an individual." alt="" coords="418,34,571,79"/>
-<area shape="poly" title=" " alt="" coords="656,107,570,82,570,77,661,107"/>
-<area shape="poly" title=" " alt="" coords="403,99,345,82,344,77,408,98"/>
-<area shape="poly" title=" " alt="" coords="400,126,347,128,346,123,406,125"/>
-<area shape="rect" href="../../d0/d75/classBrush_1_1Engine.html#a4248c80ebcd035a70953065045e04705" title="train the model" alt="" coords="5,112,145,140"/>
-<area shape="poly" title=" " alt="" coords="175,127,146,128,145,123,180,124"/>
-<area shape="poly" title=" " alt="" coords="401,57,347,59,346,54,406,56"/>
-<area shape="poly" title=" " alt="" coords="403,85,345,105,344,100,408,83"/>
+<area shape="rect" title="count the tree size of the program, including the weights in weighted nodes." alt="" coords="845,109,1000,137"/>
+<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#acf7d5d1c0d6a102eec277180dce590fe" title="Performs croearch_spaceover operation on two individuals." alt="" coords="394,29,547,74"/>
+<area shape="poly" title=" " alt="" coords="831,106,796,102,548,64,548,59,797,97,836,106"/>
+<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#a344233ce053ca4b267539182fecbbc91" title="Handles variation of a population." alt="" coords="193,29,346,74"/>
+<area shape="poly" title=" " alt="" coords="879,102,840,85,796,67,686,33,598,13,555,9,508,9,394,19,340,31,338,26,394,14,508,3,555,4,598,8,687,27,798,62,843,80,885,102"/>
+<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#aa92b9a932da6fbd3b019ab00551a806f" title="Varies a population and updates the selection strategy based on rewards." alt="" coords="193,98,346,143"/>
+<area shape="poly" title=" " alt="" coords="891,145,847,172,797,190,734,201,670,204,605,202,542,195,426,172,335,146,335,141,427,167,542,190,605,197,670,199,734,195,796,185,845,167,885,147"/>
+<area shape="rect" href="../../de/d83/classBrush_1_1Pop_1_1Individual.html#a5e9b0e440c94101e01f2d813453e6596" title=" " alt="" coords="595,250,797,295"/>
+<area shape="poly" title=" " alt="" coords="900,147,854,192,798,234,762,252,760,247,795,229,851,188,895,149"/>
+<area shape="rect" href="../../dc/de3/classBrush_1_1Var_1_1InsertMutation.html#aaa101fe46df8956064964b7f464c2171" title=" " alt="" coords="601,130,791,175"/>
+<area shape="poly" title=" " alt="" coords="826,136,792,143,791,138,832,135"/>
+<area shape="rect" href="../../d5/d14/classBrush_1_1Var_1_1Variation.html#af8a04b3abeea0f0f9e5b6e358aa65c09" title="Performs mutation operation on an individual." alt="" coords="394,98,547,143"/>
+<area shape="poly" title=" " alt="" coords="826,119,797,121,595,121,548,121,547,116,595,115,797,115,832,119"/>
+<area shape="poly" title=" " alt="" coords="376,52,347,54,345,49,381,50"/>
+<area shape="poly" title=" " alt="" coords="387,80,338,100,335,95,392,78"/>
+<area shape="rect" href="../../d0/d75/classBrush_1_1Engine.html#a4248c80ebcd035a70953065045e04705" title="train the model" alt="" coords="5,107,145,134"/>
+<area shape="poly" title=" " alt="" coords="175,122,146,123,144,118,180,119"/>
+<area shape="poly" title=" " alt="" coords="583,137,548,134,548,129,588,137"/>
+<area shape="poly" title=" " alt="" coords="387,93,337,77,336,72,392,92"/>
+<area shape="poly" title=" " alt="" coords="376,121,347,123,346,118,381,120"/>
 </map>
 </div>
 
@@ -1627,8 +1814,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a5fe40eb78abe0b181083a5629b6e419a" name="a5fe40eb78abe0b181083a5629b6e419a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5fe40eb78abe0b181083a5629b6e419a">&#9670;&#160;</a></span>update_weights()</h2>
+<a id="adbd23c715652fa6af9465426b7f58443" name="adbd23c715652fa6af9465426b7f58443"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbd23c715652fa6af9465426b7f58443">&#9670;&#160;</a></span>update_weights()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1643,7 +1830,12 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="../../d7/dfc/classvector.html">vector</a>&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>class_weights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>optimizer_max_iterations</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="../../de/deb/structBrush_1_1Parameters.html#a983944582dc3563c173a73b096a34480">Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1656,7 +1848,7 @@ template&lt;<a class="el" href="../../dc/d5c/namespaceBrush.html#ae591329af27c88
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00677">677</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/dea/program_8h_source.html#l00777">777</a> of file <a class="el" href="../../d1/dea/program_8h_source.html">program.h</a>.</p>
 
 </div>
 </div>

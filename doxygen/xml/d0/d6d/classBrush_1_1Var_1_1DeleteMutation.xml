@@ -35,9 +35,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="263" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="263" bodyend="283"/>
+        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="313" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="313" bodyend="333"/>
         <references refid="db/d88/structBrush_1_1Program_1a7435fb84d7b056a108f142bb19956da5" compoundref="d1/dea/program_8h" startline="72">Brush::Program&lt; PType &gt;::Tree</references>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="675" endline="814">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="763" endline="902">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
       </memberdef>
       <memberdef kind="function" id="d0/d6d/classBrush_1_1Var_1_1DeleteMutation_1a9269310dd666a5370bb642f6dcde4106" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -78,10 +78,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="286" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="286" bodyend="304"/>
-        <references refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad72e239059728afbec698af129abec25" compoundref="d4/d1f/variation_8h" startline="502" endline="525">Brush::Var::Variation&lt; T &gt;::bandit_sample_terminal</references>
+        <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="336" column="17" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="336" bodyend="381"/>
+        <references refid="d5/d14/classBrush_1_1Var_1_1Variation_1ad72e239059728afbec698af129abec25" compoundref="d4/d1f/variation_8h" startline="509" endline="532">Brush::Var::Variation&lt; T &gt;::bandit_sample_terminal</references>
+        <references refid="dc/d5c/namespaceBrush_1a4f135739df5fe55a0ff81d943bec8be2" compoundref="d1/d77/node_8h" startline="381" endline="381">Brush::Is</references>
         <references refid="db/d88/structBrush_1_1Program_1a7435fb84d7b056a108f142bb19956da5" compoundref="d1/dea/program_8h" startline="72">Brush::Program&lt; PType &gt;::Tree</references>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="675" endline="814">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1af8a04b3abeea0f0f9e5b6e358aa65c09" compoundref="d1/d64/variation_8cpp" startline="763" endline="902">Brush::Var::Variation&lt; T &gt;::mutate</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -149,7 +150,7 @@
         <link refid="d0/dec/classBrush_1_1Var_1_1MutationBase"/>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="259" column="1" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="260" bodyend="305"/>
+    <location file="/home/runner/work/brush/brush/src/vary/variation.cpp" line="309" column="1" bodyfile="/home/runner/work/brush/brush/src/vary/variation.cpp" bodystart="310" bodyend="382"/>
     <listofallmembers>
       <member refid="d0/d6d/classBrush_1_1Var_1_1DeleteMutation_1ad139a8497a21cedd5947d37220aca604" prot="public" virt="non-virtual"><scope>Brush::Var::DeleteMutation</scope><name>find_spots</name></member>
       <member refid="d0/dec/classBrush_1_1Var_1_1MutationBase_1a4cacb44817dc1e054fca562d703de50c" prot="public" virt="non-virtual"><scope>Brush::Var::DeleteMutation</scope><name>Iter</name></member>

@@ -4,7 +4,48 @@
     <compoundname>Brush::WeightOptimizer</compoundname>
     <includes refid="d7/de3/weight__optimizer_8h" local="no">weight_optimizer.h</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="d7/d79/structBrush_1_1WeightOptimizer_1adf10a81e030a892b726e69c73284843c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="d7/d79/structBrush_1_1WeightOptimizer_1a32bdfb55e3d028c0c81012fc31dfaa42" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Brush::WeightOptimizer::update_ordinal</definition>
+        <argsstring>(TreeNode *root, const Dataset &amp;dataset, const vector&lt; float &gt; &amp;class_weights, int optimizer_max_iterations, bool fit_nodes)</argsstring>
+        <name>update_ordinal</name>
+        <qualifiedname>Brush::WeightOptimizer::update_ordinal</qualifiedname>
+        <param>
+          <type><ref refid="df/d61/dispatch__table_8h_1a5d0d9e773ca46763fb1b1152cafc4179" kindref="member">TreeNode</ref> *</type>
+          <declname>root</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/da5/classDataset" kindref="compound">Dataset</ref> &amp;</type>
+          <declname>dataset</declname>
+        </param>
+        <param>
+          <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
+          <declname>class_weights</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>optimizer_max_iterations</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fit_nodes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" line="161" column="10" bodyfile="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" bodystart="161" bodyend="227"/>
+        <references refid="d7/da5/classDataset_1a1a8a1e77afdecb032696bdf38e5c424c" compoundref="d2/dbd/data_8h" startline="104">Dataset::classification</references>
+        <references refid="da/d41/error_8h_1aa4c550bcd71e4ec1c97b111e1360509a" compoundref="da/d41/error_8h" startline="27">HANDLE_ERROR_THROW</references>
+        <references refid="dc/d5c/namespaceBrush_1ace5b23c80b4eada35fbdbdd395e143e4" compoundref="d1/d77/node_8h" startline="462" endline="470">Brush::HasOptimizableWeight</references>
+        <references refid="d6/d2e/namespaceBrush_1_1Util_1afc397ee448b473fec9502461f3e75eae" compoundref="de/d06/utils_8cpp" startline="409" endline="419">Brush::Util::mask_to_index</references>
+        <references refid="d7/da5/classDataset_1a2a4ee97f34849ce373a1013c71a8c575" compoundref="d2/dbd/data_8h" startline="101">Dataset::weight_labels</references>
+        <references refid="d7/da5/classDataset_1ade105f069d4f745d44374b7b8a3a9b0d" compoundref="d2/dbd/data_8h" startline="97">Dataset::y</references>
+        <referencedby refid="db/d88/structBrush_1_1Program_1ae7099686901ff811dc29d9eacd8c542d" compoundref="d1/dea/program_8h" startline="768" endline="774">Brush::Program&lt; PType &gt;::fit_ordinal</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="d7/d79/structBrush_1_1WeightOptimizer_1a9a873b76ca3213188b14d1f68e69d633" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename <ref refid="dc/d5c/namespaceBrush_1ae591329af27c88b714d0f92b86276366" kindref="member">PT</ref></type>
@@ -12,7 +53,7 @@
         </templateparamlist>
         <type>void</type>
         <definition>void Brush::WeightOptimizer::update</definition>
-        <argsstring>(PT &amp;program, const Dataset &amp;dataset, const vector&lt; float &gt; &amp;class_weights={})</argsstring>
+        <argsstring>(PT &amp;program, const Dataset &amp;dataset, const vector&lt; float &gt; &amp;class_weights={}, int optimizer_max_iterations=Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS)</argsstring>
         <name>update</name>
         <qualifiedname>Brush::WeightOptimizer::update</qualifiedname>
         <param>
@@ -27,6 +68,11 @@
           <type>const <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; float &gt; &amp;</type>
           <declname>class_weights</declname>
           <defval>{}</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>optimizer_max_iterations</declname>
+          <defval><ref refid="de/deb/structBrush_1_1Parameters_1a983944582dc3563c173a73b096a34480" kindref="member">Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS</ref></defval>
         </param>
         <briefdescription>
 <para>Update program weights using non-linear least squares. </para>
@@ -62,16 +108,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" line="139" column="10" bodyfile="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" bodystart="139" bodyend="181"/>
+        <location file="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" line="234" column="10" bodyfile="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" bodystart="234" bodyend="281"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" line="132" column="1" bodyfile="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" bodystart="133" bodyend="182"/>
+    <location file="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" line="157" column="1" bodyfile="/home/runner/work/brush/brush/src/program/optimizer/weight_optimizer.h" bodystart="158" bodyend="282"/>
     <listofallmembers>
-      <member refid="d7/d79/structBrush_1_1WeightOptimizer_1adf10a81e030a892b726e69c73284843c" prot="public" virt="non-virtual"><scope>Brush::WeightOptimizer</scope><name>update</name></member>
+      <member refid="d7/d79/structBrush_1_1WeightOptimizer_1a9a873b76ca3213188b14d1f68e69d633" prot="public" virt="non-virtual"><scope>Brush::WeightOptimizer</scope><name>update</name></member>
+      <member refid="d7/d79/structBrush_1_1WeightOptimizer_1a32bdfb55e3d028c0c81012fc31dfaa42" prot="public" virt="non-virtual"><scope>Brush::WeightOptimizer</scope><name>update_ordinal</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

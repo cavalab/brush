@@ -13,6 +13,10 @@ data
 search_space
 working_with_programs
 multiclassification
+../ordinal_classification
+ordimax_demo
+point_sum
+brush_scorer_demo
 json
 saving_loading_populations
 locking_mechanism

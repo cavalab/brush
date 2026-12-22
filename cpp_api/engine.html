@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engine (and parameters) &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
+  <title>Engine (and parameters) &mdash; Brush 0.1.dev1+g2405d2f68 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/paint-brush-solid.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=89a8286e"></script>
+      <script src="../_static/documentation_options.js?v=d72fb217"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -88,6 +88,16 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters12get_max_gensEv"><code class="docutils literal notranslate"><span class="pre">get_max_gens()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters10set_banditE6string"><code class="docutils literal notranslate"><span class="pre">set_bandit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters10get_banditEv"><code class="docutils literal notranslate"><span class="pre">get_bandit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters17set_multiclf_rootERK6string"><code class="docutils literal notranslate"><span class="pre">set_multiclf_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush10Parameters17get_multiclf_rootEv"><code class="docutils literal notranslate"><span class="pre">get_multiclf_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters19set_regression_rootERK6string"><code class="docutils literal notranslate"><span class="pre">set_regression_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush10Parameters19get_regression_rootEv"><code class="docutils literal notranslate"><span class="pre">get_regression_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters19set_point_sum_termsEi"><code class="docutils literal notranslate"><span class="pre">set_point_sum_terms()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush10Parameters19get_point_sum_termsEv"><code class="docutils literal notranslate"><span class="pre">get_point_sum_terms()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters21set_point_sum_max_absEi"><code class="docutils literal notranslate"><span class="pre">set_point_sum_max_abs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush10Parameters21get_point_sum_max_absEv"><code class="docutils literal notranslate"><span class="pre">get_point_sum_max_abs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters28set_optimizer_max_iterationsEi"><code class="docutils literal notranslate"><span class="pre">set_optimizer_max_iterations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK5Brush10Parameters28get_optimizer_max_iterationsEv"><code class="docutils literal notranslate"><span class="pre">get_optimizer_max_iterations()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters13set_max_stallEi"><code class="docutils literal notranslate"><span class="pre">set_max_stall()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters13get_max_stallEv"><code class="docutils literal notranslate"><span class="pre">get_max_stall()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters12set_max_timeEi"><code class="docutils literal notranslate"><span class="pre">set_max_time()</span></code></a></li>
@@ -155,6 +165,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters12random_stateE"><code class="docutils literal notranslate"><span class="pre">random_state</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters9verbosityE"><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters4modeE"><code class="docutils literal notranslate"><span class="pre">mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters13multiclf_rootE"><code class="docutils literal notranslate"><span class="pre">multiclf_root</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters15regression_rootE"><code class="docutils literal notranslate"><span class="pre">regression_root</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters15point_sum_termsE"><code class="docutils literal notranslate"><span class="pre">point_sum_terms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters17point_sum_max_absE"><code class="docutils literal notranslate"><span class="pre">point_sum_max_abs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters24optimizer_max_iterationsE"><code class="docutils literal notranslate"><span class="pre">optimizer_max_iterations</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters11current_genE"><code class="docutils literal notranslate"><span class="pre">current_gen</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters8pop_sizeE"><code class="docutils literal notranslate"><span class="pre">pop_size</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters8max_gensE"><code class="docutils literal notranslate"><span class="pre">max_gens</span></code></a></li>
@@ -191,6 +206,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters15save_populationE"><code class="docutils literal notranslate"><span class="pre">save_population</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters7logfileE"><code class="docutils literal notranslate"><span class="pre">logfile</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters6n_jobsE"><code class="docutils literal notranslate"><span class="pre">n_jobs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE"><code class="docutils literal notranslate"><span class="pre">DEFAULT_OPTIMIZER_MAX_ITERATIONS</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv4I_11ProgramTypeEN5Brush6EngineE"><code class="docutils literal notranslate"><span class="pre">Brush::Engine</span></code></a><ul>
@@ -199,7 +215,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6EngineD0Ev"><code class="docutils literal notranslate"><span class="pre">~Engine()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine14print_progressEfRK6string"><code class="docutils literal notranslate"><span class="pre">print_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine15calculate_statsEv"><code class="docutils literal notranslate"><span class="pre">calculate_stats()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"><code class="docutils literal notranslate"><span class="pre">print_stats()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEEj"><code class="docutils literal notranslate"><span class="pre">print_stats()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine10get_paramsEv"><code class="docutils literal notranslate"><span class="pre">get_params()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine10set_paramsER10Parameters"><code class="docutils literal notranslate"><span class="pre">set_params()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5Brush6Engine16get_search_spaceEv"><code class="docutils literal notranslate"><span class="pre">get_search_space()</span></code></a></li>
@@ -328,6 +344,56 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters10get_banditEv">
 <span id="_CPPv3N5Brush10Parameters10get_banditEv"></span><span id="_CPPv2N5Brush10Parameters10get_banditEv"></span><span id="Brush::Parameters::get_bandit"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a59c69b664a2053e98eaaa42a93bbfc60"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_bandit</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush10Parameters10get_banditEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters17set_multiclf_rootERK6string">
+<span id="_CPPv3N5Brush10Parameters17set_multiclf_rootERK6string"></span><span id="_CPPv2N5Brush10Parameters17set_multiclf_rootERK6string"></span><span id="Brush::Parameters::set_multiclf_root__stringCR"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1aa8d04314301dd20dca7eea0d80b38b51"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_multiclf_root</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">root</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush10Parameters17set_multiclf_rootERK6string" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5Brush10Parameters17get_multiclf_rootEv">
+<span id="_CPPv3NK5Brush10Parameters17get_multiclf_rootEv"></span><span id="_CPPv2NK5Brush10Parameters17get_multiclf_rootEv"></span><span id="Brush::Parameters::get_multiclf_rootC"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1ae7df65e946ee3150d20de44d076a5210"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_multiclf_root</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5Brush10Parameters17get_multiclf_rootEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters19set_regression_rootERK6string">
+<span id="_CPPv3N5Brush10Parameters19set_regression_rootERK6string"></span><span id="_CPPv2N5Brush10Parameters19set_regression_rootERK6string"></span><span id="Brush::Parameters::set_regression_root__stringCR"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a294b72358fb6cfb1ca112ac57ad2506a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_regression_root</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">root</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush10Parameters19set_regression_rootERK6string" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5Brush10Parameters19get_regression_rootEv">
+<span id="_CPPv3NK5Brush10Parameters19get_regression_rootEv"></span><span id="_CPPv2NK5Brush10Parameters19get_regression_rootEv"></span><span id="Brush::Parameters::get_regression_rootC"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a56c45b73d0c8a0c4e8f3e4931a0f2afc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_regression_root</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5Brush10Parameters19get_regression_rootEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters19set_point_sum_termsEi">
+<span id="_CPPv3N5Brush10Parameters19set_point_sum_termsEi"></span><span id="_CPPv2N5Brush10Parameters19set_point_sum_termsEi"></span><span id="Brush::Parameters::set_point_sum_terms__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1ae5c7986fcc29c78b044d0fb646815665"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_point_sum_terms</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">terms</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush10Parameters19set_point_sum_termsEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5Brush10Parameters19get_point_sum_termsEv">
+<span id="_CPPv3NK5Brush10Parameters19get_point_sum_termsEv"></span><span id="_CPPv2NK5Brush10Parameters19get_point_sum_termsEv"></span><span id="Brush::Parameters::get_point_sum_termsC"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1afb06d1f3ae18c0baefd3f21c3809f42c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_point_sum_terms</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5Brush10Parameters19get_point_sum_termsEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters21set_point_sum_max_absEi">
+<span id="_CPPv3N5Brush10Parameters21set_point_sum_max_absEi"></span><span id="_CPPv2N5Brush10Parameters21set_point_sum_max_absEi"></span><span id="Brush::Parameters::set_point_sum_max_abs__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a9d040334c827da6618baf29133863ca8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_point_sum_max_abs</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush10Parameters21set_point_sum_max_absEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5Brush10Parameters21get_point_sum_max_absEv">
+<span id="_CPPv3NK5Brush10Parameters21get_point_sum_max_absEv"></span><span id="_CPPv2NK5Brush10Parameters21get_point_sum_max_absEv"></span><span id="Brush::Parameters::get_point_sum_max_absC"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1ac21e586f4a2e31fd0c1a61b63fc00942"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_point_sum_max_abs</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5Brush10Parameters21get_point_sum_max_absEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters28set_optimizer_max_iterationsEi">
+<span id="_CPPv3N5Brush10Parameters28set_optimizer_max_iterationsEi"></span><span id="_CPPv2N5Brush10Parameters28set_optimizer_max_iterationsEi"></span><span id="Brush::Parameters::set_optimizer_max_iterations__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a6509c74b1a7e2a2c6dbb864e1373f7d2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_optimizer_max_iterations</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iterations</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush10Parameters28set_optimizer_max_iterationsEi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5Brush10Parameters28get_optimizer_max_iterationsEv">
+<span id="_CPPv3NK5Brush10Parameters28get_optimizer_max_iterationsEv"></span><span id="_CPPv2NK5Brush10Parameters28get_optimizer_max_iterationsEv"></span><span id="Brush::Parameters::get_optimizer_max_iterationsC"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a94ee10c858927d64100d640bf30155bd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_optimizer_max_iterations</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5Brush10Parameters28get_optimizer_max_iterationsEv" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -669,6 +735,31 @@
 <dd></dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters13multiclf_rootE">
+<span id="_CPPv3N5Brush10Parameters13multiclf_rootE"></span><span id="_CPPv2N5Brush10Parameters13multiclf_rootE"></span><span id="Brush::Parameters::multiclf_root__string"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a59abfa66de5d17dcaf8dba17dc252a7f"></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">multiclf_root</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;softmax&quot;</span></span><a class="headerlink" href="#_CPPv4N5Brush10Parameters13multiclf_rootE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters15regression_rootE">
+<span id="_CPPv3N5Brush10Parameters15regression_rootE"></span><span id="_CPPv2N5Brush10Parameters15regression_rootE"></span><span id="Brush::Parameters::regression_root__string"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a1c85c6f1d90dcfea698a361e45a2d1d2"></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">regression_root</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;standard&quot;</span></span><a class="headerlink" href="#_CPPv4N5Brush10Parameters15regression_rootE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters15point_sum_termsE">
+<span id="_CPPv3N5Brush10Parameters15point_sum_termsE"></span><span id="_CPPv2N5Brush10Parameters15point_sum_termsE"></span><span id="Brush::Parameters::point_sum_terms__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a3df9dea774979197d43d0bc0415a7ac6"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">point_sum_terms</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><a class="headerlink" href="#_CPPv4N5Brush10Parameters15point_sum_termsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters17point_sum_max_absE">
+<span id="_CPPv3N5Brush10Parameters17point_sum_max_absE"></span><span id="_CPPv2N5Brush10Parameters17point_sum_max_absE"></span><span id="Brush::Parameters::point_sum_max_abs__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a10079dd6a687a8a88295910d10de3cda"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">point_sum_max_abs</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5</span></span><a class="headerlink" href="#_CPPv4N5Brush10Parameters17point_sum_max_absE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters24optimizer_max_iterationsE">
+<span id="_CPPv3N5Brush10Parameters24optimizer_max_iterationsE"></span><span id="_CPPv2N5Brush10Parameters24optimizer_max_iterationsE"></span><span id="Brush::Parameters::optimizer_max_iterations__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1aaffd16df2f31d244d3836a4f157f6383"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">optimizer_max_iterations</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE" title="Brush::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS"><span class="n"><span class="pre">DEFAULT_OPTIMIZER_MAX_ITERATIONS</span></span></a><a class="headerlink" href="#_CPPv4N5Brush10Parameters24optimizer_max_iterationsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters11current_genE">
 <span id="_CPPv3N5Brush10Parameters11current_genE"></span><span id="_CPPv2N5Brush10Parameters11current_genE"></span><span id="Brush::Parameters::current_gen__unsigned-i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1acd37c52e411d17126bff22dca19f0408"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current_gen</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><a class="headerlink" href="#_CPPv4N5Brush10Parameters11current_genE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -855,6 +946,14 @@
 </dd></dl>
 
 </div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE">
+<span id="_CPPv3N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE"></span><span id="_CPPv2N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE"></span><span id="Brush::Parameters::DEFAULT_OPTIMIZER_MAX_ITERATIONS__i"></span><span class="target" id="de/deb/structBrush_1_1Parameters_1a983944582dc3563c173a73b096a34480"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEFAULT_OPTIMIZER_MAX_ITERATIONS</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><a class="headerlink" href="#_CPPv4N5Brush10Parameters32DEFAULT_OPTIMIZER_MAX_ITERATIONSE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
 </dd></dl>
 
 <dl class="cpp class">
@@ -891,8 +990,8 @@
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE">
-<span id="_CPPv3N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"></span><span id="_CPPv2N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE"></span><span id="Brush::Engine::print_stats__float.stringCR.std::optional:double:"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1aec7d75a8630fc1ef7bbc62aa16cc562d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_stats</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fraction</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch_label</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">estimated_remaining</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEE" title="Link to this definition"></a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEEj">
+<span id="_CPPv3N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEEj"></span><span id="_CPPv2N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEEj"></span><span id="Brush::Engine::print_stats__float.stringCR.std::optional:double:.unsigned"></span><span class="target" id="d0/d75/classBrush_1_1Engine_1a29ba7f28cc1126b57fcadb2a405175d6"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">print_stats</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fraction</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch_label</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;&quot;</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">estimated_remaining</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nullopt</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">stall_count</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5Brush6Engine11print_statsEfRK6stringNSt8optionalIdEEj" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">

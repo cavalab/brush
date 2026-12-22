@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JSON Interoperability &mdash; Brush 0.1.dev1+g3cc0009d1 documentation</title>
+  <title>JSON Interoperability &mdash; Brush 0.1.dev1+g2405d2f68 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -17,7 +17,7 @@
     <link rel="shortcut icon" href="../_static/paint-brush-solid.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=89a8286e"></script>
+      <script src="../_static/documentation_options.js?v=d72fb217"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -27,7 +27,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Saving and loading populations" href="saving_loading_populations.html" />
-    <link rel="prev" title="Multiclass classification" href="multiclassification.html" /> 
+    <link rel="prev" title="BrushScorer: a synthetic point score" href="brush_scorer_demo.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -61,7 +61,14 @@
 <li class="toctree-l2"><a class="reference internal" href="search_space.html">The Search Space</a></li>
 <li class="toctree-l2"><a class="reference internal" href="working_with_programs.html">Working with Programs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multiclassification.html">Multiclass classification</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">JSON Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ordinal_classification.html">Ordimax for ordinal classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ordimax_demo.html">Ordimax: ordered class probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_sum.html">Integer point scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="brush_scorer_demo.html">BrushScorer: a synthetic point score</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">JSON Interoperability</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#boolean-conditions">Boolean conditions</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="saving_loading_populations.html">Saving and loading populations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="locking_mechanism.html">Locking the search during generation updates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="switching_metrics.html">Switching the classification metric with <code class="docutils literal notranslate"><span class="pre">partial_fit</span></code></a></li>
@@ -132,13 +139,53 @@ We can turn this directly into a regressor:</p>
 
 </pre></div>
 </div>
+<section id="boolean-conditions">
+<h2>Boolean conditions<a class="headerlink" href="#boolean-conditions" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">And</span></code> and <code class="docutils literal notranslate"><span class="pre">Or</span></code> combine two Boolean conditions for each sample. <code class="docutils literal notranslate"><span class="pre">All</span></code> and <code class="docutils literal notranslate"><span class="pre">Any</span></code>
+combine two to 64 Boolean conditions for each sample: <code class="docutils literal notranslate"><span class="pre">All</span></code> is true when every
+condition is true, while <code class="docutils literal notranslate"><span class="pre">Any</span></code> is true when at least one is true. These hard
+conditions can be used as the first child of <code class="docutils literal notranslate"><span class="pre">SplitOn</span></code>. They do not combine
+different patients and do not have gradients through the Boolean decision.
+Boolean features reject NaN and infinity; handle missing values before using
+them. Comparisons are also two-valued and do not propagate missing values:
+for example, <code class="docutils literal notranslate"><span class="pre">Geq</span></code> returns false for a NaN operand, and <code class="docutils literal notranslate"><span class="pre">Not</span></code> reverses that result.</p>
+<p>For example, the following program returns 1 if at least one of three Boolean
+features is true, and 0 otherwise:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">json_program</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Tree"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"SplitOn"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"Any"</span><span class="p">,</span> <span class="s2">"arg_types"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ArrayB"</span><span class="p">,</span> <span class="s2">"ArrayB"</span><span class="p">,</span> <span class="s2">"ArrayB"</span><span class="p">]},</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"Terminal"</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"feature_type"</span><span class="p">:</span> <span class="s2">"ArrayB"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"Terminal"</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">:</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"feature_type"</span><span class="p">:</span> <span class="s2">"ArrayB"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"Terminal"</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">:</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"feature_type"</span><span class="p">:</span> <span class="s2">"ArrayB"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"Constant"</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">:</span> <span class="s2">"constF"</span><span class="p">,</span> <span class="s2">"W"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"weight_is_fixed"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"node_type"</span><span class="p">:</span> <span class="s2">"Constant"</span><span class="p">,</span> <span class="s2">"feature"</span><span class="p">:</span> <span class="s2">"constF"</span><span class="p">,</span> <span class="s2">"W"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"weight_is_fixed"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">],</span>
+    <span class="s2">"is_fitted_"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">arg_types</span></code> to one <code class="docutils literal notranslate"><span class="pre">ArrayB</span></code> entry per condition for three to 64 inputs;
+without it, <code class="docutils literal notranslate"><span class="pre">Any</span></code> and <code class="docutils literal notranslate"><span class="pre">All</span></code> default to two inputs. Include their names in the
+<code class="docutils literal notranslate"><span class="pre">functions</span></code> parameter to make them available to the search space. When
+specifying a function set, include <code class="docutils literal notranslate"><span class="pre">SplitOn</span></code> as well to use these conditions
+in numerical prediction trees.</p>
+<p>During evolution, insertion and deletion can add or remove a child from an
+unlocked <code class="docutils literal notranslate"><span class="pre">Any</span></code> or <code class="docutils literal notranslate"><span class="pre">All</span></code> group without increasing its depth. New groups start
+with two to five children and can grow to 64.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">Geq(x,</span> <span class="pre">c)</span></code> or <code class="docutils literal notranslate"><span class="pre">Geq(c,</span> <span class="pre">x)</span></code>, where <code class="docutils literal notranslate"><span class="pre">c</span></code> is an unfixed floating-point
+constant, fitting searches thresholds among observed training values using the
+same split criterion as <code class="docutils literal notranslate"><span class="pre">SplitBest</span></code>. Set <code class="docutils literal notranslate"><span class="pre">weight_is_fixed</span></code> on <code class="docutils literal notranslate"><span class="pre">c</span></code> to preserve a
+specified threshold. This is a local split search; it does not guarantee a
+globally optimal threshold inside a larger Boolean expression.</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="multiclassification.html" class="btn btn-neutral float-left" title="Multiclass classification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="brush_scorer_demo.html" class="btn btn-neutral float-left" title="BrushScorer: a synthetic point score" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="saving_loading_populations.html" class="btn btn-neutral float-right" title="Saving and loading populations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

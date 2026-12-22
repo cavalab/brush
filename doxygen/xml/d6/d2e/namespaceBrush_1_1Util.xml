@@ -59,7 +59,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/util/logger.h" line="60" column="15" bodyfile="/home/runner/work/brush/brush/src/util/logger.h" bodystart="60" bodyend="-1"/>
-        <referencedby refid="de/deb/structBrush_1_1Parameters_1af232e2b8ac05a182b54437cbf03fc18c" compoundref="da/d33/params_8h" startline="97" endline="98">Brush::Parameters::set_verbosity</referencedby>
+        <referencedby refid="de/deb/structBrush_1_1Parameters_1af232e2b8ac05a182b54437cbf03fc18c" compoundref="da/d33/params_8h" startline="103" endline="104">Brush::Parameters::set_verbosity</referencedby>
       </memberdef>
       <memberdef kind="variable" id="d6/d2e/namespaceBrush_1_1Util_1af7dd70e54015821d96e3a1afed6344ca" prot="public" static="yes" mutable="no">
         <type><ref refid="d2/d2d/classBrush_1_1Util_1_1Rnd" kindref="compound">Rnd</ref> &amp;</type>
@@ -209,7 +209,7 @@
         <location file="/home/runner/work/brush/brush/src/util/progress.h" line="14" column="20" bodyfile="/home/runner/work/brush/brush/src/util/progress.h" bodystart="14" bodyend="18"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1aa7ec6b66e04fa32169fa76b9259592be" compoundref="d2/d6a/progress_8h" startline="14" endline="18">format_duration</references>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1aa7ec6b66e04fa32169fa76b9259592be" compoundref="d2/d6a/progress_8h" startline="14" endline="18">format_duration</referencedby>
-        <referencedby refid="d0/d75/classBrush_1_1Engine_1aec7d75a8630fc1ef7bbc62aa16cc562d" compoundref="da/d5c/engine_8cpp" startline="339" endline="378">Brush::Engine&lt; T &gt;::print_stats</referencedby>
+        <referencedby refid="d0/d75/classBrush_1_1Engine_1a29ba7f28cc1126b57fcadb2a405175d6" compoundref="da/d5c/engine_8cpp" startline="339" endline="387">Brush::Engine&lt; T &gt;::print_stats</referencedby>
       </memberdef>
       <memberdef kind="function" id="d6/d2e/namespaceBrush_1_1Util_1a61817392e38bfbd623504cd8def55b3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -435,10 +435,10 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/util/utils.cpp" line="317" column="7" bodyfile="/home/runner/work/brush/brush/src/util/utils.cpp" bodystart="317" bodyend="320" declfile="/home/runner/work/brush/brush/src/util/utils.h" declline="225" declcolumn="7"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1ad88c0170839ba79e41dc5715e77abfc8" compoundref="de/d06/utils_8cpp" startline="317" endline="320">variance</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1aebbc8cf8fbcfa5f4116f513947eff7a4" compoundref="d4/d59/split_8cpp" startline="231" endline="267">Brush::Split::gain</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1aa8ca793cf9f7c571d95c5d25178a33dc" compoundref="d4/d59/split_8cpp" startline="321" endline="359">Brush::Split::gain</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1a647e7137bb014b8fb21cf0d9a985584b" compoundref="de/d06/utils_8cpp" startline="335" endline="344">kurtosis</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1a3ecdd0fbfe8f46304f0b48992cf5726c" compoundref="de/d06/utils_8cpp" startline="366" endline="369">pearson_correlation</referencedby>
-        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="108">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
+        <referencedby refid="d6/df2/classBrush_1_1Simpl_1_1Constants__simplifier_1a2eeedd1039fde5250481fab009ee7123" compoundref="d2/d6f/constants_8h" startline="21" endline="143">Brush::Simpl::Constants_simplifier::simplify_tree</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1a3a5e794811c2588fb5910b4d5b9abdcb" compoundref="de/d06/utils_8cpp" startline="323" endline="332">skew</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1a26cf881c06b230990b810de739347b58" compoundref="de/d06/utils_8cpp" startline="359" endline="363">slope</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1ad88c0170839ba79e41dc5715e77abfc8" compoundref="de/d06/utils_8cpp" startline="317" endline="320">variance</referencedby>
@@ -677,7 +677,8 @@
         <location file="/home/runner/work/brush/brush/src/util/utils.cpp" line="409" column="8" bodyfile="/home/runner/work/brush/brush/src/util/utils.cpp" bodystart="409" bodyend="419" declfile="/home/runner/work/brush/brush/src/util/utils.h" declline="501" declcolumn="8"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1afc397ee448b473fec9502461f3e75eae" compoundref="de/d06/utils_8cpp" startline="409" endline="419">mask_to_index</references>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1afc397ee448b473fec9502461f3e75eae" compoundref="de/d06/utils_8cpp" startline="409" endline="419">mask_to_index</referencedby>
-        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a52fc24ef058c0e8a3d330aa25e46338d" compoundref="da/dc9/data_8cpp" startline="373" endline="382">Brush::Data::Dataset::split</referencedby>
+        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1a52fc24ef058c0e8a3d330aa25e46338d" compoundref="da/dc9/data_8cpp" startline="385" endline="394">Brush::Data::Dataset::split</referencedby>
+        <referencedby refid="d7/d79/structBrush_1_1WeightOptimizer_1a32bdfb55e3d028c0c81012fc31dfaa42" compoundref="d7/de3/weight__optimizer_8h" startline="161" endline="227">Brush::WeightOptimizer::update_ordinal</referencedby>
       </memberdef>
       <memberdef kind="function" id="d6/d2e/namespaceBrush_1_1Util_1a43f8d9d4ac086fe1166492d0751eb2db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>tuple&lt; <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; size_t &gt;, <ref refid="d7/dfc/classvector" kindref="compound">vector</ref>&lt; size_t &gt; &gt;</type>
@@ -732,12 +733,12 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/util/utils.h" line="192" column="6" bodyfile="/home/runner/work/brush/brush/src/util/utils.h" bodystart="192" bodyend="195"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1ab03528e8d9652013786252f63b6d5840" compoundref="d5/d60/utils_8h" startline="192" endline="195">in</references>
-        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1a79a47baeb7d1583415e514a1c04c2b07" compoundref="d4/d1f/variation_8h" startline="561" endline="601">Brush::Var::Variation&lt; T &gt;::bandit_sample_op_with_arg</referencedby>
+        <referencedby refid="d5/d14/classBrush_1_1Var_1_1Variation_1a79a47baeb7d1583415e514a1c04c2b07" compoundref="d4/d1f/variation_8h" startline="583" endline="623">Brush::Var::Variation&lt; T &gt;::bandit_sample_op_with_arg</referencedby>
         <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a35d500d78521e7fe880349c8006e55c7" compoundref="d9/d99/search__space_8h" startline="660" endline="675">Brush::SearchSpace::CreateNode</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1ab03528e8d9652013786252f63b6d5840" compoundref="d5/d60/utils_8h" startline="192" endline="195">in</referencedby>
         <referencedby refid="da/da3/classBrush_1_1Pop_1_1Population_1a8c4ce8e8bd8cedecb3d0ef621aad9d22" compoundref="d7/d4a/population_8cpp" startline="62" endline="98">Brush::Pop::Population&lt; T &gt;::init</referencedby>
         <referencedby refid="da/da3/classBrush_1_1Pop_1_1Population_1a46922ab810383db1271d700e03005962" compoundref="d7/d4a/population_8cpp" startline="18" endline="59">Brush::Pop::Population&lt; T &gt;::init</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="326">Brush::SearchSpace::init</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="330">Brush::SearchSpace::init</referencedby>
         <referencedby refid="de/d31/classBrush_1_1Util_1_1CsvWriter_1aed55f9ebf447034a13b2f92adb6633fd" compoundref="d3/d8e/csv_8h" startline="43" endline="70">Brush::Util::CsvWriter::open</referencedby>
         <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1ad4ecbe9a8128d1a2b5aba0d5aeec686f" compoundref="d9/d99/search__space_8h" startline="539" endline="596">Brush::SearchSpace::sample_op_with_arg</referencedby>
         <referencedby refid="d1/d30/structBrush_1_1Pop_1_1Archive_1a073b0ac31fc55c35e2a8296b919c1876" compoundref="d7/d05/archive_8cpp" startline="10" endline="16">Brush::Pop::Archive&lt; T &gt;::set_objectives</referencedby>
@@ -862,7 +863,7 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/util/utils.h" line="296" column="8" bodyfile="/home/runner/work/brush/brush/src/util/utils.h" bodystart="296" bodyend="309"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1a49fa99aae6db3940dee2bca4e6358309" compoundref="d5/d60/utils_8h" startline="296" endline="309">softmax</references>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a810403a87eef0baded2aed2bb4f1979e" compoundref="d9/d99/search__space_8h" startline="756" endline="854">Brush::SearchSpace::make_program</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a810403a87eef0baded2aed2bb4f1979e" compoundref="d9/d99/search__space_8h" startline="762" endline="881">Brush::SearchSpace::make_program</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1a49fa99aae6db3940dee2bca4e6358309" compoundref="d5/d60/utils_8h" startline="296" endline="309">softmax</referencedby>
       </memberdef>
       <memberdef kind="function" id="d6/d2e/namespaceBrush_1_1Util_1abbcdb6fb60bd2927a57691262f14420a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -889,8 +890,9 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/util/utils.h" line="334" column="8" bodyfile="/home/runner/work/brush/brush/src/util/utils.h" bodystart="334" bodyend="341"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1abbcdb6fb60bd2927a57691262f14420a" compoundref="d5/d60/utils_8h" startline="334" endline="341">unique</references>
-        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a5ba9fd9ac16ec865ad83272b1f2cec1e" compoundref="d4/d59/split_8cpp" startline="28" endline="179">Brush::Split::best_category_split</referencedby>
-        <referencedby refid="de/deb/structBrush_1_1Parameters_1a2601b9ce7184a0bc7b58efe8f477e178" compoundref="da/d33/params_8h" startline="191" endline="209">Brush::Parameters::set_n_classes</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1a74f705633c06d8dfb7bcb0f90ed4c67d" compoundref="d4/d59/split_8cpp" startline="118" endline="269">Brush::Split::best_category_split</referencedby>
+        <referencedby refid="d7/da9/namespaceBrush_1_1Split_1abd11a57475fcf15fb6d64ac27e1cd369" compoundref="d4/d59/split_8cpp" startline="8" endline="96">Brush::Split::best_float_threshold</referencedby>
+        <referencedby refid="de/deb/structBrush_1_1Parameters_1a2601b9ce7184a0bc7b58efe8f477e178" compoundref="da/d33/params_8h" startline="230" endline="248">Brush::Parameters::set_n_classes</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1ab1b4143c76ac0fdd7bf92e09472d3921" compoundref="d5/d60/utils_8h" startline="361" endline="365">unique</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1af0c04b529ce6c3ee0a0c53dacd890aa4" compoundref="d5/d60/utils_8h" startline="345" endline="349">unique</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1a4e939b6a15272c8db696bac9fd1a3cee" compoundref="d5/d60/utils_8h" startline="353" endline="357">unique</referencedby>
@@ -996,11 +998,11 @@
         <location file="/home/runner/work/brush/brush/src/util/utils.h" line="369" column="8" bodyfile="/home/runner/work/brush/brush/src/util/utils.h" bodystart="369" bodyend="374"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1a9cd8004de7aab46b7a06f27d440064ed" compoundref="d5/d60/utils_8h" startline="369" endline="374">to_string</references>
         <referencedby refid="d8/df7/bind__variation_8h_1aa00827ef4bd73eeb7c3e30717bf91a74" compoundref="d8/df7/bind__variation_8h" startline="21" endline="77">bind_variation</referencedby>
-        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aa09045b1736581575ec928a7eba7dd98" compoundref="da/dc9/data_8cpp" startline="633" endline="684">Brush::Data::Dataset::copy_and_make_features</referencedby>
+        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aa09045b1736581575ec928a7eba7dd98" compoundref="da/dc9/data_8cpp" startline="645" endline="696">Brush::Data::Dataset::copy_and_make_features</referencedby>
         <referencedby refid="da/da3/classBrush_1_1Pop_1_1Population_1a46922ab810383db1271d700e03005962" compoundref="d7/d4a/population_8cpp" startline="18" endline="59">Brush::Pop::Population&lt; T &gt;::init</referencedby>
         <referencedby refid="da/da3/classBrush_1_1Pop_1_1Population_1ad193aced6ffa6d3587f0f390d9ed0415" compoundref="d7/d4a/population_8cpp" startline="117" endline="134">Brush::Pop::Population&lt; T &gt;::load</referencedby>
         <referencedby refid="d5/db3/namespaceBrush_1_1Eval_1ab4118142943e05c08bdd5e5ad62d9127" compoundref="dd/da2/metrics_8cpp" startline="19" endline="43">Brush::Eval::log_loss</referencedby>
-        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aa9e841d2f28f1466b82428dddba49227" compoundref="da/dc9/data_8cpp" startline="562" endline="630">Brush::Data::Dataset::make_features</referencedby>
+        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aa9e841d2f28f1466b82428dddba49227" compoundref="da/dc9/data_8cpp" startline="574" endline="642">Brush::Data::Dataset::make_features</referencedby>
         <referencedby refid="da/da3/classBrush_1_1Pop_1_1Population_1a92f851fffa86280c36cd54a8f670466e" compoundref="d7/d4a/population_8cpp" startline="213" endline="230">Brush::Pop::Population&lt; T &gt;::print_models</referencedby>
         <referencedby refid="d6/dd0/structBrush_1_1Fitness_1a4bec036d5b4fa2acc82b2e934183a45c" compoundref="dc/d7a/fitness_8h" startline="212" endline="221">Brush::Fitness::repr</referencedby>
         <referencedby refid="d0/d75/classBrush_1_1Engine_1a8464aa864da59723428f43faed5ff996" compoundref="da/d5c/engine_8cpp" startline="74" endline="161">Brush::Engine&lt; T &gt;::summarize</referencedby>
@@ -1224,9 +1226,9 @@
         </inbodydescription>
         <location file="/home/runner/work/brush/brush/src/util/utils.h" line="684" column="6" bodyfile="/home/runner/work/brush/brush/src/util/utils.h" bodystart="684" bodyend="689"/>
         <references refid="d6/d2e/namespaceBrush_1_1Util_1ac697e701ef641df7a4cff481c667c9f7" compoundref="d5/d60/utils_8h" startline="684" endline="689">unique_insert</references>
-        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aacd5afd19b9cee9d9d84e4290eeabb6f" compoundref="da/dc9/data_8cpp" startline="420" endline="548">Brush::Data::Dataset::init</referencedby>
-        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="326">Brush::SearchSpace::init</referencedby>
-        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1afa676d96150281b2384a07e4a3fcc352" compoundref="da/dc9/data_8cpp" startline="139" endline="182">Brush::Data::Dataset::operator()</referencedby>
+        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1aacd5afd19b9cee9d9d84e4290eeabb6f" compoundref="da/dc9/data_8cpp" startline="432" endline="560">Brush::Data::Dataset::init</referencedby>
+        <referencedby refid="d4/dc3/structBrush_1_1SearchSpace_1a5e4bea5b32dfe137262f014c8107a0f7" compoundref="da/d48/search__space_8cpp" startline="202" endline="330">Brush::SearchSpace::init</referencedby>
+        <referencedby refid="d2/d36/classBrush_1_1Data_1_1Dataset_1afa676d96150281b2384a07e4a3fcc352" compoundref="da/dc9/data_8cpp" startline="147" endline="194">Brush::Data::Dataset::operator()</referencedby>
         <referencedby refid="d6/d2e/namespaceBrush_1_1Util_1ac697e701ef641df7a4cff481c667c9f7" compoundref="d5/d60/utils_8h" startline="684" endline="689">unique_insert</referencedby>
       </memberdef>
       <memberdef kind="function" id="d6/d2e/namespaceBrush_1_1Util_1a75d33dae3c8a1a36b1ef5f889d815d6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
