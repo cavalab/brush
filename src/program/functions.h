@@ -476,17 +476,22 @@ https://eigen.tuxfamily.org/dox/group__QuickRefPage.html#arrayonly
        inline auto operator()(const ArrayBase<T>& logits) const
        {
           using Scalar = typename T::Scalar;
-          Array<Scalar, Dynamic, Dynamic> q =
-              (Scalar(1) / (Scalar(1) + (-logits.max(Scalar(-80))
-                                            .min(Scalar(80))).exp())).eval();
           Array<Scalar, Dynamic, Dynamic> probabilities(logits.rows(), logits.cols() + 1);
-          probabilities.col(0) = Scalar(1) - q.col(0);
-          for (int i = 1; i < q.cols(); ++i)
-              probabilities.col(i) = q.col(i - 1) * (Scalar(1) - q.col(i));
-          probabilities.col(q.cols()) = q.col(q.cols() - 1);
-          // The paper's product scores need not sum to one. Normalization
-          // preserves their ranking while yielding valid class probabilities.
-          return (probabilities.colwise() / probabilities.rowwise().sum()).eval();
+          Array<Scalar, Dynamic, 1> remaining = Array<Scalar, Dynamic, 1>::Ones(logits.rows());
+          for (int i = 0; i < logits.cols(); ++i) {
+              const Array<Scalar, Dynamic, 1> z =
+                  logits.col(i).max(Scalar(-80)).min(Scalar(80));
+              // Compute the two sides independently: 1 - sigmoid(z) rounds
+              // to zero for moderately large positive float logits.
+              const Array<Scalar, Dynamic, 1> stop =
+                  (Scalar(1) / (Scalar(1) + z.exp())).eval();
+              const Array<Scalar, Dynamic, 1> proceed =
+                  (Scalar(1) / (Scalar(1) + (-z).exp())).eval();
+              probabilities.col(i) = remaining * stop;
+              remaining *= proceed;
+          }
+          probabilities.col(logits.cols()) = remaining;
+          return probabilities;
        }
     };
 

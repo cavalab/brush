@@ -283,6 +283,28 @@ template<PT PType> struct Program
         return predict<TreeType>(d); 
     };
 
+    /// Raw Ordimax threshold logits, before sigmoid or class-probability
+    /// accumulation. Column i corresponds to the transition above class i.
+    template <PT P = PType>
+        requires(P == PT::MulticlassClassifier)
+    ArrayXXf predict_ordinal_logits(const Dataset& d)
+    {
+        if (!is_fitted_)
+            HANDLE_ERROR_THROW("Program is not fitted. Call 'fit' first.");
+        if (Tree.empty() || Tree.begin()->node_type != NodeType::Ordimax)
+            HANDLE_ERROR_THROW("Ordinal logits require an Ordimax multiclass root");
+        const size_t count = Tree.begin()->arg_types.size();
+        ArrayXXf logits(d.get_n_samples(), count);
+        auto* child = Tree.begin().node->first_child;
+        for (size_t i = 0; i < count; ++i) {
+            if (!child)
+                HANDLE_ERROR_THROW("Ordimax is missing a threshold branch");
+            logits.col(i) = child->template predict<ArrayXf>(d);
+            child = child->next_sibling;
+        }
+        return logits;
+    }
+
     /// @brief Convenience function to call fit directly from X,y data.
     /// @param X : Input features
     /// @param y : Labels
@@ -438,7 +460,7 @@ template<PT PType> struct Program
                 std::advance(tree_iter, 1);
 
                 // weights (this will work for all nodes)
-                if (n.get_is_weighted() && d<end_depth) // this will lock and unlock weights!
+                if ((n.get_is_weighted() || n.node_type == NodeType::PointSum) && d<end_depth)
                     n.weight_is_fixed = keep_current_weights;
                 else{
                     n.weight_is_fixed = false;
@@ -645,6 +667,9 @@ template<PT PType> struct Program
                 }
                 else if (Is<NodeType::Ordimax>(parent->data.node_type)){
                     edge_label = label_with_weight(fmt::format("y > class {}", j));
+                }
+                else if (Is<NodeType::PointSum>(parent->data.node_type)){
+                    edge_label = fmt::format("{} points", parent->data.point_coefficients.at(j));
                 }
                 else if (is_geq) {
                     // Use compact, uncolored comparison roles. A weighted
