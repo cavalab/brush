@@ -205,6 +205,17 @@ struct Node {
         }
     }
 
+    void set_point_sum_arity(size_t arity)
+    {
+        if (node_type != NodeType::PointSum || arity < 1 || arity > MAX_POINT_SUM_ARGS)
+            HANDLE_ERROR_THROW("PointSum requires between 1 and 64 Boolean arguments");
+        ret_type = DataType::ArrayF;
+        arg_types.assign(arity, DataType::ArrayB);
+        sig_hash = point_sum_signature_hash(arity, false);
+        sig_dual_hash = point_sum_signature_hash(arity, true);
+        point_coefficients.resize(arity, 1);
+    }
+
     void init(){
         center_op = false;
 
@@ -268,6 +279,13 @@ struct Node {
         });
         for (int category : split_categories)
             hash ^= std::hash<int>{}(category) + 0x9e3779b9 + (hash << 6) + (hash >> 2);
+        if (node_type == NodeType::PointSum) {
+            // Point coefficients affect semantics even when float constants
+            // are ignored by the simplifier.
+            hash ^= std::hash<int>{}(point_bias) + 0x9e3779b9 + (hash << 6) + (hash >> 2);
+            for (int coefficient : point_coefficients)
+                hash ^= std::hash<int>{}(coefficient) + 0x9e3779b9 + (hash << 6) + (hash >> 2);
+        }
         return hash;
     }
     ////////////////////////////////////////////////////////////////////////////////
@@ -349,6 +367,12 @@ struct Node {
     // Empty preserves the historical single-category threshold representation.
     vector<int> split_categories;
 
+    // Discrete score parameters are deliberately separate from the floating
+    // point optimizer's W. Coefficients correspond to children in order.
+    vector<int> point_coefficients;
+    int point_bias = 0;
+    int point_max_abs = 5;
+
     /// @brief fix the SplitBest feature when the node is fixed
     bool keep_split_feature = false; // TODO: unittests for keep_split_feature
 };
@@ -385,6 +409,7 @@ inline auto IsDifferentiable(NodeType nt) noexcept -> bool {
                 NodeType::After,          
                 NodeType::During,
                 NodeType::Count,
+                NodeType::PointSum,
                 NodeType::And, 
                 NodeType::Or,
                 NodeType::Any,
@@ -401,6 +426,7 @@ inline auto IsWeighable() noexcept -> bool {
                     NodeType::After,          
                     NodeType::During,
                     NodeType::Count,
+                    NodeType::PointSum,
                     NodeType::SplitOn,
                     NodeType::SplitBest,
                     NodeType::And, 
@@ -419,6 +445,7 @@ inline auto IsWeighable(NodeType nt) noexcept -> bool {
                     NodeType::After,          
                     NodeType::During,
                     NodeType::Count,
+                    NodeType::PointSum,
                     NodeType::SplitOn,
                     NodeType::SplitBest,
                     NodeType::And, 
