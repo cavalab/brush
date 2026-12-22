@@ -101,4 +101,9 @@ void bind_program(py::module& m, string name)
             ;
     }
 
+    if constexpr (std::is_same_v<T, MCls>)
+        prog.def("predict_ordinal_logits",
+                 [](T& p, const Dataset& data) { return p.predict_ordinal_logits(data); },
+                 py::arg("data"), "Return the raw logits of an Ordimax model");
+
 }
