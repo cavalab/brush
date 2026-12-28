@@ -9,6 +9,7 @@ Code below heavily inspired by heal-research/operon
 #include <cmath>
 #include <iterator>
 #include <functional>
+#include <limits>
 #include <numeric>
 #include <type_traits>
 
@@ -253,7 +254,72 @@ https://eigen.tuxfamily.org/dox/group__QuickRefPage.html#arrayonly
     struct Function<NodeType::Pow>
     {
         template<typename T1, typename T2>
+        requires (!is_one_of_v<typename T1::Scalar, int, iJet>)
         inline auto operator()(const T1& t1, const T2& t2) { return t1.pow(t2); }
+
+        template<typename T1, typename T2>
+        requires is_one_of_v<typename T1::Scalar, int, iJet>
+        inline auto operator()(const T1& t1, const T2& t2) {
+            auto result = t1.eval();
+            for (Eigen::Index row = 0; row < t1.rows(); ++row) {
+                for (Eigen::Index col = 0; col < t1.cols(); ++col) {
+                    int base, exponent;
+                    if constexpr (std::is_same_v<typename T1::Scalar, iJet>) {
+                        base = t1(row, col).a;
+                        exponent = t2(row, col).a;
+                    } else {
+                        base = t1(row, col);
+                        exponent = t2(row, col);
+                    }
+                    // Integer values are discrete, so their dual derivatives are zero.
+                    result(row, col) = typename T1::Scalar(integer_power(base, exponent));
+                }
+            }
+            return result;
+        }
+
+    private:
+        static int integer_power(int base, int exponent) {
+            // Eigen assumes an integer exponent is non-negative. here we handle
+            // it by handling special cases manually, or by calculating the negative powers by repeated squaring.
+            // we also cap the results to avoid overflow
+            
+            if (exponent < 0) {
+                // Integer reciprocals truncate to zero; protect 0 raised to a
+                // negative power in the same way as integer division by zero.
+                if (base == 1) return 1;
+                if (base == -1) return exponent % 2 == 0 ? 1 : -1;
+                return 0;
+            }
+
+            using UInt = std::make_unsigned_t<int>;
+            const bool negative = base < 0 && exponent % 2 != 0;
+            const UInt max_positive = static_cast<UInt>(std::numeric_limits<int>::max());
+            const UInt limit = max_positive + static_cast<UInt>(negative);
+            const int saturated = negative ? std::numeric_limits<int>::min()
+                                           : std::numeric_limits<int>::max();
+            UInt factor = base < 0 ? UInt(0) - static_cast<UInt>(base)
+                                   : static_cast<UInt>(base);
+            UInt power = static_cast<UInt>(exponent);
+            UInt value = 1;
+
+            // Bound every multiplication before it occurs, including squaring.
+            while (power != 0) {
+                if (power & UInt(1)) {
+                    if (factor != 0 && value > limit / factor) return saturated;
+                    value *= factor;
+                }
+                power >>= 1;
+                if (power != 0) {
+                    if (factor != 0 && factor > limit / factor) return saturated;
+                    factor *= factor;
+                }
+            }
+
+            if (!negative) return static_cast<int>(value);
+            if (value == max_positive + UInt(1)) return std::numeric_limits<int>::min();
+            return -static_cast<int>(value);
+        }
     };
 
     template<>
