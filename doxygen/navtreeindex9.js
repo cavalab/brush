@@ -1,5 +1,9 @@
 var NAVTREEINDEX9 =
 {
+"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[0,0,0,132,2],
+"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[2,0,0,129,2],
+"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[2,0,0,130,2],
+"da/dd5/structBrush_1_1SigBase.html#a6edda5311818d26a34644c677ff71396":[0,0,0,131,1],
 "da/dd5/structBrush_1_1SigBase.html#a6edda5311818d26a34644c677ff71396":[2,0,0,129,1],
 "da/dd5/structBrush_1_1SigBase.html#a88859bf40bef625cf9101dc9930f8440":[0,0,0,131,8],
 "da/dd5/structBrush_1_1SigBase.html#a88859bf40bef625cf9101dc9930f8440":[2,0,0,129,8],
@@ -245,9 +249,5 @@ var NAVTREEINDEX9 =
 "dc/d2f/structBrush_1_1Jetify_3_01ArrayXi_01_4.html":[0,0,0,105],
 "dc/d2f/structBrush_1_1Jetify_3_01ArrayXi_01_4.html":[2,0,0,103],
 "dc/d2f/structBrush_1_1Jetify_3_01ArrayXi_01_4.html#acdaa61ca6cb7283a0191464149649e14":[0,0,0,105,0],
-"dc/d2f/structBrush_1_1Jetify_3_01ArrayXi_01_4.html#acdaa61ca6cb7283a0191464149649e14":[2,0,0,103,0],
-"dc/d31/structBrush_1_1Operator.html":[0,0,0,116],
-"dc/d31/structBrush_1_1Operator.html":[2,0,0,114],
-"dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,116,4],
-"dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,117,4]
+"dc/d2f/structBrush_1_1Jetify_3_01ArrayXi_01_4.html#acdaa61ca6cb7283a0191464149649e14":[2,0,0,103,0]
 };

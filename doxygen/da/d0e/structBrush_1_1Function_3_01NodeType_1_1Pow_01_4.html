@@ -125,20 +125,70 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('da/d0e/structB
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a27f94207df3117709c47c6a70a46d385" id="r_a27f94207df3117709c47c6a70a46d385"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; </td></tr>
-<tr class="memitem:a27f94207df3117709c47c6a70a46d385 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a27f94207df3117709c47c6a70a46d385">operator()</a> (const T1 &amp;t1, const T2 &amp;t2)</td></tr>
+<tr class="memitem:a71f75439c5c962155cdeb406053951bc" id="r_a71f75439c5c962155cdeb406053951bc"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; <br />
+requires (!is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;)</td></tr>
+<tr class="memitem:a71f75439c5c962155cdeb406053951bc template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a71f75439c5c962155cdeb406053951bc">operator()</a> (const T1 &amp;t1, const T2 &amp;t2)</td></tr>
+<tr class="memitem:a77e60ab1ffed38db0a86f80d25d25dca" id="r_a77e60ab1ffed38db0a86f80d25d25dca"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; <br />
+requires is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;</td></tr>
+<tr class="memitem:a77e60ab1ffed38db0a86f80d25d25dca template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a77e60ab1ffed38db0a86f80d25d25dca">operator()</a> (const T1 &amp;t1, const T2 &amp;t2)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a1225874b78389313a0cf6324917636c3" id="r_a1225874b78389313a0cf6324917636c3"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a1225874b78389313a0cf6324917636c3">integer_power</a> (int base, int exponent)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00253">253</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00254">254</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a27f94207df3117709c47c6a70a46d385" name="a27f94207df3117709c47c6a70a46d385"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27f94207df3117709c47c6a70a46d385">&#9670;&#160;</a></span>operator()()</h2>
+<a id="a1225874b78389313a0cf6324917636c3" name="a1225874b78389313a0cf6324917636c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1225874b78389313a0cf6324917636c3">&#9670;&#160;</a></span>integer_power()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="../../d9/d1b/structBrush_1_1Function.html">Brush::Function</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a8be6d3e955290ee50c00a4bc92aa7749">NodeType::Pow</a> &gt;::integer_power </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>base</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>exponent</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00282">282</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a1225874b78389313a0cf6324917636c3_icgraph.png" border="0" usemap="#ada/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a1225874b78389313a0cf6324917636c3_icgraph" loading="lazy" alt=""/></div>
+<map name="ada/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a1225874b78389313a0cf6324917636c3_icgraph" id="ada/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a1225874b78389313a0cf6324917636c3_icgraph">
+<area shape="rect" title=" " alt="" coords="254,5,454,50"/>
+<area shape="rect" href="../../da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a77e60ab1ffed38db0a86f80d25d25dca" title=" " alt="" coords="5,5,206,50"/>
+<area shape="poly" title=" " alt="" coords="236,28,206,30,206,25,241,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a77e60ab1ffed38db0a86f80d25d25dca" name="a77e60ab1ffed38db0a86f80d25d25dca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77e60ab1ffed38db0a86f80d25d25dca">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T1, typename T2&gt; </div>
+template&lt;typename T1, typename T2&gt; <br />
+requires is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -161,7 +211,51 @@ template&lt;typename T1, typename T2&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00256">256</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00262">262</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a77e60ab1ffed38db0a86f80d25d25dca_cgraph.png" border="0" usemap="#ada/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a77e60ab1ffed38db0a86f80d25d25dca_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a77e60ab1ffed38db0a86f80d25d25dca_cgraph" id="ada/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4_a77e60ab1ffed38db0a86f80d25d25dca_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,206,50"/>
+<area shape="rect" href="../../da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a1225874b78389313a0cf6324917636c3" title=" " alt="" coords="254,5,454,50"/>
+<area shape="poly" title=" " alt="" coords="206,25,241,27,236,28,206,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a71f75439c5c962155cdeb406053951bc" name="a71f75439c5c962155cdeb406053951bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71f75439c5c962155cdeb406053951bc">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T1, typename T2&gt; <br />
+requires (!is_one_of_v&lt;typename T1::Scalar, int, <a class="el" href="../../dc/d5c/namespaceBrush.html#a12cdc4558b7841338641fdc58bbda013">iJet</a>&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="../../d9/d1b/structBrush_1_1Function.html">Brush::Function</a>&lt; <a class="el" href="../../dc/d5c/namespaceBrush.html#a051322bb9fd1db4638b6eccd399a29c8a8be6d3e955290ee50c00a4bc92aa7749">NodeType::Pow</a> &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">const T1 &amp;</td>          <td class="paramname"><span class="paramname"><em>t1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T2 &amp;</td>          <td class="paramname"><span class="paramname"><em>t2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d5c/functions_8h_source.html#l00258">258</a> of file <a class="el" href="../../d8/d5c/functions_8h_source.html">functions.h</a>.</p>
 
 </div>
 </div>

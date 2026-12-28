@@ -1,5 +1,9 @@
 var NAVTREEINDEX10 =
 {
+"dc/d31/structBrush_1_1Operator.html":[0,0,0,116],
+"dc/d31/structBrush_1_1Operator.html":[2,0,0,114],
+"dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,116,4],
+"dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,117,4],
 "dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,118,5],
 "dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,119,4],
 "dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac":[0,0,0,120,5],
@@ -245,9 +249,5 @@ var NAVTREEINDEX10 =
 "dc/d5c/namespaceBrush.html#a20d0b50b0026213db8165328e276c73f":[0,0,0,248],
 "dc/d5c/namespaceBrush.html#a217def005bc371ea274945e0db65e757":[0,0,0,183],
 "dc/d5c/namespaceBrush.html#a21f448ef801105ba35186dae512bef06":[0,0,0,226],
-"dc/d5c/namespaceBrush.html#a2277345e299e6d41c9573c59b32ad0aa":[0,0,0,253],
-"dc/d5c/namespaceBrush.html#a2360e8e22462df83dc799c8096ce5938":[0,0,0,218],
-"dc/d5c/namespaceBrush.html#a295fffe6ae57b4a3c871c7cfe1450e1d":[0,0,0,215],
-"dc/d5c/namespaceBrush.html#a2b2fe399958c87099f03e33511fcd3d0":[0,0,0,224],
-"dc/d5c/namespaceBrush.html#a2b2ffd06833f1e9ee57cfd689acfcc6d":[0,0,0,235]
+"dc/d5c/namespaceBrush.html#a2277345e299e6d41c9573c59b32ad0aa":[0,0,0,253]
 };

@@ -1,5 +1,9 @@
 var NAVTREEINDEX15 =
 {
+"df/d09/structBrush_1_1TinyCostFunction.html#ab74d94553ca55069ad39dbda4ce73c8b":[0,0,0,155,0],
+"df/d09/structBrush_1_1TinyCostFunction.html#ab74d94553ca55069ad39dbda4ce73c8b":[2,0,0,153,0],
+"df/d09/structBrush_1_1TinyCostFunction.html#ad21ab65a5d23fc3f0b5e0a812a7215ba":[0,0,0,155,7],
+"df/d09/structBrush_1_1TinyCostFunction.html#ad21ab65a5d23fc3f0b5e0a812a7215ba":[2,0,0,153,7],
 "df/d29/namespaceBrush_1_1Simpl.html":[0,0,0,6],
 "df/d29/namespaceBrush_1_1Simpl.html#a44ca59a351f3f6bfe2dc301cd339a620":[0,0,0,6,4],
 "df/d34/metrics_8h.html":[3,0,0,3,3],

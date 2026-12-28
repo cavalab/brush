@@ -74,13 +74,13 @@ var NAVTREEINDEX =
 "d6/dd0/structBrush_1_1Fitness.html#aae177694d7f7bceaa8f907e317c328ab",
 "d7/d9a/structBrush_1_1DataTypeEnum_3_01ArrayXb_01_4.html",
 "d9/d1c/namespaceBrush_1_1Data.html#a3e03d8fbd2139c62e53d77a5cf7c5c20",
-"da/dd5/structBrush_1_1SigBase.html#a6edda5311818d26a34644c677ff71396",
-"dc/d31/structBrush_1_1Operator.html#a09fa4721bd510aacdb5402dc4ce4b5ac",
-"dc/d5c/namespaceBrush.html#a37e6a93b6978c3a875d719972ae1736a",
-"dd/d30/module_8cpp.html#a47f15a78c8781fd9abcdfb84a50969e7",
-"de/d83/classBrush_1_1Pop_1_1Individual.html#a1437cb5915bf88cc6f66ffb439fa3ea2",
-"de/deb/structBrush_1_1Parameters.html#a1d0a366fbf2bb9d7d20d45309b97a7a1",
-"df/d29/namespaceBrush_1_1Simpl.html"
+"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29",
+"dc/d31/structBrush_1_1Operator.html",
+"dc/d5c/namespaceBrush.html#a2360e8e22462df83dc799c8096ce5938",
+"dd/d1b/tiny__cost__function_8h_source.html",
+"de/d83/classBrush_1_1Pop_1_1Individual.html#a0445d333388f2198459c25dd2b01794c",
+"de/deb/structBrush_1_1Parameters.html#a1c85c6f1d90dcfea698a361e45a2d1d2",
+"df/d09/structBrush_1_1TinyCostFunction.html#ab74d94553ca55069ad39dbda4ce73c8b"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

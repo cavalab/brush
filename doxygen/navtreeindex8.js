@@ -115,8 +115,12 @@ var NAVTREEINDEX8 =
 "d9/df7/timeseries_8h_source.html":[3,0,0,2,7],
 "da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html":[0,0,0,84],
 "da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html":[2,0,0,82],
-"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a27f94207df3117709c47c6a70a46d385":[0,0,0,84,0],
-"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a27f94207df3117709c47c6a70a46d385":[2,0,0,82,0],
+"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a1225874b78389313a0cf6324917636c3":[0,0,0,84,0],
+"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a1225874b78389313a0cf6324917636c3":[2,0,0,82,0],
+"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a71f75439c5c962155cdeb406053951bc":[0,0,0,84,2],
+"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a71f75439c5c962155cdeb406053951bc":[2,0,0,82,2],
+"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a77e60ab1ffed38db0a86f80d25d25dca":[0,0,0,84,1],
+"da/d0e/structBrush_1_1Function_3_01NodeType_1_1Pow_01_4.html#a77e60ab1ffed38db0a86f80d25d25dca":[2,0,0,82,1],
 "da/d1f/structBrush_1_1DataTypeEnum_3_01ArrayXXbJet_01_4.html":[0,0,0,36],
 "da/d1f/structBrush_1_1DataTypeEnum_3_01ArrayXXbJet_01_4.html":[2,0,0,34],
 "da/d1f/structBrush_1_1DataTypeEnum_3_01ArrayXXbJet_01_4.html#a21379dd94c25f6f62c0856fb9377c8e6":[0,0,0,36,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX8 =
 "da/dd5/structBrush_1_1SigBase.html#a5df3e3042b325ba5adcf5bd959760db0":[2,0,0,129,11],
 "da/dd5/structBrush_1_1SigBase.html#a648c74c8673cb0d89211dd3388d13274":[0,0,0,131,4],
 "da/dd5/structBrush_1_1SigBase.html#a648c74c8673cb0d89211dd3388d13274":[2,0,0,129,4],
-"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[0,0,0,131,2],
-"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[0,0,0,132,2],
-"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[2,0,0,129,2],
-"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[2,0,0,130,2],
-"da/dd5/structBrush_1_1SigBase.html#a6edda5311818d26a34644c677ff71396":[0,0,0,131,1]
+"da/dd5/structBrush_1_1SigBase.html#a65aae1d226520ac153bb8d7ebc4c7a29":[0,0,0,131,2]
 };
